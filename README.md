@@ -20,7 +20,18 @@ python -m src.charts           # writes reports/clearance_trend.png
 python -m src.casemap          # writes reports/dallas_map.html (open in a browser)
 python -m src.get_census       # wk12: needs CENSUS_API_KEY in .env -> data/census_dallas.csv
 python -m src.factor           # wk12: OLS -> reports/factor_ols.txt (see factor_writeup.md)
+streamlit run src/app.py       # wk14: the dashboard -> http://localhost:8501
 ```
+
+## The dashboard (wk14)
+
+`streamlit run src/app.py` from the repo root. Tabs: Series, Map, What-If, Model, Methodology.
+The app reads `reports/` and imports from `src/`; it rewrites nothing.
+
+`data/case.db` is gitignored and needs `DALLAS_APP_TOKEN` to build, so the app does **not**
+fetch it on startup. If it exists, the Map tab shows the busiest beats; if not, the tab says
+how to build it and the rest of the app still runs. The Model tab works the same way for the
+week-13 files (`reports/feature_importances.csv`, `reports/model_notes.md`).
 
 ## Repo layout
 
@@ -29,14 +40,17 @@ Forensic_Four/
 ├─ data/              # raw inputs (gitignored except .gitkeep)
 ├─ src/
 │  ├─ __init__.py
+│  ├─ app.py          # wk14: Streamlit dashboard (streamlit run src/app.py)
 │  ├─ casemap.py      # wk10: folium map of WaPo cases -> dallas_map.html
 │  ├─ charts.py       # wk10: matplotlib trend chart -> clearance_trend.png
+│  ├─ dashboard.py    # wk14: what-if + metric-row numbers for app.py (no streamlit)
 │  ├─ factor.py       # wk12: clearance ~ poverty rate OLS + lag-1 (statsmodels)
 │  ├─ get_census.py   # wk12: Census ACS 1-year, Dallas city, one row per year
 │  ├─ get_data.py     # wk9: downloads MAP + WaPo into data/
 │  ├─ intake.py       # parse_row, load_cases
 │  ├─ models.py       # the Case class
 │  ├─ patterns.py     # regex extractors
+│  ├─ queries.py      # wk11: SQL against data/case.db (top_beats for the app)
 │  └─ series.py       # wk9: Dallas clearance-by-year series
 ├─ tests/
 └─ reports/           # outputs: CSVs, charts, maps

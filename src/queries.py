@@ -1,6 +1,9 @@
 """Week 11: three questions against data/case.db.
 Run (after python -m src.fetch_city): python -m src.queries"""
 import sqlite3, pandas as pd
+from pathlib import Path
+
+DB = Path("data/case.db")
 
 Q1 = """SELECT servyr AS year, COUNT(*) AS murders
         FROM incidents WHERE servyr BETWEEN 2014 AND 2026
@@ -14,8 +17,17 @@ Q3 = """SELECT ROUND(100.0 * SUM(premise LIKE '%RESIDENCE%') / COUNT(*), 1) AS p
         FROM incidents"""
 
 
+def top_beats(db=DB) -> pd.DataFrame:
+    """Q2 as a function, so week 14's app can call it. Five busiest beats."""
+    con = sqlite3.connect(db)
+    try:
+        return pd.read_sql(Q2, con)
+    finally:
+        con.close()
+
+
 def main():
-    con = sqlite3.connect("data/case.db")
+    con = sqlite3.connect(DB)
     for q in (Q1, Q2, Q3):
         print(pd.read_sql(q, con), "\n")
 
