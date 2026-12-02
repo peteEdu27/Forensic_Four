@@ -15,6 +15,7 @@ source .venv/bin/activate      # Mac/Linux
 pip install -r requirements.txt
 pytest
 python -m src.get_data         # downloads both sources into data/
+python -m src.fetch_city       # wk11: needs DALLAS_APP_TOKEN in .env -> data/case.db
 python -m src.series           # writes reports/dallas_series.csv + sanity checks
 python -m src.charts           # writes reports/clearance_trend.png
 python -m src.casemap          # writes reports/dallas_map.html (open in a browser)
@@ -45,6 +46,7 @@ Forensic_Four/
 │  ├─ charts.py       # wk10: matplotlib trend chart -> clearance_trend.png
 │  ├─ dashboard.py    # wk14: what-if + metric-row numbers for app.py (no streamlit)
 │  ├─ factor.py       # wk12: clearance ~ poverty rate OLS + lag-1 (statsmodels)
+│  ├─ fetch_city.py   # wk11: Dallas OpenData murder incidents -> data/case.db
 │  ├─ get_census.py   # wk12: Census ACS 1-year, Dallas city, one row per year
 │  ├─ get_data.py     # wk9: downloads MAP + WaPo into data/
 │  ├─ intake.py       # parse_row, load_cases
