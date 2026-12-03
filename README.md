@@ -21,6 +21,7 @@ python -m src.charts           # writes reports/clearance_trend.png
 python -m src.casemap          # writes reports/dallas_map.html (open in a browser)
 python -m src.get_census       # wk12: needs CENSUS_API_KEY in .env -> data/census_dallas.csv
 python -m src.factor           # wk12: OLS -> reports/factor_ols.txt (see factor_writeup.md)
+python -m src.predict          # wk13: 3 models -> reports/feature_importances.csv
 streamlit run src/app.py       # wk14: the dashboard -> http://localhost:8501
 ```
 
@@ -52,6 +53,7 @@ Forensic_Four/
 │  ├─ intake.py       # parse_row, load_cases
 │  ├─ models.py       # the Case class
 │  ├─ patterns.py     # regex extractors
+│  ├─ predict.py      # wk13: logistic, tree, MLP vs. baseline (WaPo cases)
 │  ├─ queries.py      # wk11: SQL against data/case.db (top_beats for the app)
 │  └─ series.py       # wk9: Dallas clearance-by-year series
 ├─ tests/
