@@ -1,7 +1,9 @@
 # src/casemap.py - Week 10: Operation The Picture (part 2, the map)
 # Goal: put every Washington Post Dallas homicide (2007 to early 2017) on a
 # map of Dallas, colored by whether anyone was arrested, and save it to
-# reports/dallas_map.html. That file embeds as-is in week 14's dashboard.
+# reports/dallas_map.html. It also writes reports/map_points.csv (year, place and
+# outcome only), which the dashboard filters by year. data/ is gitignored, so the
+# dashboard can't count on having the raw file.
 #
 # Run from the repo root (after python -m src.get_data):
 #   python -m src.casemap
@@ -20,6 +22,7 @@ import pandas as pd
 
 WAPO_FILE = Path("data/wapo_dallas.csv")
 OUT_FILE = Path("reports/dallas_map.html")
+POINTS_FILE = Path("reports/map_points.csv")
 
 EXPECTED_MARKERS = 1567
 OPEN = "Open/No arrest"
@@ -42,6 +45,18 @@ def load_cases(path=WAPO_FILE):
     return placed, len(w) - len(placed)
 
 
+def to_points(w):
+    """The only columns the dashboard's map needs: no case ids, no victim details."""
+    points = w[["lat", "lon", "disposition"]].copy()
+    points.insert(0, "year", w["reported_date"] // 10000)      # 20070103 -> 2007
+    return points.sort_values(["year", "lat", "lon", "disposition"])
+
+
+def in_years(points, first, last):
+    """Cases reported from first through last, both included."""
+    return points[points["year"].between(first, last)]
+
+
 def marker_color(disposition):
     return OPEN_COLOR if disposition == OPEN else CLOSED_COLOR
 
@@ -50,12 +65,16 @@ def marker_color(disposition):
 # STEP 2: build the map
 # ============================================================
 
-def legend_html(n_open, n_closed):
+def year_label(first, last):
+    return f"{first}" if first == last else f"{first}–{last}"
+
+
+def legend_html(n_open, n_closed, years="2007–2017"):
     """Fixed legend box; the counts come from the data, not typed in."""
     return f"""
 <div style="position:fixed;bottom:30px;left:30px;background:white;padding:8px 12px;
 border:1px solid #999;font-family:sans-serif;font-size:13px;z-index:9999">
-<b>Dallas homicides 2007–2017</b><br>
+<b>Dallas homicides {years}</b><br>
 <span style="color:{OPEN_COLOR}">●</span> Open / no arrest ({n_open:,})<br>
 <span style="color:{CLOSED_COLOR}">●</span> Closed ({n_closed:,})<br>
 Source: Washington Post Unsolved Homicide Database
@@ -66,7 +85,7 @@ ESRI_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_
 ESRI_ATTR = "Tiles &copy; Esri"
 
 
-def make_map(w):
+def make_map(w, years="2007–2017"):
     """One CircleMarker per case, colored by disposition, plus a legend."""
     # default OpenStreetMap tiles (deck 10, slide 6) get blocked in some
     # environments, and the supplement's "cartodbpositron" now needs a CARTO
@@ -83,7 +102,7 @@ def make_map(w):
 
     n_open = int((w["disposition"] == OPEN).sum())
     m.get_root().html.add_child(
-        folium.Element(legend_html(n_open, len(w) - n_open)))
+        folium.Element(legend_html(n_open, len(w) - n_open, years)))
     return m
 
 
@@ -97,6 +116,10 @@ def main():
     OUT_FILE.parent.mkdir(exist_ok=True)
     m.save(OUT_FILE)
     print(f"wrote {OUT_FILE}: {len(w)} markers")
+
+    points = to_points(w)
+    points.to_csv(POINTS_FILE, index=False)
+    print(f"wrote {POINTS_FILE}: {len(points)} rows")
 
 
 if __name__ == "__main__":

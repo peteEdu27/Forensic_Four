@@ -18,7 +18,7 @@ python -m src.get_data         # downloads both sources into data/
 python -m src.fetch_city       # wk11: needs DALLAS_APP_TOKEN in .env -> data/case.db
 python -m src.series           # writes reports/dallas_series.csv + sanity checks
 python -m src.charts           # writes reports/clearance_trend.png
-python -m src.casemap          # writes reports/dallas_map.html (open in a browser)
+python -m src.casemap          # writes reports/dallas_map.html + map_points.csv (year slider)
 python -m src.get_census       # wk12: needs CENSUS_API_KEY in .env -> data/census_dallas.csv
 python -m src.factor           # wk12: OLS -> reports/factor_ols.txt (see factor_writeup.md)
 python -m src.predict          # wk13: 3 models -> reports/feature_importances.csv

@@ -8,8 +8,9 @@ import math
 
 import pandas as pd
 
-from src.casemap import (CLOSED_COLOR, OPEN, OPEN_COLOR, legend_html,
-                         make_map, marker_color)
+from src.casemap import (CLOSED_COLOR, OPEN, OPEN_COLOR, in_years,
+                         legend_html, make_map, marker_color, to_points,
+                         year_label)
 from src.charts import YLABEL, full_range, make_chart, split_partial
 
 
@@ -59,3 +60,33 @@ def test_map_has_one_marker_per_case_and_legend():
 
 def test_legend_counts_formatted():
     assert "(1,567)" in legend_html(1567, 0)
+
+
+def make_points():
+    return to_points(pd.DataFrame({
+        "uid": ["a", "b", "c", "d"], "victim_age": ["Unknown"] * 4,
+        "reported_date": [20170420, 20101231, 20100101, 20091231],
+        "lat": [32.7] * 4, "lon": [-96.8] * 4, "disposition": [OPEN] * 4}))
+
+
+def test_points_hold_only_year_place_and_outcome():
+    points = make_points()
+    assert list(points.columns) == ["year", "lat", "lon", "disposition"]
+    assert points["year"].tolist() == [2009, 2010, 2010, 2017]
+
+
+def test_in_years_includes_both_ends():
+    points = make_points()
+    assert in_years(points, 2010, 2017)["year"].tolist() == [2010, 2010, 2017]
+    assert in_years(points, 2010, 2010)["year"].tolist() == [2010, 2010]
+
+
+def test_map_shows_only_the_chosen_years():
+    html = make_map(in_years(make_points(), 2010, 2010), year_label(2010, 2010)).get_root().render()
+    assert html.count("L.circleMarker(") == 2
+    assert "Dallas homicides 2010<" in html and "Open / no arrest (2)" in html
+
+
+def test_year_label():
+    assert year_label(2010, 2015) == "2010–2015"
+    assert year_label(2010, 2010) == "2010"

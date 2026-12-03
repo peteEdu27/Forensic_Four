@@ -15,7 +15,7 @@ Factor: Census Bureau ACS 1-year poverty rate (`B17001_002E` / `B17001_001E`) fo
 ACS 1-year estimates exist from 2005 on, with no 2020 release (withdrawn by the Bureau).
 
 After merging on year and dropping 2025 (partial year, see `src/series.py` `PARTIAL_YEAR`):
-**19 rows, 2005–2024** for the primary model; **17 rows** for the lag-1 variant (2005 and 2020
+**19 rows, 2005–2024** for the primary model; **17 rows** for the lag-1 variant (2005 and 2021
 have no prior-year poverty value to lag from).
 
 ## Result
