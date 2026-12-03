@@ -27,6 +27,7 @@ from src.dashboard import (complete_years, extra_cleared, headline_stats,
 from src.factor import OLS_OUT
 from src.queries import top_beats
 from src.series import PARTIAL_YEAR, suspicious_years
+from src.sources import DETAILS, INTRO, PRIVACY, SOURCES
 
 REPORTS = ROOT / "reports"
 SERIES_FILE = REPORTS / "dallas_series.csv"
@@ -69,8 +70,8 @@ def load_importances() -> pd.Series | None:
 
 
 s = load_series()
-tab_series, tab_map, tab_whatif, tab_model, tab_method = st.tabs(
-    ["Series", "Map", "What-If", "Model", "Methodology"])
+tab_series, tab_map, tab_whatif, tab_model, tab_method, tab_sources = st.tabs(
+    ["Series", "Map", "What-If", "Model", "Methodology", "Data Sources"])
 
 
 # ============================================================
@@ -202,3 +203,20 @@ with tab_method:
     if ols:
         st.subheader("Week 12: clearance vs. poverty rate (OLS)")
         st.code(ols.split("=== PRIMARY ===")[0].strip(), language=None)
+
+
+# ============================================================
+# Data Sources: where every number comes from (text in src/sources.py)
+# ============================================================
+
+with tab_sources:
+    st.header("Where our data comes from")
+    st.write(INTRO)
+    for source in SOURCES:
+        with st.container(border=True):
+            st.subheader(source["name"])
+            st.write(source["what"])
+            st.markdown("\n".join(f"- **{label}:** {source[key]}"
+                                  for label, key in DETAILS))
+            st.link_button("Open the source", source["link"])
+    st.caption(PRIVACY)

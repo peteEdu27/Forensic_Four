@@ -27,7 +27,8 @@ streamlit run src/app.py       # wk14: the dashboard -> http://localhost:8501
 
 ## The dashboard (wk14)
 
-`streamlit run src/app.py` from the repo root. Tabs: Series, Map, What-If, Model, Methodology.
+`streamlit run src/app.py` from the repo root. Tabs: Series, Map, What-If, Model, Methodology,
+Data Sources.
 The app reads `reports/` and imports from `src/`; it rewrites nothing.
 
 `data/case.db` is gitignored and needs `DALLAS_APP_TOKEN` to build, so the app does **not**
@@ -55,7 +56,8 @@ Forensic_Four/
 │  ├─ patterns.py     # regex extractors
 │  ├─ predict.py      # wk13: logistic, tree, MLP vs. baseline (WaPo cases)
 │  ├─ queries.py      # wk11: SQL against data/case.db (top_beats for the app)
-│  └─ series.py       # wk9: Dallas clearance-by-year series
+│  ├─ series.py       # wk9: Dallas clearance-by-year series
+│  └─ sources.py      # the text on the app's Data Sources tab
 ├─ tests/
 └─ reports/           # outputs: CSVs, charts, maps
 ```
