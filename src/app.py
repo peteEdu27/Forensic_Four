@@ -20,7 +20,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.casemap import EXPECTED_MARKERS, OPEN_COLOR
+from src.casemap import (EXPECTED_MARKERS, OPEN, OPEN_COLOR, POINTS_FILE, in_years,
+                         make_map, year_label)
 from src.charts import full_range
 from src.dashboard import (complete_years, extra_cleared, headline_stats,
                            read_text_if_exists, year_span)
@@ -60,6 +61,18 @@ def load_series() -> pd.DataFrame:
 @st.cache_data
 def load_top_beats() -> pd.DataFrame | None:
     return top_beats(DB_FILE) if DB_FILE.exists() else None
+
+
+@st.cache_data
+def load_points() -> pd.DataFrame | None:
+    path = ROOT / POINTS_FILE
+    return pd.read_csv(path) if path.exists() else None
+
+
+@st.cache_data
+def map_for_years(points: pd.DataFrame, first: int, last: int) -> str:
+    return make_map(in_years(points, first, last),
+                    year_label(first, last)).get_root().render()
 
 
 @st.cache_data
@@ -129,11 +142,26 @@ with tab_series:
 
 
 # ============================================================
-# Map: week 10's folium file, embedded as-is
+# Map: week 10's map, rebuilt for the years picked on the slider
 # ============================================================
 
 with tab_map:
-    if MAP_FILE.exists():
+    points = load_points()
+    if points is not None:
+        first, last = int(points.year.min()), int(points.year.max())
+        y0, y1 = st.slider("Years on the map", first, last, (first, last), key="map_years")
+        shown = in_years(points, y0, y1)
+        n_open = int((shown["disposition"] == OPEN).sum())
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Homicides shown", f"{len(shown):,}")
+        m2.metric("Open / no arrest", f"{n_open:,}")
+        m3.metric("Closed", f"{len(shown) - n_open:,}")
+        st.iframe(map_for_years(points, y0, y1), height=600)
+        st.caption(f"Dallas homicides, {year_label(y0, y1)}. {OPEN_COLOR.title()} = open / "
+                   f"no arrest. The data runs from {first} to April {last}, so {last} is a "
+                   "partial year and later years can't be shown. Source: Washington Post "
+                   "(its own disposition, not the FBI definition).")
+    elif MAP_FILE.exists():
         # deck 14 uses components.html; Streamlit 1.68 deprecates it for st.iframe
         st.iframe(MAP_FILE, height=600)
         st.caption(f"{EXPECTED_MARKERS:,} Dallas homicides, 2007 to early 2017. "

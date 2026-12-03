@@ -20,6 +20,7 @@ Case-level homicides, Dallas subset (1,567 cases, 2007 to early 2017). Licensed 
 | `dallas_series.csv` | `src/series.py` | MAP / FBI UCR | FBI definition: cleared by arrest **or** exceptional means, counted in the year the clearance happened (can include prior-year cases) |
 | `clearance_trend.png` | `src/charts.py` | `dallas_series.csv` (MAP / FBI UCR) | FBI definition, as above. 2025 is a partial year, marked as provisional |
 | `dallas_map.html` | `src/casemap.py` | Washington Post, Dallas subset | Post disposition: orange = `Open/No arrest`, green = `Closed by arrest` or `Closed without arrest`. Base map © Esri |
+| `map_points.csv` | `src/casemap.py` | Washington Post, Dallas subset | Same as the map: year, place and outcome only, for the Map tab's year slider. Licensed CC BY-NC-SA 4.0, like its source |
 | `feature_importances.csv` | `src/predict.py` | Washington Post, Dallas subset | Post disposition: solved = `Closed by arrest` only. `Closed without arrest` counts as unsolved, unlike on the map |
 
 The Washington Post counts a case solved only when its disposition is `Closed by arrest`.
