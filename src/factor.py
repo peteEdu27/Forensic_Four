@@ -12,9 +12,6 @@
 #   window:   every year in both sources, minus 2025 (partial year in the FBI
 #             series, see src/series.py PARTIAL_YEAR)
 # Anything else we run is labeled exploratory in the writeup.
-#
-# Both variables are in percentage points, so coef reads as "clearance points
-# per 1 point of poverty rate".
 from pathlib import Path
 
 import pandas as pd
@@ -72,19 +69,11 @@ def fit(df: pd.DataFrame, formula: str):
     return smf.ols(formula, data=df.dropna(subset=needed)).fit()
 
 
-def headline(name: str, model, term: str) -> str:
-    lo, hi = model.conf_int().loc[term]
-    return (f"{name}: coef = {model.params[term]:+.3f}, "
-            f"95% CI [{lo:+.3f}, {hi:+.3f}], p = {model.pvalues[term]:.3f}, "
-            f"R² = {model.rsquared:.3f} (n = {int(model.nobs)})")
-
-
 def main() -> None:
     factor = lag_by_year(load_factor(), "poverty_pct")
     merged = merge_on_year(load_series(), factor)
 
-    # eyeball before modeling
-    print("merged shape:", merged.shape)
+    print(merged.shape)
     print(merged[["year", "reported", "clearance_pct", "poverty_pct",
                   "poverty_pct_lag1"]].head().to_string(index=False))
 
@@ -93,14 +82,9 @@ def main() -> None:
     print(m1.summary())
     print(m2.summary())
 
-    lines = [headline("primary  " + PRIMARY, m1, "poverty_pct"),
-             headline("lag-1    " + LAGGED, m2, "poverty_pct_lag1")]
-    print("\n".join(lines))
-
     window = f"{merged.year.min()}-{merged.year.max()}"
     OLS_OUT.write_text(
         f"Window: {window}, years: {merged.year.tolist()}\n\n"
-        + "\n".join(lines) + "\n\n"
         + "=== PRIMARY ===\n" + m1.summary().as_text() + "\n\n"
         + "=== LAG-1 ===\n" + m2.summary().as_text() + "\n",
         encoding="utf-8")
