@@ -2,7 +2,7 @@
 
 Final presentation, Wednesday December 9, 2026, 7 PM. Deck: `presentation/Dallas_Clearance_Project.pptx` (14 slides). Site: `python -m http.server -d site 8000`, then open http://localhost:8000.
 
-**Time:** each person speaks for 1 to 2 minutes, about 6 minutes in total, plus questions. Noel clicks through both the deck and the site, so every other speaker just says "Next."
+**Time:** each person speaks for 1 to 2 minutes, about 6 minutes in total, plus questions. Noel clicks through both the deck and the site (or hand the clicker to whoever is speaking), so every other speaker just says "Next."
 
 Every number comes from `site/data/site.json`, the same file the deck reads.
 
@@ -15,7 +15,7 @@ Lines in quotes are meant to be said out loud. **(Flip)** means show the slide f
 
 ---
 
-## Noel: the story (slides 1 to 3, about 1.5 minutes)
+## Utsab: the intro (slides 1 to 3, about 1.5 minutes)
 
 - **Slide 1:** "Dallas police once cleared nine in ten murders: 89.4% from 1965 to 1974. From 2015 to 2024, it was 53.9%. Over sixty years, that's 4,060 more murders reported than cleared."
 - **Slide 2:** "The red is the share left uncleared. The worst year was 2018, at 39.9%."
@@ -24,11 +24,11 @@ Lines in quotes are meant to be said out loud. **(Flip)** means show the slide f
 
 **If asked:** *"Does a year's clearance include older cases?"* Yes. The FBI count can include earlier murders, so that's why we also compare ten-year blocks.
 
-**Handoff:** "Peter, what does the city's own data show?"
+**Handoff:** "David, what does the city's own data show?"
 
 ---
 
-## Peter: gaps and cleaning (slides 4 to 7, about 1.5 minutes)
+## David: the data, gaps and cleaning (slides 4 to 7, about 1.5 minutes)
 
 - **Slide 4:** "From 2015 to 2024 the FBI counts 1,909 Dallas murders. The city's public data lists 984. That's 925 missing, and we document that gap rather than explain it away."
 - **Slide 5:** "There are also three definitions of 'solved,' and 98 murders are labeled HOMICIDE instead of MURDER, so we search for both."
@@ -37,11 +37,11 @@ Lines in quotes are meant to be said out loud. **(Flip)** means show the slide f
 
 **If asked:** *"Is the city hiding murders?"* We can't say that. The city says it filters rows for privacy and reclassifies some later. Matching the two sources case by case is our first further-research item.
 
-**Handoff:** "Utsab, what did outside data show?"
+**Handoff:** "Peter, what did outside data show?"
 
 ---
 
-## Utsab: What-If and tests (slides 8 to 10, about 1.5 minutes)
+## Peter: What-If and tests (slides 8 to 10, about 1.5 minutes)
 
 - **Slide 8:** "In years when DART ridership was lower, Dallas tended to have more murders: r = −0.56, p = 0.005, over 23 years. But it fades year over year, so it's mostly a long-term trend. It's an association, not a cause."
 - **Slide 9 (flip):** "With a 60% minimum clearance every year, 195 more murders would have been cleared. That's arithmetic, not a forecast."
@@ -49,11 +49,11 @@ Lines in quotes are meant to be said out loud. **(Flip)** means show the slide f
 
 **If asked:** *"So does more transit reduce crime?"* We can't say that. Something else could drive both, and DART serves 13 cities, not just Dallas.
 
-**Handoff:** "David, so what should Dallas do?"
+**Handoff:** "Noel, so what should Dallas do?"
 
 ---
 
-## David: the answer (slides 11 to 14, about 1.5 minutes)
+## Noel: closing with the answer, uses and questions (slides 11 to 14, about 1.5 minutes)
 
 - **Slide 11:** "Based on the data, here is what we think could lower the homicide rate if Dallas tracked it. There are seven things: weapon and victim relationship, every FBI-counted homicide in one public file, one clearance date, detective staffing, victim demographics in aggregate, ridership by station, and consistent labels with 911 calls."
 - "It's data, not a policy. Tracking these is how Dallas could find out what works."
@@ -68,13 +68,13 @@ Lines in quotes are meant to be said out loud. **(Flip)** means show the slide f
 
 | Order | Speaker | Slides | Time |
 |---|---|---|---|
-| 1 | Noel | 1–3 | 1.5 min |
-| 2 | Peter | 4–7 | 1.5 min |
-| 3 | Utsab | 8–10 | 1.5 min |
-| 4 | David | 11–14 | 1.5 min |
+| 1 | Utsab | 1–3 (intro) | 1.5 min |
+| 2 | David | 4–7 (the data) | 1.5 min |
+| 3 | Peter | 8–10 (What-If and tests) | 1.5 min |
+| 4 | Noel | 11–14 (answer, uses, questions) | 1.5 min |
 
 - **Run 1:** time it. Anyone over 2 minutes cuts their **(Flip)** lines first.
 - **Run 2:** full speed, handoffs included.
-- **Questions:** practice two. Why the city and FBI counts differ goes to Peter. Why DART is only an association goes to Utsab.
+- **Questions:** practice two. Why the city and FBI counts differ goes to David. Why DART is only an association goes to Peter. Noel leads the question-and-answer period and passes questions to whoever owns that section.
 - **Backups:** a PDF of the deck and screenshots of each site page, in case the laptop or Wi-Fi fails.
 - If time is cut short, skip slides 3, 7, 9, 12 and 13. The story still holds.
