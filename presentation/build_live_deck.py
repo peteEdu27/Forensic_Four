@@ -259,6 +259,72 @@ def axis_title(ax, t):
     f.color.rgb = MUTED
 
 
+def click_reveal(slide, groups):
+    """Hide the shapes in `groups` until clicked: one click fades in one group.
+
+    python-pptx has no animation API, so this writes the slide's <p:timing> XML
+    (the same structure PowerPoint saves for an Entrance > Fade effect).
+    """
+    from lxml import etree
+    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    ids = iter(range(1, 10_000))
+
+    def el(tag, parent=None, **attrs):
+        e = etree.SubElement(parent, f"{{{P}}}{tag}") if parent is not None else etree.Element(f"{{{P}}}{tag}")
+        for k, v in attrs.items():
+            e.set(k, str(v))
+        return e
+
+    def ctn(parent, **attrs):
+        return el("cTn", parent, id=next(ids), **attrs)
+
+    def cond(parent, **attrs):
+        el("cond", el("stCondLst", parent), **attrs)
+
+    timing = el("timing")
+    root = ctn(el("par", el("tnLst", timing)), dur="indefinite", restart="never", nodeType="tmRoot")
+    seq = el("seq", el("childTnLst", root), concurrent=1, nextAc="seek")
+    main = ctn(seq, dur="indefinite", nodeType="mainSeq")
+    clicks = el("childTnLst", main)
+    for evt, tag in (("onPrev", "prevCondLst"), ("onNext", "nextCondLst")):
+        c = el("cond", el(tag, seq), evt=evt, delay=0)
+        el("sldTgt", el("tgtEl", c))
+    bld = el("bldLst", timing)
+    for group in groups:
+        outer = ctn(el("par", clicks), fill="hold")
+        cond(outer, delay="indefinite")
+        inner = ctn(el("par", el("childTnLst", outer)), fill="hold")
+        cond(inner, delay=0)
+        effects = el("childTnLst", inner)
+        for j, shp in enumerate(group):
+            sid = shp.shape_id
+            eff = ctn(el("par", effects), presetID=10, presetClass="entr", presetSubtype=0, fill="hold",
+                      grpId=0, nodeType="clickEffect" if j == 0 else "withEffect")
+            cond(eff, delay=0)
+            beh = el("childTnLst", eff)
+            st = el("set", beh)
+            cb = el("cBhvr", st)
+            t_ = ctn(cb, dur=1, fill="hold")
+            cond(t_, delay=0)
+            el("spTgt", el("tgtEl", cb), spid=sid)
+            el("attrName", el("attrNameLst", cb)).text = "style.visibility"
+            el("strVal", el("to", st), val="visible")
+            ae = el("animEffect", beh, transition="in", filter="fade")
+            cb2 = el("cBhvr", ae)
+            ctn(cb2, dur=500)
+            el("spTgt", el("tgtEl", cb2), spid=sid)
+            if shp.shape_type is not None and shp.has_chart:
+                el("bldAsOne", el("bldGraphic", bld, spid=sid, grpId=0))
+            else:
+                el("bldP", bld, spid=sid, grpId=0, animBg=1)
+    sld = slide._element
+    ext = sld.find(f"{{{P}}}extLst")
+    if ext is not None:
+        ext.addprevious(timing)
+    else:
+        sld.append(timing)
+
+
 SRC_FBI = "FBI UCR via Murder Accountability Project (UCR65_25), accessed 2026-10-28"
 SRC_CITY = "City of Dallas OpenData, Police Incidents (qv6i-rri7)"
 SRC_POST = "The Washington Post, Unsolved Homicide Database"
@@ -290,8 +356,10 @@ tape(sl, M, 1.32, W - 2 * M, h=0.1)
 LW = 4.55
 text(sl, M, 1.6, LW, 0.3, f"CASE FILE  ·  DALLAS HOMICIDE  ·  {GAP_SPAN}", size=11, font=MONO, color=AMBER_INK)
 text(sl, M - 0.04, 1.85, LW, 1.6, f"{SHARE:.0%}", size=104, font=DISPLAY, bold=True, color=AMBER)
+_k0 = len(sl.shapes)   # the slide opens on the 51% alone; the rest comes in on clicks
 text(sl, M, 3.55, LW, 1.1, "of the murders Dallas reported to the FBI appear in the city's public crime feed.",
      size=20, font=DISPLAY, color=INK, line_spacing=1.0)
+_k1 = len(sl.shapes)
 for i, (lab, val, col) in enumerate([("Reported to the FBI", n(FBI), COFFEE),
                                      ("In the city's feed", n(FEED), AMBER),
                                      ("Missing from the feed", n(FBI - FEED), RUST)]):
@@ -300,6 +368,7 @@ for i, (lab, val, col) in enumerate([("Reported to the FBI", n(FBI), COFFEE),
     text(sl, M + 0.2, yy + 0.06, 2.6, 0.56, lab.upper(), size=10, font=MONO, color=MUTED, anchor=MSO_ANCHOR.MIDDLE)
     text(sl, M + 2.7, yy + 0.06, LW - 2.9, 0.56, val, size=22, font=DISPLAY, bold=True,
          color=RUST if i == 2 else INK, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+_k2 = len(sl.shapes)
 cx = M + LW + 0.35
 chart_panel(sl, cx, 1.6, W - M - cx, 5.25)
 cd = CategoryChartData()
@@ -322,6 +391,9 @@ for i, v in enumerate(gap["missing_from_feed"]):
     run.font.color.rgb = RUST
     dl.position = XL_LABEL_POSITION.OUTSIDE_END
 axis_title(ch.value_axis, "Murders")
+_shapes = list(sl.shapes)
+_footer = [sh for sh in _shapes if sh.has_text_frame and sh.text_frame.text.startswith("Dark bar")]
+click_reveal(sl, [_shapes[_k0:_k1], _shapes[_k1:_k2], _shapes[_k2:] + _footer])
 
 # ======================================================================
 # 2  Data Cleaning (02 / The data)
