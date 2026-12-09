@@ -8,85 +8,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
 <article>
-
 <header class="lead">
   <p class="label">Dallas homicide, 1965–2024</p>
   <h1>Dallas police once cleared nine in ten murders. In the last decade, it was about half.</h1>
-  <p class="dek">From <span data-k="headline.then.years"></span>, Dallas cleared <span class="num" data-k="headline.then.pct" data-f="pctr"></span> of
-    reported murders. From <span data-k="headline.now.years"></span>, it cleared <span class="num red" data-k="headline.now.pct" data-f="pctr"></span>.
-    We rebuilt the record from public data to see what's behind that drop, and found that the public data can't fully say.</p>
-  <p class="byline">By Forensic Four · Sources: FBI Uniform Crime Reports via the Murder Accountability Project, City of Dallas OpenData,
-    The Washington Post, U.S. Census Bureau, Federal Transit Administration</p>
+  <p class="dek"><span class="num" data-k="headline.then.pct" data-f="pctr"></span> cleared in <span data-k="headline.then.years"></span>.
+    <span class="num red" data-k="headline.now.pct" data-f="pctr"></span> in <span data-k="headline.now.years"></span>. The public data can't fully explain why.</p>
 </header>
 
 <figure>
   <p class="chart-title">Share of Dallas murders cleared each year</p>
-  <p class="chart-sub">The red area above the line is the share that went uncleared</p>
+  <p class="chart-sub">Red: the share left uncleared</p>
   <div class="box tall"><canvas id="hero"></canvas></div>
-  <figcaption>"Cleared" uses the FBI definition: an arrest, or closure by "exceptional means" such as the suspect's death. The FBI counts a
-    clearance in the year it happens, even for an older murder. <span data-k="partial_year"></span> is a partial year and isn't shown.
-    Source: Murder Accountability Project, Dallas Police Department (ORI TXDPD00), accessed <span data-k="fetched.map"></span>.</figcaption>
+  <figcaption>FBI definition of cleared (arrest or "exceptional means"). Source: Murder Accountability Project, Dallas PD. <span data-k="partial_year"></span> is partial and not shown.</figcaption>
 </figure>
 
 <div class="figures">
   <div><div class="v" data-k="headline.latest_reported" data-f="int"></div>
-    <div class="l">murders reported in <span data-k="headline.latest_year"></span></div></div>
+    <div class="l">murders in <span data-k="headline.latest_year"></span></div></div>
   <div><div class="v red" data-k="headline.latest_pct" data-f="pct1"></div>
-    <div class="l">cleared that year, <span data-k="headline.latest_cleared"></span> cases</div></div>
+    <div class="l">cleared in <span data-k="headline.latest_year"></span></div></div>
   <div><div class="v" data-k="gaps.summary.share" data-f="pct0"></div>
-    <div class="l">of those murders appear in the city's public data, <span data-k="gaps.summary.years"></span></div></div>
+    <div class="l">appear in the city's public data</div></div>
   <div><div class="v" data-k="headline.unsolved" data-f="int"></div>
-    <div class="l">more murders reported than cleared since 1965 (net)</div></div>
-</div>
-
-<h2>More murders, and fewer of them solved</h2>
-<div class="measure">
-  <p>The number of murders has risen and fallen in waves, peaking in the early 1990s. The clearance rate hasn't followed the waves back up.
-    The worst complete year in the record is <span class="num" data-k="headline.worst_year"></span>, when <span class="num red" data-k="headline.worst_pct" data-f="pct1"></span> of murders were cleared.</p>
+    <div class="l">more reported than cleared since 1965</div></div>
 </div>
 
 <figure>
-  <p class="chart-title">Murders reported to the FBI by Dallas police</p>
-  <p class="chart-sub">Each bar is one year; hover for the count and the number cleared</p>
-  <div class="box"><canvas id="counts"></canvas></div>
-  <figcaption>Source: Murder Accountability Project, FBI Uniform Crime Report counts. The pale bar for <span data-k="partial_year"></span> is a partial year.
-    The "net" figure above is reported minus cleared, summed over complete years. Because a clearance can belong to an older case, it isn't a count of open cases.</figcaption>
-</figure>
-
-<h2>Adjusted for a growing city</h2>
-<div class="measure">
-  <p>Dallas has grown, so counts alone can mislead. Dividing by the city's population gives the homicide rate. The Census series behind it
-    starts in 2005 and has no 2020 estimate, so the line breaks there instead of guessing.</p>
-</div>
-<figure>
-  <p class="chart-title">Murders per 100,000 Dallas residents</p>
+  <p class="chart-title">Murders per 100,000 residents</p>
   <div class="box short"><canvas id="rate"></canvas></div>
-  <figcaption>FBI murder count ÷ City of Dallas population (Census American Community Survey, 1-year estimates) × 100,000.</figcaption>
+  <figcaption>FBI murders ÷ Census city population. No Census estimate for 2020.</figcaption>
 </figure>
 
-<h2>Where cases went unsolved</h2>
-<div class="measure">
-  <p>The Washington Post collected case-level records for <span class="num" data-k="wapo.cases" data-f="int"></span> Dallas homicides
-    from <span data-k="wapo.first"></span> to <span data-k="wapo.last"></span>. Each dot is one case at block level. Orange means no arrest; green means closed.
-    The map shows no names and no case details.</p>
-</div>
-<figure>
-  <iframe class="mapframe" src="data/dallas_map.html" title="Map of Dallas homicides by outcome, 2007 to 2017" loading="lazy"></iframe>
-  <figcaption>The Washington Post, Unsolved Homicide Database (CC BY-NC-SA 4.0). The Post's "closed" includes closures without arrest, which isn't the same as the FBI definition above.</figcaption>
-</figure>
+<details class="more wide">
+  <summary>Murder counts by year, 1965–2025</summary>
+  <div><div class="box"><canvas id="counts"></canvas></div></div>
+</details>
 
-<h2>What's in this report</h2>
-<div class="measure">
-  <p><a href="gaps.html"><b>The Gaps.</b></a> The city's public incident data lists about half the murders Dallas reported to the FBI. We document the difference rather than explain it away.</p>
-  <p><a href="cleaning.html"><b>How We Cleaned It.</b></a> The problems hidden in five public datasets, and the Python libraries that fixed them.</p>
-  <p><a href="whatif.html"><b>What-If.</b></a> A clearance-rate dial, and an outside dataset: DART ridership set next to the murder count.</p>
-  <p><a href="track.html"><b>What Dallas Should Track.</b></a> Based on the data, what we think could help lower the homicide rate if Dallas tracked it, or did it differently.</p>
+<details class="more wide">
+  <summary>Map: where cases went unsolved, 2007–2017</summary>
+  <div><iframe class="mapframe" src="data/dallas_map.html" title="Map of Dallas homicides by outcome, 2007 to 2017" loading="lazy"></iframe>
+    <figcaption>Washington Post case data, block level, no names. Orange: no arrest. Green: closed.</figcaption></div>
+</details>
+
+<div class="links4">
+  <a href="gaps.html"><b>The Gaps</b><span>Half the murders aren't in the public data</span></a>
+  <a href="cleaning.html"><b>How We Cleaned It</b><span>12 fixes, 9 libraries</span></a>
+  <a href="whatif.html"><b>What-If</b><span>A clearance dial, and DART ridership</span></a>
+  <a href="track.html"><b>What Dallas Should Track</b><span>Our answer</span></a>
 </div>
 
 <nav class="pager"></nav>

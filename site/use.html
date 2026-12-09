@@ -7,64 +7,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
-<script src="assets/site.js?v=2"></script>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
 <article>
-
 <header class="lead">
   <p class="label">Using this</p>
-  <h1>Who this dashboard is for, and what's left to find out</h1>
-  <p class="dek">Every chart here rebuilds from public sources with a handful of commands. Anyone can use it, check it, or extend it.</p>
+  <h1>Who it's for, and what's left to find out</h1>
+  <p class="dek">Every chart rebuilds from public sources. Use it, check it, extend it.</p>
 </header>
 
-<h2>How it can be used</h2>
-<div class="measure">
-  <p><b>City council and staff</b> can use the Gaps page to ask why the public data and the FBI count differ, and the recommendations page as a checklist for the next open-data update.</p>
-  <p><b>Police analysts</b> get a public baseline. A department model with weapon, relationship and staffing data can be measured against the models we couldn't get past it.</p>
-  <p><b>Journalists</b> can check a number in minutes. Every figure comes with its source, its definition of "cleared," and the script that built it.</p>
-  <p><b>Residents</b> see sixty years in one chart, with partial years and definitions marked, so one bad year isn't mistaken for a trend.</p>
-  <p><b>Students and researchers</b> can clone the project, rerun it, and swap in a new outside dataset. The What-If page takes any factor with one value per year.</p>
-  <p><b>Other cities</b> can reuse it: change one FBI agency ID and one city data feed, and the same audit runs for another police department.</p>
+<h2>Who can use it</h2>
+<div class="rows">
+  <div><span class="big">City</span><span class="what">Council and staff<small>A checklist for the next open-data update.</small></span></div>
+  <div><span class="big">Police</span><span class="what">Analysts<small>A public baseline for their own models to beat.</small></span></div>
+  <div><span class="big">Press</span><span class="what">Journalists<small>Every number has a source, a definition and a script.</small></span></div>
+  <div><span class="big">Public</span><span class="what">Residents<small>Sixty years in one chart, partial years marked.</small></span></div>
+  <div><span class="big">Other</span><span class="what">Other cities<small>Change one agency ID and one data feed to rerun it.</small></span></div>
 </div>
 
-<h2>Room for further research</h2>
-<ol class="findings">
-  <li><h3>Match the public data to the FBI count, case by case</h3>
-    <p>Compare against the FBI's Crime Data Explorer and the department's Crime Analytics Dashboard to see which kinds of homicides are missing from the public data.</p></li>
-  <li><h3>Does clearing more cases go with fewer murders later?</h3>
-    <p>Test whether a high-clearance year is followed by fewer murders, across many cities, using the full FBI archive. That's the question behind the clearance dial.</p></li>
-  <li><h3>Transit at street level</h3>
-    <p>Join DART station ridership by month to police beats and homicide locations, instead of citywide yearly totals.</p></li>
-  <li><h3>Staffing and caseload</h3>
-    <p>Build a yearly detective-staffing series from city budgets and FBI employee counts, then retest the poverty result with staffing as a control.</p></li>
-  <li><h3>Peer cities</h3>
-    <p>The Washington Post's file covers 50 cities. Comparing Dallas with its peers would show whether its pattern is local or national.</p></li>
-  <li><h3>Time to clearance</h3>
-    <p>Once the city's status categories are documented, use them with the incident dates to measure how long cases take to clear.</p></li>
-</ol>
+<h2>Further research</h2>
+<div class="rows">
+  <div><span class="big red">1</span><span class="what">Match the public data to the FBI, case by case</span></div>
+  <div><span class="big red">2</span><span class="what">Do high-clearance years come before fewer murders?</span></div>
+  <div><span class="big red">3</span><span class="what">DART at station level, joined to police beats</span></div>
+  <div><span class="big red">4</span><span class="what">Retest poverty with detective staffing as a control</span></div>
+  <div><span class="big red">5</span><span class="what">Compare Dallas with the Post's other 49 cities</span></div>
+  <div><span class="big red">6</span><span class="what">Time from murder to clearance</span></div>
+</div>
 
-<h2>Rebuild every number yourself</h2>
-<div class="measure"><p>From an empty folder to this website. You'll need two free keys: a Dallas OpenData app token and a Census API key.</p></div>
-<pre><span class="c"># get the code and the exact library versions</span>
+<details class="more wide">
+  <summary>Rebuild every number yourself</summary>
+  <div><pre style="margin:0"><span class="c"># code and exact library versions</span>
 git clone https://github.com/peteEdu27/Forensic_Four.git
 cd Forensic_Four
 python -m venv .venv &amp;&amp; .venv\Scripts\activate
 pip install -r requirements.txt
 
-<span class="c"># download and clean every source (cached after the first run)</span>
-python -m src.get_data      <span class="c"># FBI counts + The Washington Post</span>
-python -m src.fetch_city    <span class="c"># Dallas OpenData   (needs DALLAS_APP_TOKEN)</span>
-python -m src.get_census    <span class="c"># Census ACS        (needs CENSUS_API_KEY)</span>
-python -m src.get_dart      <span class="c"># DART ridership    (no key)</span>
+<span class="c"># sources (cached after the first run)</span>
+python -m src.get_data      <span class="c"># FBI counts + Washington Post</span>
+python -m src.fetch_city    <span class="c"># needs DALLAS_APP_TOKEN</span>
+python -m src.get_census    <span class="c"># needs CENSUS_API_KEY</span>
+python -m src.get_dart
 python -m src.series
 python -m src.casemap
 python -m src.predict
 
-<span class="c"># write every number on this site, then open it</span>
+<span class="c"># every number on this site, then open it</span>
 python -m src.site_data
-python -m http.server -d site 8000</pre>
+python -m http.server -d site 8000</pre></div>
+</details>
 
 <nav class="pager"></nav>
 </article>

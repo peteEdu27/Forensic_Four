@@ -7,75 +7,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
-<script src="assets/site.js?v=2"></script>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
 <article>
-
 <header class="lead">
   <p class="label">Method</p>
-  <h1>Twelve problems hidden in five public datasets, and how we fixed each one</h1>
-  <p class="dek">Public data rarely arrives ready to use. Each of these would have quietly changed our numbers if we'd missed it.
-    Every fix is a Python script in the project, so anyone can rerun it and get the same results from the original sources.</p>
-  <p class="byline">Libraries: pandas, requests, python-dotenv, sqlite3, statsmodels, scikit-learn, scipy, folium and pytest. The full list is at the bottom of this page.</p>
+  <h1>Twelve problems hidden in five public datasets</h1>
+  <p class="dek">Each one would have quietly changed our numbers. Every fix is a script anyone can rerun.</p>
 </header>
 
-<h2>How the numbers are made</h2>
-<div class="measure">
-  <p><b>Download.</b> <code>get_data.py</code> pulls the FBI counts and The Washington Post's file. <code>fetch_city.py</code> pages through the Dallas OpenData API, and
-    <code>get_census.py</code> and <code>get_dart.py</code> pull the Census and transit data. Every download is cached, so a rerun doesn't depend on a live website.</p>
-  <p><b>Clean.</b> Keep only the Dallas Police Department, drop victim names on load, fix types and dates, and mark partial years.</p>
-  <p><b>Reduce.</b> <code>series.py</code> turns 186,519 national rows into a 61-row Dallas series. The city data is stored in SQLite so it can be queried with SQL.</p>
-  <p><b>Test.</b> <code>factor.py</code> runs the pre-registered poverty regression, and <code>predict.py</code> trains three models against a baseline.</p>
-  <p><b>Publish.</b> <code>site_data.py</code> writes every number on this website to one file. The pages only display that file. They don't calculate anything.</p>
+<div class="flow">
+  <div><b>Download</b>Five sources, cached</div>
+  <div><b>Clean</b>Filter, fix types, drop names</div>
+  <div><b>Reduce</b>186,519 rows → 61 years</div>
+  <div><b>Test</b>Regression and three models</div>
+  <div><b>Publish</b>One numbers file feeds this site</div>
 </div>
 
-<h2>The problems, and the fixes</h2>
+<h2>The fixes</h2>
 <div class="tablewrap"><table class="prose">
-  <thead><tr><th>Problem</th><th class="t">What was wrong</th><th class="t">How we fixed it</th><th class="t">Library</th></tr></thead>
+  <thead><tr><th>Problem</th><th class="t">Fix</th><th class="t">Library</th></tr></thead>
   <tbody>
-    <tr><td>Four cities named Dallas</td><td>Filtering the FBI file on <code>Agency == "Dallas"</code> also picks up Dallas, Georgia; Dallas, North Carolina; and Dallas, Oregon. The county sheriff is a separate agency.</td>
-      <td>Filter on the FBI agency ID, TXDPD00.</td><td>pandas</td></tr>
-    <tr><td>Columns weren't what we expected</td><td>The course example used <code>Year</code>, <code>Homicides</code> and <code>Cleared</code>. The real file uses <code>YEAR</code>, <code>MRD</code> and <code>CLR</code>.</td>
-      <td>Read the real header, and test the load against known values (1965: 116 reported, 109 cleared).</td><td>pandas, pytest</td></tr>
-    <tr><td>The download link moves</td><td>When the archive's link rotates, the server sends back a web page instead of the CSV.</td>
-      <td>Check the first bytes and stop with a clear error, instead of saving a web page as data.</td><td>requests</td></tr>
-    <tr><td>Wrong text encoding</td><td>The Washington Post's file is Latin-1, not UTF-8, so a plain load crashes.</td>
-      <td>Load it with <code>encoding="latin-1"</code>, then keep only Dallas.</td><td>pandas</td></tr>
-    <tr><td>Victim names in the file</td><td>The raw file includes first and last names.</td>
-      <td>Drop both name columns the moment the file is loaded, so no later script, chart or commit can see them.</td><td>pandas</td></tr>
-    <tr><td>Dates stored as numbers; ages as text</td><td>Dates look like 20070103, and age is "Unknown" for every Dallas case.</td>
-      <td>Parse dates with an explicit format. Drop age, sex and race from the model rather than dropping every case.</td><td>pandas, scikit-learn</td></tr>
-    <tr><td>API limits and paging</td><td>Without a token, the city API throttles requests, and each request returns only one page.</td>
-      <td>Use a free app token kept in <code>.env</code> (never committed), page through with <code>$offset</code>, and cache the raw result.</td><td>requests, python-dotenv</td></tr>
-    <tr><td>Locations packed inside another field</td><td>Latitude and longitude arrive inside a nested <code>geocoded_column</code> object.</td>
-      <td>Split them into their own columns, then store the table in SQLite.</td><td>pandas, sqlite3</td></tr>
-    <tr><td>Two labels for one crime</td><td>Murders are labeled MURDER or, from <span data-k="gaps.homicide_label_first_year"></span>, HOMICIDE. The category field is blank before 2017.</td>
-      <td>Match both labels in the offense description. Don't rely on the category field.</td><td>SQL</td></tr>
-    <tr><td>The missing 2020</td><td>The Census has no 2020 estimate, so a simple row shift for "last year's poverty" would give 2021 the 2019 value. Mismatched key types also make a merge return zero rows.</td>
-      <td>Lag by the year's value, not its position, and cast both join keys to whole numbers.</td><td>pandas</td></tr>
-    <tr><td>One row per mode per month</td><td>The federal transit file has separate rows for bus, light rail, commuter rail, vanpool and on-demand service, for every month.</td>
-      <td>Sum by calendar year, and mark any year with fewer than 12 months as partial.</td><td>pandas, requests</td></tr>
-    <tr><td>The year that isn't over</td><td>The newest FBI year (<span data-k="partial_year"></span>) is still being reported, so it looks artificially low.</td>
-      <td>Mark it partial and leave it out of every total, rate and test.</td><td>pandas</td></tr>
+    <tr><td>Four cities named Dallas</td><td>Filter on the FBI agency ID, TXDPD00</td><td>pandas</td></tr>
+    <tr><td>Column names didn't match the course example</td><td>Use the real header; test against 1965 (116 reported, 109 cleared)</td><td>pandas, pytest</td></tr>
+    <tr><td>Download link rotates to a web page</td><td>Check the first bytes; stop with a clear error</td><td>requests</td></tr>
+    <tr><td>Wrong text encoding</td><td>Load as Latin-1</td><td>pandas</td></tr>
+    <tr><td>Victim names in the raw file</td><td>Drop them the moment the file loads</td><td>pandas</td></tr>
+    <tr><td>Dates as numbers, every age "Unknown"</td><td>Parse with a format; leave age out of the model</td><td>pandas, scikit-learn</td></tr>
+    <tr><td>API throttling and paging</td><td>Private token, page with offsets, cache the result</td><td>requests, python-dotenv</td></tr>
+    <tr><td>Locations nested in one field</td><td>Split to latitude and longitude; store in SQLite</td><td>pandas, sqlite3</td></tr>
+    <tr><td>Two labels for murder</td><td>Match MURDER and HOMICIDE</td><td>SQL</td></tr>
+    <tr><td>No 2020 Census year</td><td>Lag by year value, not row; cast join keys</td><td>pandas</td></tr>
+    <tr><td>Transit rows per mode per month</td><td>Sum by year; flag partial years</td><td>pandas</td></tr>
+    <tr><td>Current year still being reported</td><td>Mark partial; leave out of totals</td><td>pandas</td></tr>
   </tbody></table></div>
 
-<h2 id="libraries">The libraries</h2>
-<div class="measure"><p>Exact versions are pinned in <code>requirements.txt</code>, so the same code gives the same answer on any machine.</p></div>
+<h2 id="libraries">Libraries</h2>
 <div class="tablewrap"><table class="prose" style="max-width:var(--measure);margin:0 auto">
   <tbody>
-    <tr><td>pandas</td><td>Loading, filtering, grouping by year, merging sources, and nearly every cleaning step</td></tr>
-    <tr><td>requests</td><td>Downloading every source and paging through the APIs</td></tr>
-    <tr><td>python-dotenv</td><td>Keeping API keys in a local file, out of the code and out of GitHub</td></tr>
-    <tr><td>sqlite3</td><td>Storing the city data as a database and querying it with SQL</td></tr>
-    <tr><td>statsmodels</td><td>The pre-registered regression of clearance on poverty</td></tr>
-    <tr><td>scikit-learn</td><td>Logistic regression, a decision tree, a neural net, and the train/test split</td></tr>
-    <tr><td>scipy</td><td>The correlation tests on the What-If page</td></tr>
-    <tr><td>folium</td><td>The case map</td></tr>
-    <tr><td>pytest</td><td>Tests that check the cleaning against known values</td></tr>
-    <tr><td>matplotlib, altair, streamlit</td><td>Our first charts and first dashboard, still in the project</td></tr>
-    <tr><td>Chart.js</td><td>The charts on this website</td></tr>
+    <tr><td>pandas</td><td>Loading, cleaning, grouping, merging</td></tr>
+    <tr><td>requests</td><td>Downloads and API paging</td></tr>
+    <tr><td>python-dotenv</td><td>Keeps API keys out of the code</td></tr>
+    <tr><td>sqlite3</td><td>City data as a SQL database</td></tr>
+    <tr><td>statsmodels</td><td>Poverty regression</td></tr>
+    <tr><td>scikit-learn</td><td>Three prediction models</td></tr>
+    <tr><td>scipy</td><td>Correlation tests</td></tr>
+    <tr><td>folium</td><td>Case map</td></tr>
+    <tr><td>pytest</td><td>Checks against known values</td></tr>
+    <tr><td>Chart.js</td><td>Charts on this site</td></tr>
   </tbody></table></div>
 
 <nav class="pager"></nav>

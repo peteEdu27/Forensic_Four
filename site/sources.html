@@ -7,30 +7,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
-<script src="assets/site.js?v=2"></script>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
 <article>
-
 <header class="lead">
   <p class="label">Sources</p>
-  <h1>Five public sources, and no numbers typed in by hand</h1>
-  <p class="dek" data-k="sources.intro"></p>
-  <p class="byline">Numbers built <span data-k="built"></span>. City data downloaded <span data-k="fetched.city"></span>; DART data downloaded <span data-k="fetched.dart"></span>.
-    <a href="data/site.json">See every number in one file</a>.</p>
+  <h1>Five public sources. No numbers typed by hand.</h1>
+  <p class="dek">Every number on this site is in <a href="data/site.json">one file</a>, built <span data-k="built"></span> by our scripts.</p>
 </header>
 
-<div id="sourcelist"></div>
+<div style="max-width:var(--measure);margin:24px auto 0;border-top:3px solid #111"><div id="sourcelist"></div></div>
 
-<p class="note"><b>Privacy</b><span data-k="sources.privacy"></span> Every finding on this site is an association, not a cause.</p>
+<p class="note"><b>Privacy</b><span data-k="sources.privacy"></span></p>
 
-<h2>Code</h2>
-<div class="measure">
-  <p>Every script, test and write-up, plus this website, is in the project's public repository:
-    <a href="https://github.com/peteEdu27/Forensic_Four">github.com/peteEdu27/Forensic_Four</a>. Raw downloads aren't committed; the scripts rebuild them.
-    The libraries we used, and what each one did, are listed on the <a href="cleaning.html#libraries">cleaning page</a>.</p>
-</div>
+<div class="measure"><p style="font:400 16px/1.5 var(--head)">Code: <a href="https://github.com/peteEdu27/Forensic_Four">github.com/peteEdu27/Forensic_Four</a>.
+  Libraries: see <a href="cleaning.html#libraries">How We Cleaned It</a>.</p></div>
 
 <nav class="pager"></nav>
 </article>
@@ -38,12 +31,14 @@
 <script>
 window.page = d => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("sourcelist").innerHTML = d.sources.list.map(s => `
-    <h2>${esc(s.name)}</h2>
-    <div class="measure"><p>${esc(s.what)} <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the source</a>.</p></div>
-    <div class="tablewrap" style="max-width:var(--measure)"><table class="prose"><tbody>
-      ${d.sources.details.map(x => `<tr><td>${esc(x.label)}</td><td>${esc(s[x.key])}</td></tr>`).join("")}
-    </tbody></table></div>`).join("");
+  document.getElementById("sourcelist").outerHTML = d.sources.list.map(s => `
+    <details class="more">
+      <summary>${esc(s.name)}</summary>
+      <div><p>${esc(s.what)} <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the source</a></p>
+        <table class="prose"><tbody>
+        ${d.sources.details.map(x => `<tr><td>${esc(x.label)}</td><td>${esc(s[x.key])}</td></tr>`).join("")}
+        </tbody></table></div>
+    </details>`).join("");
 };
 </script>
 </body>

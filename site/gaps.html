@@ -7,71 +7,58 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
 <article>
-
 <header class="lead">
   <p class="label">The gaps in the public data</p>
   <h1>About half of Dallas's murders don't appear in the city's own public data</h1>
-  <p class="dek">From <span data-k="gaps.summary.years"></span>, Dallas police reported <span class="num" data-k="gaps.summary.fbi_murders" data-f="int"></span> murders to the FBI.
-    The city's public incident data lists <span class="num" data-k="gaps.summary.city_rows" data-f="int"></span>. The other
-    <span class="num red" data-k="gaps.summary.missing" data-f="int"></span> can't be seen, mapped or checked by anyone outside the department.</p>
-  <p class="byline">We were asked to document this gap, not explain it away. This page shows what we found and what our data can and can't test.</p>
+  <p class="dek"><span class="num" data-k="gaps.summary.fbi_murders" data-f="int"></span> murders reported to the FBI, <span data-k="gaps.summary.years"></span>.
+    <span class="num" data-k="gaps.summary.city_rows" data-f="int"></span> in the city's public data. We document the gap; we don't explain it away.</p>
 </header>
 
 <figure>
-  <p class="chart-title">Murders reported to the FBI, and how many appear in the city's public data</p>
-  <div class="key"><span><i style="background:#111"></i>In the city's public data</span>
-    <span><i style="background:#f7e3e1;outline:1px solid #b3261e"></i>Reported to the FBI, but not in the public data</span></div>
+  <div class="key"><span><i style="background:#111"></i>In the public data</span>
+    <span><i style="background:#f7e3e1;outline:1px solid #b3261e"></i>Reported to the FBI, not in the public data</span></div>
   <div class="box"><canvas id="gap"></canvas></div>
-  <figcaption>City: Dallas OpenData Police Incidents (dataset qv6i-rri7), downloaded <span data-k="fetched.city"></span>; rows whose offense contains MURDER or
-    equals HOMICIDE, by service year. FBI: Murder Accountability Project, Dallas Police Department. The city data starts June 1, 2014;
-    the FBI count for <span data-k="partial_year"></span> is partial; and 2026 has no FBI count yet. The two sources measure different things, and we adjust neither one.</figcaption>
+  <figcaption>City: Dallas OpenData Police Incidents, downloaded <span data-k="fetched.city"></span>. FBI: Murder Accountability Project. 2014 and <span data-k="partial_year"></span> are partial years.</figcaption>
 </figure>
 
-<h2>Eight gaps we documented</h2>
-<ol class="findings">
-  <li><h3>The public data lists about half the FBI count</h3>
-    <p>The city says this data is published for research, that rows are filtered for privacy, that some homicides are first coded as other offenses
-      and reclassified later, and that the police department's Crime Analytics Dashboard is the authoritative source.</p>
-    <p class="evidence"><b>What we can test:</b> nothing about why. The filtering and reclassification happen before publication, so we report the gap as it stands.</p></li>
-  <li><h3>A second label, "HOMICIDE," appears in <span data-k="gaps.homicide_label_first_year"></span></h3>
-    <p><span class="num" data-k="gaps.homicide_label"></span> murders are labeled HOMICIDE instead of MURDER, all from <span data-k="gaps.homicide_label_first_year"></span> on.
-      A search for "MURDER" alone, which is the filter in our course handout, misses every one of them.</p>
-    <p class="evidence"><b>What we did:</b> searched for both labels. That's why our counts are higher than the handout's from 2018 on.</p></li>
-  <li><h3>No crime category before 2017</h3>
-    <p>The standard crime-category field is blank for all <span class="num" data-k="gaps.no_nibrs"></span> murder rows from 2014 through 2016. Filtering on it would quietly erase three years.</p>
-    <p class="evidence"><b>What we did:</b> filtered on the offense description, which is filled in for every year.</p></li>
-  <li><h3>One incident can appear more than once</h3>
-    <p>The data has <span class="num" data-k="gaps.city_total" data-f="int"></span> murder rows but <span class="num" data-k="gaps.duplicates"></span> fewer distinct incident numbers.
-      That's likely one row per victim or per offense, but the data doesn't say.</p>
-    <p class="evidence"><b>What we did:</b> counted rows and listed distinct incidents beside them. We don't guess which one the FBI counts.</p></li>
-  <li><h3>Three different meanings of "solved"</h3>
-    <p>The FBI counts an arrest or an "exceptional" closure, in the year it happens, so a year can include older cases. The Washington Post counts
-      arrests only. The city data has its own status field with its own categories.</p>
-    <p class="evidence"><b>What we did:</b> every chart and table names its definition, and we never put two definitions on one axis.</p></li>
-  <li><h3>Victim age, sex and race are blank</h3>
-    <p>In The Washington Post's Dallas file, all three are "Unknown" for <span class="num" data-k="wapo.unknown_age" data-f="int"></span> of
-      <span class="num" data-k="wapo.cases" data-f="int"></span> cases. There's no weapon and no victim–offender relationship, and the file ends in <span data-k="wapo.last"></span>.</p>
-    <p class="evidence"><b>What we can test:</b> none of those factors. That's why recording them is our first recommendation.</p></li>
-  <li><h3>No Census numbers for 2020, and none before 2005</h3>
-    <p>The Census Bureau's yearly estimates for Dallas start in 2005, and the 2020 release was withdrawn. The homicide rate and the poverty test both have that hole.</p>
-    <p class="evidence"><b>What we did:</b> left 2020 blank instead of filling it in.</p></li>
-  <li><h3>Transit data covers more than Dallas</h3>
-    <p>DART serves 13 member cities, and the federal ridership file fills in recent months with estimates. The ridership is regional; the murder count is for the city alone.</p>
-    <p class="evidence"><b>What we did:</b> said so wherever DART appears, and kept its findings to associations.</p></li>
-</ol>
+<h2>Eight gaps</h2>
+<div class="rows">
+  <div><span class="big red" data-k="gaps.summary.missing" data-f="int"></span>
+    <span class="what">murders the FBI counts that the public data doesn't list<small>Can't test why: filtering happens before publication.</small></span></div>
+  <div><span class="big" data-k="gaps.homicide_label"></span>
+    <span class="what">murders labeled "HOMICIDE," not "MURDER," since <span data-k="gaps.homicide_label_first_year"></span><small>A "MURDER" search misses them. We search both.</small></span></div>
+  <div><span class="big" data-k="gaps.no_nibrs"></span>
+    <span class="what">rows from 2014–2016 with no crime category<small>We filter on the offense text instead.</small></span></div>
+  <div><span class="big" data-k="gaps.duplicates"></span>
+    <span class="what">extra rows from incidents listed more than once<small>The data doesn't say why. We report rows and incidents.</small></span></div>
+  <div><span class="big">3</span>
+    <span class="what">definitions of "solved"<small>FBI, Washington Post and city each differ. Every chart names its own.</small></span></div>
+  <div><span class="big" data-k="wapo.unknown_age" data-f="int"></span>
+    <span class="what">cases with age, sex and race all "Unknown"<small>Out of <span data-k="wapo.cases" data-f="int"></span>. No weapon or relationship either.</small></span></div>
+  <div><span class="big">2020</span>
+    <span class="what">missing from the Census<small>No estimate that year and none before 2005. We leave it blank.</small></span></div>
+  <div><span class="big">13</span>
+    <span class="what">cities served by DART<small>Ridership is regional; murders are Dallas only.</small></span></div>
+</div>
 
-<h2>The full table</h2>
-<div class="measure"><p>"In public data" is the city rows ÷ the FBI count. Each "cleared" column uses its own source's definition, so the two can't be compared directly.</p></div>
-<div class="tablewrap"><table id="gaptable">
-  <thead><tr><th>Year</th><th>FBI count</th><th>City rows</th><th>In public data</th><th>Labeled HOMICIDE</th>
-    <th>FBI cleared</th><th>City status "cleared"</th><th class="t">Note</th></tr></thead>
-  <tbody></tbody></table></div>
+<details class="more wide">
+  <summary>The full year-by-year table</summary>
+  <div><div class="tablewrap" style="margin:0"><table id="gaptable">
+    <thead><tr><th>Year</th><th>FBI count</th><th>City rows</th><th>In public data</th><th>Labeled HOMICIDE</th>
+      <th>FBI cleared</th><th>City status "cleared"</th><th class="t">Note</th></tr></thead>
+    <tbody></tbody></table></div></div>
+</details>
+<details class="more">
+  <summary>What the city says about its data</summary>
+  <div><p>The portal says the data is published for research, rows are filtered for privacy, some homicides are coded as other offenses and reclassified later,
+    and the police department's Crime Analytics Dashboard is the authoritative source.</p></div>
+</details>
 
 <nav class="pager"></nav>
 </article>

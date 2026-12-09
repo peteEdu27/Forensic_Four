@@ -7,77 +7,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
 <article>
-
 <header class="lead">
   <p class="label">Our answer</p>
-  <h1>Based on the data, here's what we think could help lower the homicide rate if Dallas tracked it</h1>
-  <p class="dek">We tested what the public data lets anyone test. The clearest result is what we <i>couldn't</i> test, because the information
-    that would answer the question isn't published. Each recommendation below comes from a specific number in this report.</p>
-  <p class="byline">Every finding here is an association, not a cause. We don't claim any single policy would lower the homicide rate.</p>
+  <h1>What could help lower the homicide rate, if Dallas tracked it</h1>
+  <p class="dek">Our biggest finding is what we <i>couldn't</i> test, because the data isn't published. Associations only, never causes.</p>
 </header>
 
-<h2>What our three tests found</h2>
-<div class="measure">
-  <p><b>Poverty: the sign came out backwards.</b> We pre-registered that higher poverty would go with <i>lower</i> clearance. Over
-    <span class="num" data-k="factor.primary.n"></span> years, the data showed the opposite: <span class="num" data-k="factor.primary.coef" data-f="signed1"></span> points
-    of clearance per point of poverty (p = <span class="num" data-k="factor.primary.p" data-f="dec3"></span>, R² = <span class="num" data-k="factor.primary.r2" data-f="dec3"></span>).
-    Using last year's poverty rate instead, it wasn't significant (p = <span class="num" data-k="factor.lag1.p" data-f="dec3"></span>). We report it as found.
-    Detective staffing and changes in counting rules could be driving both series.</p>
-  <p><b>Prediction: no model beat the simplest guess.</b> Knowing only when and where a homicide happened, none of our three models beat always guessing "solved."</p>
+<h2>What our tests found</h2>
+<div class="rows">
+  <div><span class="big" data-k="factor.primary.p" data-f="dec3"></span>
+    <span class="what">Poverty: the sign came out backwards<small>Higher poverty went with higher clearance (<span data-k="factor.primary.coef" data-f="signed1"></span> pts), opposite our prediction. Not significant with a one-year lag.</small></span></div>
+  <div><span class="big red">0 of 3</span>
+    <span class="what">models beat the simplest guess<small>Time and place alone can't predict which cases go cold.</small></span></div>
+  <div><span class="big" data-k="outside.dart.murders_vs_trips.r" data-f="r"></span>
+    <span class="what">DART ridership and murders<small>Real, but citywide yearly totals are too coarse to go further.</small></span></div>
 </div>
 
-<figure style="max-width:var(--measure)">
-  <p class="chart-title">Model accuracy on <span data-k="model.test"></span> held-out cases</p>
-  <p class="chart-sub">The dashed line is the baseline: always guess "solved"</p>
-  <div class="box" style="height:230px"><canvas id="models"></canvas></div>
-  <figcaption>The Washington Post's Dallas cases: <span data-k="model.train"></span> for training and <span data-k="model.test"></span> for testing (random_state = 42).
-    Features: <span data-k="model.features"></span>. "Solved" means closed by arrest. Built by <code>src/predict.py</code>.</figcaption>
-</figure>
-
-<div class="measure">
-  <p><b>DART: a real association, but a coarse one.</b> Years with more DART trips had fewer murders (r = <span class="num" data-k="outside.dart.murders_vs_trips.r" data-f="r"></span>),
-    but year-over-year changes barely moved together (r = <span class="num" data-k="outside.dart.change_murders_vs_change_trips.r" data-f="r"></span>, not significant).
-    Citywide yearly totals can't take it further.</p>
+<h2>Seven things to track</h2>
+<div class="rows">
+  <div><span class="big red">1</span><span class="what">Weapon and victim–offender relationship<small>The two factors our model never got to test. Neither is in any public file.</small></span></div>
+  <div><span class="big red">2</span><span class="what">Every homicide the FBI counts, in one public file<small>Today: <span data-k="gaps.summary.city_rows" data-f="int"></span> public rows vs. <span data-k="gaps.summary.fbi_murders" data-f="int"></span> FBI murders.</small></span></div>
+  <div><span class="big red">3</span><span class="what">The date each case is cleared, under one definition<small>Shows whether the first days of an investigation matter most. We found three definitions.</small></span></div>
+  <div><span class="big red">4</span><span class="what">Detective staffing and caseload, every year<small>The top confounder in our poverty test, and nobody publishes it.</small></span></div>
+  <div><span class="big red">5</span><span class="what">Victim age, sex and race, in aggregate<small>"Unknown" for <span data-k="wapo.unknown_age" data-f="int"></span> of <span data-k="wapo.cases" data-f="int"></span> cases.</small></span></div>
+  <div><span class="big red">6</span><span class="what">Transit ridership by station and month<small>To test the DART link where people actually gather.</small></span></div>
+  <div><span class="big red">7</span><span class="what">Consistent crime labels, and 911 call history<small><span data-k="gaps.homicide_label"></span> rows use a second label; only a live call snapshot is public.</small></span></div>
 </div>
 
-<h2>Seven things Dallas should track, or do differently</h2>
-<div class="measure"><p>Ranked by how directly each one would let the city, or anyone, test what helps solve and prevent murders.</p></div>
-<ol class="findings">
-  <li><h3>Record the weapon and the victim–offender relationship, and publish them in aggregate</h3>
-    <p>These are the two factors our model never got to test. With them, Dallas could see which kinds of cases go cold, and put detective time there first.</p>
-    <p class="evidence"><b>From our data:</b> using time and place alone, no model beat the <span data-k="model.baseline" data-f="dec3"></span> baseline. Neither field is in any public file we used.</p></li>
-  <li><h3>Publish every homicide the FBI counts, in one public file</h3>
-    <p>Add a yearly note that reconciles the public data with the FBI count. Nobody can check clearance by neighborhood when half the cases aren't there.</p>
-    <p class="evidence"><b>From our data:</b> <span class="num" data-k="gaps.summary.city_rows" data-f="int"></span> public rows against
-      <span class="num" data-k="gaps.summary.fbi_murders" data-f="int"></span> FBI murders, <span data-k="gaps.summary.years"></span>.</p></li>
-  <li><h3>Publish the date each case is cleared, under one definition</h3>
-    <p>Time to clearance would show whether the first days of an investigation matter most in Dallas, and one definition would let the city, the FBI and researchers compare numbers.</p>
-    <p class="evidence"><b>From our data:</b> three definitions of "solved," and an FBI rate that mixes old and new cases in a single year.</p></li>
-  <li><h3>Publish detective staffing and caseload, every year</h3>
-    <p>Then "do more investigators go with more cases solved?" becomes a question anyone can test instead of argue about.</p>
-    <p class="evidence"><b>From our data:</b> staffing is the first confounder we named for the poverty result, and no yearly series exists in our sources.</p></li>
-  <li><h3>Fill in victim age, sex and race, in aggregate</h3>
-    <p>This is needed to see whether some victims' cases are cleared less often. It can be published without naming anyone.</p>
-    <p class="evidence"><b>From our data:</b> all three are "Unknown" for <span class="num" data-k="wapo.unknown_age" data-f="int"></span> of
-      <span class="num" data-k="wapo.cases" data-f="int"></span> Dallas cases in The Washington Post's file.</p></li>
-  <li><h3>Track where people gather: transit ridership by station and month</h3>
-    <p>Matched to police beats, station-level ridership could show whether busy public spaces go with fewer homicides nearby. That's a question worth testing, not a claim.</p>
-    <p class="evidence"><b>From our data:</b> citywide, r = <span data-k="outside.dart.murders_vs_trips.r" data-f="r"></span> over
-      <span data-k="outside.dart.murders_vs_trips.n"></span> years, but yearly totals are too coarse to go further.</p></li>
-  <li><h3>Keep crime labels consistent, and publish 911 call history</h3>
-    <p>Fill in the crime category back to 2014, use one label for homicide, and publish past calls for service so response times can be studied alongside clearance.</p>
-    <p class="evidence"><b>From our data:</b> the category is blank for <span data-k="gaps.no_nibrs"></span> rows from 2014–2016, <span data-k="gaps.homicide_label"></span> rows use a second label,
-      and the city publishes only a live snapshot of active calls.</p></li>
-</ol>
+<details class="more">
+  <summary>Model scores vs. the baseline</summary>
+  <div><div class="box" style="height:230px"><canvas id="models"></canvas></div>
+    <figcaption>Washington Post Dallas cases, <span data-k="model.test"></span> test cases. Features: <span data-k="model.features"></span>. Dashed line: always guess "solved."</figcaption></div>
+</details>
+<details class="more">
+  <summary>Poverty regression details</summary>
+  <div><p>clearance ~ poverty: coefficient <span data-k="factor.primary.coef" data-f="signed1"></span>, p = <span data-k="factor.primary.p" data-f="dec3"></span>,
+    R² = <span data-k="factor.primary.r2" data-f="dec3"></span>, n = <span data-k="factor.primary.n"></span> years. One-year lag: p = <span data-k="factor.lag1.p" data-f="dec3"></span>.
+    Pre-registered, and reported as found.</p></div>
+</details>
 
-<p class="note"><b>Why data, and not a policy?</b>Our data shows associations, not causes, so we won't say any one policy would lower the homicide rate.
-  What it does show clearly is that the questions that matter most can't be answered with what Dallas publishes today. Tracking these seven things is what makes those answers possible.</p>
+<p class="note"><b>Why data, not a policy</b>We can't claim any one policy lowers the homicide rate. Tracking these seven things is what would let Dallas find out.</p>
 
 <nav class="pager"></nav>
 </article>
