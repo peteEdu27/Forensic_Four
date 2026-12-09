@@ -7,42 +7,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </head>
 <body>
 <article>
 <header class="lead">
   <p class="label">Our answer</p>
   <h1>What could help lower the homicide rate, if Dallas tracked it</h1>
-  <p class="dek">Our biggest finding is what we <i>couldn't</i> test, because the data isn't published. Associations only, never causes.</p>
+  <p class="dek">Our biggest finding is what we <i>couldn't</i> test. Associations only, never causes.</p>
 </header>
 
 <h2>What our tests found</h2>
 <div class="rows">
   <div><span class="big" data-k="factor.primary.p" data-f="dec3"></span>
-    <span class="what">Poverty: the sign came out backwards<small>Higher poverty went with higher clearance (<span data-k="factor.primary.coef" data-f="signed1"></span> pts), opposite our prediction. Not significant with a one-year lag.</small></span></div>
+    <span class="what">Poverty: the sign came out backwards<small>Higher poverty went with higher clearance (<span data-k="factor.primary.coef" data-f="signed1"></span> pts). Not significant with a one-year lag.</small></span></div>
   <div><span class="big red">0 of 3</span>
     <span class="what">models beat the simplest guess<small>Time and place alone can't predict which cases go cold.</small></span></div>
   <div><span class="big" data-k="outside.dart.murders_vs_trips.r" data-f="r"></span>
-    <span class="what">DART ridership and murders<small>Real, but citywide yearly totals are too coarse to go further.</small></span></div>
+    <span class="what">DART ridership and murders<small>Real, but yearly citywide totals are too coarse to go further.</small></span></div>
 </div>
 
 <h2>Seven things to track</h2>
 <div class="rows">
-  <div><span class="big red">1</span><span class="what">Weapon and victim–offender relationship<small>The two factors our model never got to test. Neither is in any public file.</small></span></div>
+  <div><span class="big red">1</span><span class="what">Weapon and victim–offender relationship<small>In no public file.</small></span></div>
   <div><span class="big red">2</span><span class="what">Every homicide the FBI counts, in one public file<small>Today: <span data-k="gaps.summary.city_rows" data-f="int"></span> public rows vs. <span data-k="gaps.summary.fbi_murders" data-f="int"></span> FBI murders.</small></span></div>
-  <div><span class="big red">3</span><span class="what">The date each case is cleared, under one definition<small>Shows whether the first days of an investigation matter most. We found three definitions.</small></span></div>
-  <div><span class="big red">4</span><span class="what">Detective staffing and caseload, every year<small>The top confounder in our poverty test, and nobody publishes it.</small></span></div>
+  <div><span class="big red">3</span><span class="what">The date each case is cleared, under one definition<small>We found three definitions.</small></span></div>
+  <div><span class="big red">4</span><span class="what">Detective staffing and caseload, every year<small>The top confounder in our poverty test.</small></span></div>
   <div><span class="big red">5</span><span class="what">Victim age, sex and race, in aggregate<small>"Unknown" for <span data-k="wapo.unknown_age" data-f="int"></span> of <span data-k="wapo.cases" data-f="int"></span> cases.</small></span></div>
-  <div><span class="big red">6</span><span class="what">Transit ridership by station and month<small>To test the DART link where people actually gather.</small></span></div>
-  <div><span class="big red">7</span><span class="what">Consistent crime labels, and 911 call history<small><span data-k="gaps.homicide_label"></span> rows use a second label; only a live call snapshot is public.</small></span></div>
+  <div><span class="big red">6</span><span class="what">Transit ridership by station and month</span></div>
+  <div><span class="big red">7</span><span class="what">Consistent crime labels, and 911 call history</span></div>
 </div>
 
 <details class="more">
   <summary>Model scores vs. the baseline</summary>
-  <div><div class="box" style="height:230px"><canvas id="models"></canvas></div>
+  <div><div class="box" style="height:230px"><canvas id="models" role="img" aria-label="Bar chart of three model scores against the always-guess-solved baseline"></canvas></div>
     <figcaption>Washington Post Dallas cases, <span data-k="model.test"></span> test cases. Features: <span data-k="model.features"></span>. Dashed line: always guess "solved."</figcaption></div>
 </details>
 <details class="more">

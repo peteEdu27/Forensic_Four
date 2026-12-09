@@ -7,35 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </head>
 <body>
 <article>
 <header class="lead">
   <p class="label">What-if</p>
   <h1>In years when DART ridership was lower, Dallas tended to have more murders</h1>
-  <p class="dek">An association, not a cause, and mostly a long-term trend. But first: what if Dallas had cleared more cases?</p>
+  <p class="dek">An association, not a cause, and mostly a long-term trend.</p>
 </header>
 
-<div class="dial">
-  <div class="row"><span>If Dallas had cleared this share every year</span><span class="num" id="rate" style="font-size:28px">60%</span></div>
-  <input type="range" id="dial" min="30" max="90" step="1" value="60" aria-label="Clearance rate">
-  <div class="out" id="extra">–</div>
-  <div class="outl">more murders cleared, <span data-k="dial.years"></span> (actual: <span data-k="dial.actual_overall_pct" data-f="pct1"></span> overall)</div>
-</div>
-<details class="more">
-  <summary>How the dial works</summary>
-  <div><p>Same murders, same years. Only years below the dial add cases; years above it subtract nothing. <span data-k="partial_year"></span> is left out.
-    It doesn't show that more clearances would mean fewer murders. That's a question for further research.</p></div>
-</details>
-
-<h2>DART ridership vs. murders</h2>
 <figure>
   <div class="key"><span><i style="background:#111;height:3px;vertical-align:3px"></i>DART trips, millions</span>
     <span><i style="background:#f7e3e1;outline:1px solid #b3261e"></i>Murders</span></div>
-  <div class="box"><canvas id="dart"></canvas></div>
+  <div class="box"><canvas id="dart" role="img" aria-label="Chart by year of DART trips in millions and Dallas murders"></canvas></div>
   <figcaption>FTA National Transit Database (DART, all modes), downloaded <span data-k="fetched.dart"></span>. Murders: FBI via Murder Accountability Project.</figcaption>
 </figure>
 
@@ -49,13 +36,25 @@
   <div class="faded"><div class="h">Trips vs. clearance</div><div class="r" data-k="outside.dart.clearance_vs_trips.r" data-f="r"></div>
     Not significant</div>
 </div>
-<p class="note"><b>The honest read</b>The link holds without the pandemic, but fades once the long-term trend is removed. Shared causes can move both, and DART serves 13 cities.
-  Station-level data would be needed to test it.</p>
+<p class="note"><b>The honest read</b>The link survives without the pandemic years but fades once the long-term trend is removed. Shared causes can move both, and DART serves 13 cities.</p>
 
 <details class="more wide">
   <summary>Each year as one dot</summary>
-  <div><div class="box short"><canvas id="scatter"></canvas></div>
+  <div><div class="box short"><canvas id="scatter" role="img" aria-label="Scatter plot, one dot per year, of DART trips against murders"></canvas></div>
     <figcaption>Hollow dots: 2020–2022.</figcaption></div>
+</details>
+
+<h2>What if Dallas had cleared more?</h2>
+<div class="dial">
+  <div class="row"><span>If Dallas had cleared this share every year</span><span class="num" id="rate" style="font-size:28px">60%</span></div>
+  <input type="range" id="dial" min="30" max="90" step="1" value="60" aria-label="Clearance rate">
+  <div class="out" id="extra" aria-live="polite">–</div>
+  <div class="outl">more murders cleared, <span data-k="dial.years"></span> (actual: <span data-k="dial.actual_overall_pct" data-f="pct1"></span> overall)</div>
+</div>
+<details class="more">
+  <summary>How the dial works</summary>
+  <div><p>Same murders, same years. Only years below the dial add cases; years above it subtract nothing. <span data-k="partial_year"></span> is left out.
+    It doesn't show that more clearances would mean fewer murders. That's a question for further research.</p></div>
 </details>
 
 <nav class="pager"></nav>

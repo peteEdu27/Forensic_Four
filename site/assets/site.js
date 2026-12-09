@@ -7,9 +7,9 @@
 const PAGES = [
   ["index.html", "The Story"],
   ["gaps.html", "The Gaps"],
-  ["cleaning.html", "How We Cleaned It"],
+  ["cleaning.html", "Cleaning"],
   ["whatif.html", "What-If"],
-  ["track.html", "What Dallas Should Track"],
+  ["track.html", "What to Track"],
   ["use.html", "Using This"],
   ["sources.html", "Sources"],
 ];

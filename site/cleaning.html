@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script src="assets/site.js?v=3"></script>
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script src="assets/site.js?v=4"></script>
 </head>
 <body>
 <article>
@@ -26,38 +26,43 @@
   <div><b>Publish</b>One numbers file feeds this site</div>
 </div>
 
-<h2>The fixes</h2>
+<h2>The four fixes that mattered most</h2>
 <div class="tablewrap"><table class="prose">
   <thead><tr><th>Problem</th><th class="t">Fix</th><th class="t">Library</th></tr></thead>
   <tbody>
     <tr><td>Four cities named Dallas</td><td>Filter on the FBI agency ID, TXDPD00</td><td>pandas</td></tr>
+    <tr><td>Two labels for murder</td><td>Match MURDER and HOMICIDE</td><td>SQL</td></tr>
+    <tr><td>Victim names in the raw file</td><td>Drop them the moment the file loads</td><td>pandas</td></tr>
+    <tr><td>Current year still being reported</td><td>Mark partial; leave out of totals</td><td>pandas</td></tr>
+  </tbody></table></div>
+<details class="more wide">
+  <summary>Eight more fixes</summary>
+  <div><div class="tablewrap" style="margin:0"><table class="prose">
+  <tbody>
     <tr><td>Column names didn't match the course example</td><td>Use the real header; test against 1965 (116 reported, 109 cleared)</td><td>pandas, pytest</td></tr>
     <tr><td>Download link rotates to a web page</td><td>Check the first bytes; stop with a clear error</td><td>requests</td></tr>
     <tr><td>Wrong text encoding</td><td>Load as Latin-1</td><td>pandas</td></tr>
-    <tr><td>Victim names in the raw file</td><td>Drop them the moment the file loads</td><td>pandas</td></tr>
     <tr><td>Dates as numbers, every age "Unknown"</td><td>Parse with a format; leave age out of the model</td><td>pandas, scikit-learn</td></tr>
     <tr><td>API throttling and paging</td><td>Private token, page with offsets, cache the result</td><td>requests, python-dotenv</td></tr>
     <tr><td>Locations nested in one field</td><td>Split to latitude and longitude; store in SQLite</td><td>pandas, sqlite3</td></tr>
-    <tr><td>Two labels for murder</td><td>Match MURDER and HOMICIDE</td><td>SQL</td></tr>
     <tr><td>No 2020 Census year</td><td>Lag by year value, not row; cast join keys</td><td>pandas</td></tr>
     <tr><td>Transit rows per mode per month</td><td>Sum by year; flag partial years</td><td>pandas</td></tr>
-    <tr><td>Current year still being reported</td><td>Mark partial; leave out of totals</td><td>pandas</td></tr>
-  </tbody></table></div>
+  </tbody></table></div></div>
+</details>
 
 <h2 id="libraries">Libraries</h2>
-<div class="tablewrap"><table class="prose" style="max-width:var(--measure);margin:0 auto">
-  <tbody>
-    <tr><td>pandas</td><td>Loading, cleaning, grouping, merging</td></tr>
-    <tr><td>requests</td><td>Downloads and API paging</td></tr>
-    <tr><td>python-dotenv</td><td>Keeps API keys out of the code</td></tr>
-    <tr><td>sqlite3</td><td>City data as a SQL database</td></tr>
-    <tr><td>statsmodels</td><td>Poverty regression</td></tr>
-    <tr><td>scikit-learn</td><td>Three prediction models</td></tr>
-    <tr><td>scipy</td><td>Correlation tests</td></tr>
-    <tr><td>folium</td><td>Case map</td></tr>
-    <tr><td>pytest</td><td>Checks against known values</td></tr>
-    <tr><td>Chart.js</td><td>Charts on this site</td></tr>
-  </tbody></table></div>
+<div class="libs">
+  <div><b>pandas</b>Cleaning and merging</div>
+  <div><b>requests</b>Downloads, API paging</div>
+  <div><b>python-dotenv</b>Keys out of the code</div>
+  <div><b>sqlite3</b>City data in SQL</div>
+  <div><b>statsmodels</b>Poverty regression</div>
+  <div><b>scikit-learn</b>Three models</div>
+  <div><b>scipy</b>Correlation tests</div>
+  <div><b>folium</b>Case map</div>
+  <div><b>pytest</b>Known-value checks</div>
+  <div><b>Chart.js</b>Charts on this site</div>
+</div>
 
 <nav class="pager"></nav>
 </article>

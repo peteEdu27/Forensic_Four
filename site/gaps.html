@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </head>
 <body>
 <article>
@@ -23,29 +23,35 @@
 <figure>
   <div class="key"><span><i style="background:#111"></i>In the public data</span>
     <span><i style="background:#f7e3e1;outline:1px solid #b3261e"></i>Reported to the FBI, not in the public data</span></div>
-  <div class="box"><canvas id="gap"></canvas></div>
+  <div class="box"><canvas id="gap" role="img" aria-label="Stacked bar chart by year: murders in the city public data versus murders reported to the FBI but not in it"></canvas></div>
   <figcaption>City: Dallas OpenData Police Incidents, downloaded <span data-k="fetched.city"></span>. FBI: Murder Accountability Project. 2014 and <span data-k="partial_year"></span> are partial years.</figcaption>
 </figure>
 
-<h2>Eight gaps</h2>
+<h2>The three biggest gaps</h2>
 <div class="rows">
   <div><span class="big red" data-k="gaps.summary.missing" data-f="int"></span>
-    <span class="what">murders the FBI counts that the public data doesn't list<small>Can't test why: filtering happens before publication.</small></span></div>
+    <span class="what">murders the FBI counts that the public data doesn't list<small>We can't test why. Filtering happens before publication.</small></span></div>
+  <div><span class="big">3</span>
+    <span class="what">definitions of "solved"<small>FBI, Washington Post and city differ. Every chart names its own.</small></span></div>
   <div><span class="big" data-k="gaps.homicide_label"></span>
     <span class="what">murders labeled "HOMICIDE," not "MURDER," since <span data-k="gaps.homicide_label_first_year"></span><small>A "MURDER" search misses them. We search both.</small></span></div>
+</div>
+
+<details class="more">
+  <summary>Five smaller gaps</summary>
+  <div><div class="rows" style="margin:0">
   <div><span class="big" data-k="gaps.no_nibrs"></span>
     <span class="what">rows from 2014–2016 with no crime category<small>We filter on the offense text instead.</small></span></div>
   <div><span class="big" data-k="gaps.duplicates"></span>
     <span class="what">extra rows from incidents listed more than once<small>The data doesn't say why. We report rows and incidents.</small></span></div>
-  <div><span class="big">3</span>
-    <span class="what">definitions of "solved"<small>FBI, Washington Post and city each differ. Every chart names its own.</small></span></div>
   <div><span class="big" data-k="wapo.unknown_age" data-f="int"></span>
     <span class="what">cases with age, sex and race all "Unknown"<small>Out of <span data-k="wapo.cases" data-f="int"></span>. No weapon or relationship either.</small></span></div>
   <div><span class="big">2020</span>
     <span class="what">missing from the Census<small>No estimate that year and none before 2005. We leave it blank.</small></span></div>
   <div><span class="big">13</span>
     <span class="what">cities served by DART<small>Ridership is regional; murders are Dallas only.</small></span></div>
-</div>
+  </div></div>
+</details>
 
 <details class="more wide">
   <summary>The full year-by-year table</summary>
