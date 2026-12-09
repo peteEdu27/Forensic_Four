@@ -103,6 +103,11 @@ def make_map(w, years="2007–2017"):
     n_open = int((w["disposition"] == OPEN).sum())
     m.get_root().html.add_child(
         folium.Element(legend_html(n_open, len(w) - n_open, years)))
+    # browser auto-dark / contrast modes otherwise repaint the SVG dots grey
+    m.get_root().header.add_child(folium.Element(
+        '<meta name="color-scheme" content="only light">'
+        '<style>:root, svg, .leaflet-interactive { color-scheme: only light; '
+        'forced-color-adjust: none; }</style>'))
     return m
 
 
