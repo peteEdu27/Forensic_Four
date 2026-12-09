@@ -41,7 +41,7 @@
 <details class="more wide">
   <summary>Murders per 100,000 residents, 2005–2024</summary>
   <div><div class="box short"><canvas id="rate" role="img" aria-label="Line chart of Dallas murders per 100,000 residents by year"></canvas></div>
-    <figcaption>FBI murders ÷ Census city population. No Census estimate for 2020.</figcaption></div>
+    <figcaption>FBI murders ÷ Census city population (ACS 1-year). 2020 is left blank: the Census Bureau withdrew that year's 1-year release, so there is no population to divide by.</figcaption></div>
 </details>
 
 <details class="more wide">
@@ -116,7 +116,28 @@ window.page = d => {
   });
 
   const t = d.outside.table.filter(r => r.year >= 2005);
+  // Mark each year with no population estimate (2020) right on the chart.
+  const gapNote = {
+    id: "gapNote",
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: a, scales: { x } } = chart;
+      t.forEach((r, i) => {
+        if (r.rate_per_100k != null) return;
+        const px = x.getPixelForValue(i);
+        ctx.save();
+        ctx.strokeStyle = C.mid; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(px, a.top + 34); ctx.lineTo(px, a.bottom); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = C.body; ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.font = "700 12px 'Libre Franklin', Arial, sans-serif";
+        ctx.fillText(`${r.year}: no data`, px, a.top);
+        ctx.font = "400 12px 'Libre Franklin', Arial, sans-serif";
+        ctx.fillText("no Census estimate", px, a.top + 15);
+        ctx.restore();
+      });
+    },
+  };
   new Chart(document.getElementById("rate"), {
+    plugins: [gapNote],
     type: "line",
     data: { labels: t.map(r => r.year),
       datasets: [{ data: t.map(r => r.rate_per_100k), borderColor: C.ink, backgroundColor: C.ink,
