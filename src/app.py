@@ -394,6 +394,20 @@ if page == "Series":
     flagged, why = reasons[0]
     st.altair_chart(series_chart(view, flagged))
     st.caption(f"Open circle: {PARTIAL_YEAR} isn't finished yet. Dashed line: {flagged}.")
+    html('<h3 style="margin-top:36px">Murders reported vs. murders solved</h3>')
+    counts = view.dropna(subset=["reported"])
+    x = alt.X("year:O", title=None, axis=alt.Axis(labelAngle=-90, labelOverlap=True))
+    tip = [alt.Tooltip("year:O", title="Year"),
+           alt.Tooltip("reported:Q", title="Reported", format=",.0f"),
+           alt.Tooltip("cleared:Q", title="Solved", format=",.0f")]
+    reported = alt.Chart(counts).mark_bar(color="#cdb495").encode(
+        x=x, y=alt.Y("reported:Q", title="Murders"), tooltip=tip)
+    solved = alt.Chart(counts).mark_bar(color="#e3a008", size=6).encode(
+        x=x, y="cleared:Q", tooltip=tip)
+    st.altair_chart((reported + solved).properties(height=320))
+    st.caption("Tan bar: murders reported. Gold bar: murders solved that year (FBI "
+               "count, which can include older cases).")
+
     st.markdown(f"**Odd year: {flagged}.** {why}")
     with st.expander("Other odd years"):
         for year, reason in reasons[1:]:
