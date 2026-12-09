@@ -26,7 +26,7 @@ POINTS_FILE = Path("reports/map_points.csv")
 
 EXPECTED_MARKERS = 1567
 OPEN = "Open/No arrest"
-OPEN_COLOR, CLOSED_COLOR = "orange", "green"
+OPEN_COLOR, CLOSED_COLOR = "red", "blue"
 
 DALLAS_CENTER = [32.78, -96.80]
 
@@ -97,7 +97,7 @@ def make_map(w, years="2007–2017"):
         color = marker_color(row["disposition"])
         folium.CircleMarker(
             location=[row["lat"], row["lon"]],
-            radius=3, color=color, fill=True, fill_opacity=0.6, weight=1,
+            radius=4, color="white", fill=True, fill_color=color, fill_opacity=0.9, weight=0.8,
         ).add_to(m)
 
     n_open = int((w["disposition"] == OPEN).sum())
