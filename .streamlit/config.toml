@@ -1,9 +1,9 @@
 [theme]
-base = "dark"
-primaryColor = "#f2b632"
-backgroundColor = "#0b0d10"
-secondaryBackgroundColor = "#141922"
-textColor = "#e9e6df"
-borderColor = "#262e3a"
+base = "light"
+primaryColor = "#d99a00"
+backgroundColor = "#f7f4ee"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#17191e"
+borderColor = "#e3ddd0"
 baseRadius = "10px"
-chartCategoricalColors = ["#f2b632", "#6cb4c9", "#d9775a", "#9aa5b4"]
+chartCategoricalColors = ["#d99a00", "#2b7a8c", "#c0573a", "#6b7280"]

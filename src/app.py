@@ -49,13 +49,13 @@ st.set_page_config(page_title=APP_NAME, layout="wide")
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
-:root { --bg:#0b0d10; --surface:#141922; --line:#262e3a; --ink:#e9e6df;
-        --muted:#8d96a3; --amber:#f2b632; --teal:#6cb4c9; }
+:root { --bg:#f7f4ee; --surface:#ffffff; --line:#e3ddd0; --ink:#17191e;
+        --muted:#6b7280; --amber:#e3a008; --amber-ink:#9a6400; --teal:#2b7a8c; --soft:#3f444d; }
 html, body, .stApp, .stMarkdown, p, li, label, input, button, textarea {
   font-family: "Inter", system-ui, sans-serif !important; }
 .stApp { background:
-  radial-gradient(1200px 500px at 85% -10%, rgba(242,182,50,.07), transparent 60%),
-  radial-gradient(900px 500px at -10% 10%, rgba(108,180,201,.06), transparent 60%), var(--bg); }
+  radial-gradient(1200px 500px at 85% -10%, rgba(227,160,8,.10), transparent 60%),
+  radial-gradient(900px 500px at -10% 10%, rgba(43,122,140,.06), transparent 60%), var(--bg); }
 header[data-testid="stHeader"] { background: transparent; height: 0; }
 .block-container { max-width: 1160px; padding-top: 1.2rem !important; padding-bottom: 4rem; }
 p, li { font-size: 16.5px; line-height: 1.6; color: var(--ink); }
@@ -76,10 +76,10 @@ h2 { font-size: 34px !important; } h3 { font-size: 24px !important; }
 
 /* nav */
 .st-key-page { position: sticky; top: 0; z-index: 999; margin-bottom: 8px;
-  background: rgba(11,13,16,.82); backdrop-filter: blur(14px);
+  background: rgba(247,244,238,.88); backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 0 0 100vmax rgba(11,13,16,.82); clip-path: inset(0 -100vmax); }
+  box-shadow: 0 0 0 100vmax rgba(247,244,238,.88); clip-path: inset(0 -100vmax); }
 .st-key-page [role="radiogroup"] { justify-content: center; gap: 2px; flex-wrap: wrap; }
 .st-key-page [data-testid="stRadioOption"] { padding: 13px 8px 11px; margin: 0; cursor: pointer;
                      border-bottom: 2px solid transparent; transition: all .15s; }
@@ -89,16 +89,16 @@ h2 { font-size: 34px !important; } h3 { font-size: 24px !important; }
   color: var(--muted); }
 .st-key-page [data-testid="stRadioOption"]:hover p { color: var(--ink); }
 .st-key-page [data-selected="true"] { border-bottom-color: var(--amber); }
-.st-key-page [data-selected="true"] p { color: var(--amber); }
+.st-key-page [data-selected="true"] p { color: var(--amber-ink); }
 
 /* hero */
 .hero { position: relative; padding: 64px 0 40px; margin-bottom: 18px; }
 .tape { height: 10px; margin: 0 0 40px; opacity: .9; border-radius: 2px;
-  background: repeating-linear-gradient(-45deg, var(--amber) 0 16px, #0b0d10 16px 32px); }
-.hero .kicker { color: var(--amber); }
+  background: repeating-linear-gradient(-45deg, var(--amber) 0 16px, #17191e 16px 32px); }
+.hero .kicker { color: var(--amber-ink); }
 .hero .big { font-family: "Fraunces", serif; font-weight: 700; color: var(--amber);
   font-size: clamp(110px, 17vw, 210px); line-height: .9; letter-spacing: -.04em;
-  margin: 18px 0 8px; text-shadow: 0 0 60px rgba(242,182,50,.18);
+  margin: 18px 0 8px; text-shadow: none;
   animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .hero .claim { font-family: "Fraunces", serif !important; font-size: clamp(26px, 3.2vw, 40px);
   line-height: 1.18; max-width: 900px; color: var(--ink); margin: 0;
@@ -109,13 +109,13 @@ h2 { font-size: 34px !important; } h3 { font-size: 24px !important; }
 
 /* chapter header */
 .chapter { padding: 46px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
-.chapter .mono { color: var(--amber); }
+.chapter .mono { color: var(--amber-ink); }
 .chapter h1 { font-family: "Fraunces", serif; font-size: clamp(38px, 5vw, 58px);
   line-height: 1.04; margin: 10px 0 12px; padding: 0; color: var(--ink); }
-.chapter .take { font-size: 20px; color: #c9c5bc; max-width: 820px; line-height: 1.45; }
+.chapter .take { font-size: 20px; color: var(--soft); max-width: 820px; line-height: 1.45; }
 
 /* cards, metrics */
-[data-testid="stMetric"] { background: var(--surface); border: 1px solid var(--line);
+[data-testid="stMetric"] { background: var(--surface); box-shadow: 0 1px 2px rgba(23,25,30,.05); border: 1px solid var(--line);
   border-top: 3px solid var(--amber); border-radius: 10px; padding: 18px 20px; }
 [data-testid="stMetricLabel"] p { font-family: "JetBrains Mono", monospace !important;
   text-transform: uppercase; letter-spacing: .1em; font-size: 11px !important;
@@ -129,25 +129,25 @@ h2 { font-size: 34px !important; } h3 { font-size: 24px !important; }
 [data-testid="stExpander"] details { background: var(--surface); border-color: var(--line); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
         padding: 22px 24px; height: 100%; }
-.card .n { font-family: "Fraunces", serif; color: var(--amber); font-size: 34px; line-height: 1; }
+.card .n { font-family: "Fraunces", serif; color: var(--amber-ink); font-size: 34px; line-height: 1; }
 .card h4 { margin: 10px 0 6px; font-size: 19px !important; }
-.card p { color: #c9c5bc; font-size: 15px; margin: 0; }
+.card p { color: var(--soft); font-size: 15px; margin: 0; }
 .quote { border-left: 3px solid var(--amber); padding: 6px 0 6px 20px; margin: 10px 0 26px;
   font-family: "Fraunces", serif; font-size: 24px; line-height: 1.35; color: var(--ink); }
 
 /* buttons */
 .stButton > button, .stDownloadButton > button, .stLinkButton > a {
-  background: transparent; color: var(--amber) !important; border: 1px solid var(--amber);
+  background: transparent; color: var(--amber-ink) !important; border: 1px solid var(--amber);
   border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 12px;
   letter-spacing: .08em; text-transform: uppercase; padding: 8px 20px; }
 .stButton > button:hover, .stDownloadButton > button:hover, .stLinkButton > a:hover {
-  background: var(--amber); color: #0b0d10 !important; border-color: var(--amber); }
+  background: var(--amber); color: #17191e !important; border-color: var(--amber); }
 a { color: var(--teal) !important; }
 
 .footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
   color: var(--muted); display: flex; justify-content: space-between; gap: 20px;
   flex-wrap: wrap; }
-.footer i { font-family: "Fraunces", serif; color: #c9c5bc; font-size: 15px; }
+.footer i { font-family: "Fraunces", serif; color: var(--soft); font-size: 15px; }
 </style>
 """
 
@@ -272,10 +272,10 @@ def gap_chart(gap: pd.DataFrame) -> alt.LayerChart:
            alt.Tooltip("fbi_reported:Q", title="Reported to FBI"),
            alt.Tooltip("city_feed:Q", title="In city feed"),
            alt.Tooltip("missing_from_feed:Q", title="Missing from feed")]
-    fbi = alt.Chart(gap).mark_bar(color="#2b3442", size=34, cornerRadiusTopLeft=3,
+    fbi = alt.Chart(gap).mark_bar(color="#e3ddd0", size=34, cornerRadiusTopLeft=3,
                                   cornerRadiusTopRight=3).encode(
         x=x, y=alt.Y("fbi_reported:Q", title="Murders"), tooltip=tip)
-    feed = alt.Chart(gap).mark_bar(color="#f2b632", size=16, cornerRadiusTopLeft=2,
+    feed = alt.Chart(gap).mark_bar(color="#e3a008", size=16, cornerRadiusTopLeft=2,
                                    cornerRadiusTopRight=2).encode(
         x=x, y="city_feed:Q", tooltip=tip)
     return (fbi + feed).properties(height=330)
@@ -479,13 +479,13 @@ if page == "What-If":
         fit = association(s, extra, col)
         rows = fit["rows"]
 
-        points = alt.Chart(rows).mark_circle(size=90, color="#f2b632", opacity=.85).encode(
+        points = alt.Chart(rows).mark_circle(size=90, color="#e3a008", opacity=.9).encode(
             x=alt.X(f"{col}:Q", title=label, scale=alt.Scale(zero=False)),
             y=alt.Y("clearance_pct:Q", title=FBI_LABEL, scale=alt.Scale(domain=[0, 100])),
             tooltip=[alt.Tooltip("year:Q", format="d"),
                      alt.Tooltip(f"{col}:Q", format=".1f"),
                      alt.Tooltip("clearance_pct:Q", title="clearance %", format=".1f")])
-        line = points.transform_regression(col, "clearance_pct").mark_line(color="#6cb4c9", strokeWidth=2)
+        line = points.transform_regression(col, "clearance_pct").mark_line(color="#2b7a8c", strokeWidth=2)
         st.altair_chart(points + line)
 
         a, b, c = st.columns(3)
@@ -540,11 +540,11 @@ if page == "Recommendations":
         html(f'<div class="card" style="margin-bottom:18px"><div class="n">{i:02d}</div>'
              f'<h4>{rec["title"]}</h4>'
              f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;'
-             f'margin-top:12px"><div><div class="mono" style="color:#8d96a3">What the '
+             f'margin-top:12px"><div><div class="mono" style="color:#6b7280">What the '
              f'data shows</div><p style="margin-top:6px">{rec["found"]}</p></div>'
-             f'<div><div class="mono" style="color:#f2b632">What we suggest</div>'
+             f'<div><div class="mono" style="color:#9a6400">What we suggest</div>'
              f'<p style="margin-top:6px">{rec["do"]}</p></div></div>'
-             f'<div class="mono" style="color:#8d96a3;margin-top:16px">Evidence → '
+             f'<div class="mono" style="color:#6b7280;margin-top:16px">Evidence → '
              f'{rec["see"]}</div></div>')
 
 
