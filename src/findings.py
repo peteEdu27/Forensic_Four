@@ -95,5 +95,5 @@ USES = [
 
 FURTHER_RESEARCH = [
     "Compare Dallas with Houston, San Antonio, and Fort Worth on the same FBI definition.",
-    "Add weapon type and victim-offender relationship to the data, then re-run the models.",
+    "Implement and analyze murder to clearance times.",
 ]

@@ -87,9 +87,6 @@ ESRI_ATTR = "Tiles &copy; Esri"
 
 def make_map(w, years="2007–2017"):
     """One CircleMarker per case, colored by disposition, plus a legend."""
-    # default OpenStreetMap tiles (deck 10, slide 6) get blocked in some
-    # environments, and the supplement's "cartodbpositron" now needs a CARTO
-    # API key and can render blank. Esri's basemap needs neither.
     m = folium.Map(location=DALLAS_CENTER, zoom_start=11,
                     tiles=ESRI_TILES, attr=ESRI_ATTR)
 
@@ -103,7 +100,6 @@ def make_map(w, years="2007–2017"):
     n_open = int((w["disposition"] == OPEN).sum())
     m.get_root().html.add_child(
         folium.Element(legend_html(n_open, len(w) - n_open, years)))
-    # browser auto-dark / contrast modes otherwise repaint the SVG dots grey
     m.get_root().header.add_child(folium.Element(
         '<meta name="color-scheme" content="only light">'
         '<style>:root, svg, .leaflet-interactive { color-scheme: only light; '
