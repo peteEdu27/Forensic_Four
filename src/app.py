@@ -299,6 +299,16 @@ if page == "Overview":
              f'{fbi - feed:,} missing, and no public document says why. Anyone studying '
              f'Dallas homicide from the open data alone starts with about half the '
              f'picture.</p></div>')
+        shown = feed / fbi
+        html(f'<div style="display:flex;height:64px;border-radius:10px;overflow:hidden;'
+             f'margin:8px 0 6px;font-family:Fraunces,serif;font-size:26px;font-weight:700">'
+             f'<div style="width:{shown:.1%};background:#e3a008;color:#1f1a16;display:flex;'
+             f'align-items:center;padding-left:20px">{shown:.0%} in city data</div>'
+             f'<div style="width:{1 - shown:.1%};background:#4e3d2e;color:#fbf7f0;'
+             f'display:flex;align-items:center;justify-content:flex-end;padding-right:20px">'
+             f'{1 - shown:.0%} missing</div></div>'
+             f'<div class="mono" style="color:#7d6650;margin-bottom:28px">Out of every '
+             f'murder Dallas reported to the FBI, {span}</div>')
         a, b, c = st.columns(3)
         a.metric(f"Reported to the FBI, {span}", f"{fbi:,}")
         b.metric(f"In the city's public feed, {span}", f"{feed:,}")
