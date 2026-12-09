@@ -23,11 +23,13 @@ import streamlit as st
 from src.casemap import (EXPECTED_MARKERS, OPEN, OPEN_COLOR, POINTS_FILE, in_years,
                          make_map, year_label)
 from src.charts import full_range
-from src.dashboard import (complete_years, extra_cleared, headline_stats,
-                           read_text_if_exists, year_span)
+from src.dashboard import (association, complete_years, extra_cleared, fitted_clearance,
+                           headline_stats, read_text_if_exists, year_span)
+from src import findings
+from src.get_extra import OUT as EXTRA_FILE
 from src.factor import OLS_OUT
 from src import cleaning
-from src.queries import murders_by_year, top_beats
+from src.queries import CITY_BY_YEAR_FILE, TOP_BEATS_FILE, murders_by_year, top_beats
 from src.series import PARTIAL_YEAR, suspicious_years
 from src.sources import DETAILS, INTRO, PRIVACY, SOURCES
 
@@ -43,9 +45,78 @@ APP_NAME = "The Dallas Clearance Project"
 FBI_LABEL = "Clearance (%) — FBI UCR definition"
 
 st.set_page_config(page_title=APP_NAME, layout="wide")
-st.title(APP_NAME)
-st.caption("Forensic Four · ITSS/OPRE 3312 · FBI UCR via Murder Accountability "
-           "Project; Washington Post; Dallas OpenData")
+
+st.markdown("""
+<style>
+html, body, [class*="css"], .stApp, .stMarkdown, button, input {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+               "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+.stApp { background: #ffffff; color: #1d1d1f; }
+header[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1080px; padding-top: 0 !important; }
+
+.hero { text-align: center; padding: 72px 16px 40px; background: #f5f5f7;
+        box-shadow: 0 0 0 100vmax #f5f5f7; clip-path: inset(0 -100vmax);
+        margin-bottom: 8px; }
+.hero .eyebrow { font-size: 17px; font-weight: 600; color: #bf4800; margin-bottom: 6px; }
+.hero h1 { font-size: 56px; line-height: 1.07; font-weight: 600;
+           letter-spacing: -0.005em; color: #1d1d1f; margin: 0; padding: 0; }
+.hero p { font-size: 21px; line-height: 1.38; color: #6e6e73;
+          max-width: 680px; margin: 14px auto 0; }
+
+h1, h2, h3 { color: #1d1d1f !important; font-weight: 600 !important;
+             letter-spacing: -0.015em; }
+h2 { font-size: 40px !important; }
+h3 { font-size: 28px !important; }
+p, li { font-size: 17px; line-height: 1.47; }
+[data-testid="stCaptionContainer"] { color: #6e6e73 !important; }
+
+.st-key-page {
+  position: sticky; top: 0; z-index: 999;
+  background: rgba(251,251,253,0.8); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid #d2d2d7; margin-bottom: 40px;
+  box-shadow: 0 0 0 100vmax rgba(251,251,253,0.8); clip-path: inset(0 -100vmax);
+}
+.st-key-page [role="radiogroup"] { justify-content: center; gap: 8px; flex-wrap: wrap; }
+.st-key-page label { padding: 12px 14px; margin: 0; cursor: pointer;
+                     border-bottom: 2px solid transparent; }
+.st-key-page label > div:first-child { display: none; }
+.st-key-page label p { font-size: 13px !important; color: #1d1d1f; opacity: .8; }
+.st-key-page label:hover p { opacity: 1; }
+.st-key-page label:has(input:checked) { border-bottom-color: #1d1d1f; }
+.st-key-page label:has(input:checked) p { opacity: 1; font-weight: 600; }
+
+[data-testid="stMetric"], [data-testid="stExpander"], .stAlert,
+[data-testid="stDataFrame"], [data-testid="stVegaLiteChart"] {
+  background: #f5f5f7; border: none !important; border-radius: 18px; padding: 20px;
+}
+[data-testid="stMetricValue"] { font-size: 40px; font-weight: 600; color: #1d1d1f; }
+[data-testid="stMetricLabel"] { color: #6e6e73; }
+
+.stButton > button, .stDownloadButton > button {
+  background: #0071e3; color: #fff; border: none; border-radius: 980px;
+  padding: 8px 22px; font-size: 17px;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+  background: #0077ed; color: #fff;
+}
+a { color: #0066cc !important; text-decoration: none; }
+a:hover { text-decoration: underline; }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown(f"""
+<div class="hero">
+  <div class="eyebrow">Forensic Four</div>
+  <h1>{APP_NAME}</h1>
+  <p>How often Dallas solves its murders — and why it matters.<br>
+  <span style="font-size:14px">ITSS/OPRE 3312 · FBI UCR via Murder Accountability
+  Project · Washington Post · Dallas OpenData</span></p>
+</div>
+""", unsafe_allow_html=True)
 
 
 # ============================================================
@@ -61,14 +132,20 @@ def load_series() -> pd.DataFrame:
 
 @st.cache_data
 def load_top_beats() -> pd.DataFrame | None:
-    return top_beats(DB_FILE) if DB_FILE.exists() else None
+    if DB_FILE.exists():
+        return top_beats(DB_FILE)
+    path = ROOT / TOP_BEATS_FILE
+    return pd.read_csv(path) if path.exists() else None
 
 
 @st.cache_data
 def load_city_by_year() -> pd.DataFrame | None:
-    if not DB_FILE.exists():
+    if DB_FILE.exists():
+        city = murders_by_year(DB_FILE)
+    elif (ROOT / CITY_BY_YEAR_FILE).exists():
+        city = pd.read_csv(ROOT / CITY_BY_YEAR_FILE)
+    else:
         return None
-    city = murders_by_year(DB_FILE)
     city["year"] = city["year"].astype(int)     # servyr is stored as a float
     return city
 
@@ -92,10 +169,72 @@ def load_importances() -> pd.Series | None:
     return pd.read_csv(IMPORTANCES_FILE, index_col=0).squeeze("columns")
 
 
+@st.cache_data
+def load_extra() -> pd.DataFrame | None:
+    return pd.read_csv(EXTRA_FILE) if EXTRA_FILE.exists() else None
+
+
 s = load_series()
-(tab_series, tab_map, tab_whatif, tab_model, tab_method, tab_sources,
- tab_cleaning) = st.tabs(["Series", "Map", "What-If", "Model", "Methodology",
-                          "Data Sources", "Data Cleaning"])
+PAGES = ["Overview", "Series", "Map", "What-If", "Model", "What We Can't Claim",
+         "Recommendations", "Use & Next Steps", "Data Cleaning", "Data Sources",
+         "Methodology"]
+page = st.radio("Section", PAGES, horizontal=True, label_visibility="collapsed",
+                key="page")
+
+
+# ============================================================
+# Overview: the hook - our strongest finding, stated first
+# ============================================================
+
+if page == "Overview":
+    city = load_city_by_year()
+    stats = headline_stats(s)
+    if city is not None:
+        gap = cleaning.fbi_vs_city(s, city)
+        gap = gap[gap["year"] != PARTIAL_YEAR]
+        fbi, feed = int(gap["fbi_reported"].sum()), int(gap["city_feed"].sum())
+        span = year_span(gap)
+        st.markdown(f"## Dallas's public crime feed lists only {feed / fbi:.0%} of the "
+                    f"murders the city reported to the FBI, {span}.")
+        st.write(f"{fbi:,} murders reported to the FBI; {feed:,} in the public incident "
+                 f"feed. {fbi - feed:,} are missing, and no public document says why. "
+                 "Anyone measuring Dallas homicide from the open data alone is working "
+                 "with about half the picture.")
+        a, b, c = st.columns(3)
+        a.metric("Reported to the FBI", f"{fbi:,}", span, delta_color="off")
+        b.metric("In the city's public feed", f"{feed:,}", span, delta_color="off")
+        c.metric("Murders not cleared, net", f"{stats['unsolved']:,}",
+                 year_span(complete_years(s)), delta_color="off")
+    else:
+        st.markdown(f"## {stats['unsolved']:,} Dallas murders went uncleared, net, "
+                    f"{year_span(complete_years(s))}.")
+        st.info(cleaning.CITY_MISSING)
+    st.caption("Counts: FBI UCR via Murder Accountability Project and City of Dallas "
+               f"OpenData. {PARTIAL_YEAR} is left out as a partial year. Aggregate counts "
+               "only. See the Data Cleaning tab for the year-by-year table.")
+
+    st.subheader("Today's briefing")
+    for col, (step, where) in zip(st.columns(len(findings.BRIEFING)), findings.BRIEFING):
+        col.markdown(f"**{step}**\n\n{where}")
+
+
+# ============================================================
+# What we can't claim: the honesty section
+# ============================================================
+
+if page == "What We Can't Claim":
+    st.header("What we can't claim")
+    st.markdown("\n".join(f"- {item}" for item in findings.CANT_CLAIM))
+    st.header("Confounders")
+    cols = st.columns(2)
+    for i, (name, text) in enumerate(findings.CONFOUNDERS):
+        with cols[i % 2].container(border=True):
+            st.markdown(f"**{name}**\n\n{text}")
+    if findings.CROSS_EXAM:
+        st.header("Cross-examination: the hardest challenges, and our answers")
+        for attack, response in findings.CROSS_EXAM:
+            with st.container(border=True):
+                st.markdown(f"**The challenge:** {attack}\n\n**Our response:** {response}")
 
 
 # ============================================================
@@ -121,7 +260,7 @@ def series_chart(view: pd.DataFrame, flagged: int) -> alt.LayerChart:
     return alt.layer(*layers).properties(height=420)
 
 
-with tab_series:
+if page == "Series":
     stats = headline_stats(s)
     c1, c2, c3 = st.columns(3)
     c1.metric("Cumulative unsolved (net)", f"{stats['unsolved']:,}",
@@ -156,7 +295,7 @@ with tab_series:
 # Map: week 10's map, rebuilt for the years picked on the slider
 # ============================================================
 
-with tab_map:
+if page == "Map":
     points = load_points()
     if points is not None:
         first, last = int(points.year.min()), int(points.year.max())
@@ -195,7 +334,7 @@ with tab_map:
 # What-If: the counterfactual slider
 # ============================================================
 
-with tab_whatif:
+if page == "What-If":
     st.header("What if Dallas had held a different clearance rate?")
     rate = st.slider("Counterfactual clearance %", 30, 90, 62)
     cs = complete_years(s)
@@ -211,12 +350,57 @@ with tab_whatif:
         "partial year. \"Cleared\" is the FBI definition, which includes exceptional "
         "means and prior-year cases.")
 
+    st.header("What if the city around the cases had been different?")
+    st.write("Two outside yearly numbers from FRED (Federal Reserve Bank of St. Louis), "
+             "set against Dallas clearance: home prices in the Dallas metro, and Dallas "
+             "County unemployment.")
+    extra = load_extra()
+    if extra is None:
+        st.info("reports/fred_dallas.csv not found. Run `python -m src.get_extra` "
+                "(no API key needed), then reload.")
+    else:
+        factors = {"Home price index (Dallas-Plano-Irving, 1995 Q1 = 100)": "home_price_index",
+                   "Dallas County unemployment rate (%)": "county_unemployment"}
+        label = st.selectbox("Outside factor", list(factors))
+        col = factors[label]
+        fit = association(s, extra, col)
+        rows = fit["rows"]
+
+        points = alt.Chart(rows).mark_circle(size=80, color="#0071e3").encode(
+            x=alt.X(f"{col}:Q", title=label, scale=alt.Scale(zero=False)),
+            y=alt.Y("clearance_pct:Q", title=FBI_LABEL, scale=alt.Scale(domain=[0, 100])),
+            tooltip=[alt.Tooltip("year:Q", format="d"),
+                     alt.Tooltip(f"{col}:Q", format=".1f"),
+                     alt.Tooltip("clearance_pct:Q", title="clearance %", format=".1f")])
+        line = points.transform_regression(col, "clearance_pct").mark_line(color="#86868b")
+        st.altair_chart(points + line)
+
+        a, b, c = st.columns(3)
+        a.metric("Years compared", f"{fit['n']}", year_span(rows), delta_color="off")
+        b.metric("Correlation (r)", f"{fit['r']:+.2f}")
+        c.metric("Line slope", f"{fit['slope']:+.2f} pts", f"clearance per unit", delta_color="off")
+
+        lo, hi = float(rows[col].min()), float(rows[col].max())
+        value = st.slider(f"What if {label.split(' (')[0].lower()} had been…", lo, hi,
+                          float(rows[col].median()))
+        pct = fitted_clearance(fit, value)
+        st.metric("Clearance the line associates with that value",
+                  f"{pct:.0f}%",
+                  f"≈ {int(extra_cleared(rows, pct).sum()):,} more cleared over "
+                  f"{year_span(rows)}", delta_color="off")
+        st.caption(
+            "An association across yearly city-wide numbers, not a cause. Few years, "
+            "both series trend over time, and a third factor (staffing, reporting rules) "
+            "could drive both. The slider stays inside the values Dallas actually saw. "
+            f"Source: FRED series ATNHPIUS19124Q and TXDALL3URN, annual means, complete "
+            f"years only; clearance is the FBI definition, {PARTIAL_YEAR} left out.")
+
 
 # ============================================================
 # Model: week 13's importances + our three careful sentences
 # ============================================================
 
-with tab_model:
+if page == "Model":
     imp = load_importances()
     notes = read_text_if_exists(MODEL_NOTES_FILE)
     if imp is None:
@@ -232,11 +416,34 @@ with tab_model:
         st.markdown(notes)
 
 
+if page == "Recommendations":
+    st.header("What could help lower the homicide rate")
+    st.markdown(f"#### {findings.PITCH}")
+    st.info(findings.CAVEAT)
+    for i, rec in enumerate(findings.RECOMMENDATIONS, 1):
+        with st.container(border=True):
+            st.subheader(f"{i}. {rec['title']}")
+            found, do = st.columns(2)
+            found.markdown(f"**What the data shows**\n\n{rec['found']}")
+            do.markdown(f"**What we suggest**\n\n{rec['do']}")
+            st.caption(f"Evidence: {rec['see']}")
+
+
+if page == "Use & Next Steps":
+    st.header("How this dashboard can be used")
+    cols = st.columns(2)
+    for i, (title, text) in enumerate(findings.USES):
+        with cols[i % 2].container(border=True):
+            st.markdown(f"**{title}**\n\n{text}")
+    st.header("Room for further research")
+    st.markdown("\n".join(f"- {item}" for item in findings.FURTHER_RESEARCH))
+
+
 # ============================================================
 # Methodology (stretch): definitions, sources, the week-12 factor result
 # ============================================================
 
-with tab_method:
+if page == "Methodology":
     st.markdown(read_text_if_exists(SOURCES_FILE) or "reports/SOURCES.md is missing.")
     ols = read_text_if_exists(ROOT / OLS_OUT)
     if ols:
@@ -248,7 +455,7 @@ with tab_method:
 # Data Sources: where every number comes from (text in src/sources.py)
 # ============================================================
 
-with tab_sources:
+if page == "Data Sources":
     st.header("Where our data comes from")
     st.write(INTRO)
     for source in SOURCES:
@@ -275,7 +482,7 @@ GAP_COLUMNS = {
     "solved_gap": "Solved gap",
 }
 
-with tab_cleaning:
+if page == "Data Cleaning":
     st.header("Data gaps and cleaning")
     st.write(cleaning.INTRO)
 

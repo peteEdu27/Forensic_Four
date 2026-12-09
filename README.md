@@ -16,19 +16,22 @@ pip install -r requirements.txt
 pytest
 python -m src.get_data         # downloads both sources into data/
 python -m src.fetch_city       # wk11: needs DALLAS_APP_TOKEN in .env -> data/case.db
+python -m src.queries          # exports reports/city_by_year.csv + top_beats.csv (aggregate)
 python -m src.series           # writes reports/dallas_series.csv + sanity checks
 python -m src.charts           # writes reports/clearance_trend.png
 python -m src.casemap          # writes reports/dallas_map.html + map_points.csv (year slider)
 python -m src.get_census       # wk12: needs CENSUS_API_KEY in .env -> data/census_dallas.csv
 python -m src.factor           # wk12: OLS -> reports/factor_ols.txt (see factor_writeup.md)
 python -m src.predict          # wk13: 3 models -> reports/feature_importances.csv
+python -m src.get_extra        # What-If outside data (FRED, no key) -> reports/fred_dallas.csv
 streamlit run src/app.py       # wk14: the dashboard -> http://localhost:8501
 ```
 
 ## The dashboard (wk14)
 
-`streamlit run src/app.py` from the repo root. Tabs: Series, Map, What-If, Model, Methodology,
-Data Sources, Data Cleaning.
+`streamlit run src/app.py` from the repo root. Tabs, in briefing order: Overview (the hook), Series, Map, What-If, Model (the evidence),
+What We Can't Claim (the honesty), Recommendations, Use & Next Steps (the handoff), then
+Data Cleaning, Data Sources, Methodology as the appendix.
 The app reads `reports/` and imports from `src/`; it rewrites nothing.
 
 `data/case.db` is gitignored and needs `DALLAS_APP_TOKEN` to build, so the app does **not**

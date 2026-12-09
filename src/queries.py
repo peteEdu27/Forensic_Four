@@ -35,10 +35,19 @@ def murders_by_year(db=DB) -> pd.DataFrame:
         con.close()
 
 
+# Aggregate exports, committed so the app runs without the gitignored case.db
+CITY_BY_YEAR_FILE = Path("reports/city_by_year.csv")
+TOP_BEATS_FILE = Path("reports/top_beats.csv")
+
+
 def main():
     con = sqlite3.connect(DB)
     for q in (Q1, Q2, Q3):
         print(pd.read_sql(q, con), "\n")
+    con.close()
+    murders_by_year().astype({"year": int}).to_csv(CITY_BY_YEAR_FILE, index=False)
+    top_beats().to_csv(TOP_BEATS_FILE, index=False)
+    print(f"wrote {CITY_BY_YEAR_FILE} and {TOP_BEATS_FILE}")
 
 
 if __name__ == "__main__":

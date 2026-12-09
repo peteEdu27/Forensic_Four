@@ -32,6 +32,26 @@ def extra_cleared(s: pd.DataFrame, rate_pct: float) -> pd.Series:
     return (cf_cleared - s["cleared"]).clip(lower=0)
 
 
+def association(s: pd.DataFrame, extra: pd.DataFrame, col: str) -> dict:
+    """Clearance % vs one outside yearly factor: rows, Pearson r, and a straight-line fit.
+
+    Complete years only, and only years both sources have. A fit is a description
+    of the past years, not a cause.
+    """
+    both = (complete_years(s)[["year", "reported", "cleared", "clearance"]]
+            .merge(extra[["year", col]], on="year").dropna())
+    both["clearance_pct"] = both["clearance"] * 100
+    x, y = both[col], both["clearance_pct"]
+    slope = x.cov(y) / x.var()
+    return {"rows": both, "n": len(both), "r": float(x.corr(y)),
+            "slope": float(slope), "intercept": float(y.mean() - slope * x.mean())}
+
+
+def fitted_clearance(fit: dict, value: float) -> float:
+    """The line's clearance % at value, clipped to 0-100."""
+    return min(100.0, max(0.0, fit["intercept"] + fit["slope"] * value))
+
+
 def year_span(s: pd.DataFrame) -> str:
     return f"{int(s['year'].min())}–{int(s['year'].max())}"
 

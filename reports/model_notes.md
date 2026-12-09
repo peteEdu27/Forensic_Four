@@ -57,7 +57,12 @@ disagree with the national pattern. It never tested it.
 
 ## Cross-examination
 
-The two strongest attacks received in cross-examination were:
+The two strongest challenges we expect, and our answers:
 
-1. **[SQUAD TO FILL IN: attack 1]** Our response: **[SQUAD TO FILL IN]**
-2. **[SQUAD TO FILL IN: attack 2]** Our response: **[SQUAD TO FILL IN]**
+1. **"Your models lost to the baseline, so what is the point of the model at all?"** Our response:
+   the loss *is* the finding. Time and place alone do not predict which Dallas cases go cold. The
+   features that matter nationally (weapon, victim-offender relationship) are missing from the public
+   file, which is why our first recommendation is to record them.
+2. **"One random split could be luck."** Our response: we re-ran it on 50 other random splits and on
+   a split that kept linked victims together. The models stayed 1.1 to 1.6 points below the baseline
+   on average, so the result is not one unlucky split.
