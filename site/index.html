@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dallas Clearance Project</title>
+<meta name="description" content="Sixty years of Dallas homicide clearance, the gaps in the public data, and what Dallas could track to do better.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<div class="hero"><div class="in">
+  <p class="kicker">Forensic Four · Dallas homicide, 1965–today</p>
+  <h1>In Dallas, about half of all murders now go <em>uncleared</em>. The public data can't fully tell us why.</h1>
+  <p class="lede">We rebuilt sixty years of Dallas Police homicide clearance from public sources,
+  checked the city's own data against what was reported to the FBI, and asked one question:
+  if Dallas tracked things differently, could it do better?</p>
+</div></div>
+
+<main>
+  <div class="stats">
+    <div class="stat"><div class="v"><span data-k="headline.latest_reported" data-f="int"></span></div>
+      <div class="l">murders Dallas police reported to the FBI in <span data-k="headline.latest_year"></span></div></div>
+    <div class="stat"><div class="v hot"><span data-k="headline.latest_pct" data-f="pct1"></span></div>
+      <div class="l">of them cleared that year (<span data-k="headline.latest_cleared" data-f="int"></span> cases, FBI definition)</div></div>
+    <div class="stat"><div class="v"><span data-k="gaps.summary.share" data-f="pct0"></span></div>
+      <div class="l">of FBI-counted murders appear in the city's public incident feed, <span data-k="gaps.summary.years"></span></div></div>
+    <div class="stat"><div class="v"><span data-k="headline.unsolved" data-f="int"></span></div>
+      <div class="l">more murders reported than cleared, <span data-k="headline.years"></span> (net, see note)</div></div>
+  </div>
+
+  <section>
+    <h2>Sixty years of murders and clearances</h2>
+    <p class="sub">Bars are murders Dallas police reported each year. The line is the share cleared,
+      by arrest or by "exceptional means" such as the suspect dying. That's the FBI's definition.
+      Hover over any year for its numbers.</p>
+    <div class="chart">
+      <div class="legend"><span><i style="background:#cbc3b3"></i>Murders reported</span>
+        <span><i style="background:#c2410c"></i>Cleared (%), right axis</span>
+        <span><i style="background:#e9e3d6;border:1px dashed #5f5d58"></i><span data-k="partial_year"></span> is a partial year</span></div>
+      <div class="box"><canvas id="series"></canvas></div>
+      <p class="caption">Source: Murder Accountability Project, FBI Uniform Crime Report counts for Dallas PD
+        (agency ORI TXDPD00), accessed <span data-k="fetched.map"></span>. Worst complete year:
+        <span class="num" data-k="headline.worst_year"></span> at <span class="num" data-k="headline.worst_pct" data-f="pct1"></span>.
+        Best: <span class="num" data-k="headline.best_year"></span> at <span class="num" data-k="headline.best_pct" data-f="pct1"></span>.
+        The FBI counts a clearance in the year it happens, even for an older murder, so a year's rate can move
+        without any change in that year's cases. That's also why the "net" figure above isn't a count of open cases.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The homicide rate, per 100,000 residents</h2>
+    <p class="sub">Counts grow with the city, so we also divide by population. The Census population
+      series starts in 2005, and there's no 2020 estimate, so the line has a gap there.</p>
+    <div class="chart short">
+      <div class="box"><canvas id="rate"></canvas></div>
+      <p class="caption">FBI murders (Murder Accountability Project) ÷ City of Dallas population
+        (Census ACS 1-year) × 100,000. Computed in <code>src/site_data.py</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where cases went unsolved, 2007–2017</h2>
+    <p class="sub">Each dot is one homicide from The Washington Post's Dallas file, placed at block level.
+      Orange: open, no arrest. Green: closed. No names or case details are shown.</p>
+    <iframe class="mapframe" src="data/dallas_map.html" title="Map of Dallas homicides by outcome, 2007 to 2017" loading="lazy"></iframe>
+    <p class="caption">Built by <code>src/casemap.py</code> from the Washington Post Unsolved Homicide Database
+      (CC BY-NC-SA 4.0). This file uses a different definition of "solved" than the FBI, so don't compare the two directly.</p>
+  </section>
+
+  <section>
+    <h2>How to read this site</h2>
+    <div class="grid">
+      <div class="card hotline"><span class="tag">1 · The Gaps</span><h3>The data disagrees with itself</h3>
+        <p>The city's public feed lists about half the murders the FBI counts. We document that gap instead of explaining it away.</p>
+        <p><a href="gaps.html">See the gaps →</a></p></div>
+      <div class="card coolline"><span class="tag cool">2 · Cleaning</span><h3>What we fixed, and with what</h3>
+        <p>Four cities named Dallas, a file in the wrong encoding, names to strip out. Every fix, and the Python library that did it.</p>
+        <p><a href="cleaning.html">How we cleaned it →</a></p></div>
+      <div class="card goldline"><span class="tag gold">3 · What-If</span><h3>Turn the dial, add DART</h3>
+        <p>What if Dallas had cleared more cases? And does transit ridership move with murders? An association, honestly labeled.</p>
+        <p><a href="whatif.html">Try the what-if →</a></p></div>
+      <div class="card hotline"><span class="tag">4 · The answer</span><h3>What Dallas should track</h3>
+        <p>Based on the data, here's what we think could help lower the homicide rate if Dallas tracked it or did it differently.</p>
+        <p><a href="track.html">Our recommendations →</a></p></div>
+    </div>
+  </section>
+
+  <div class="next"></div>
+</main>
+
+<script>
+window.page = d => {
+  const s = d.series;
+  const P = d.partial_year;
+  new Chart(document.getElementById("series"), {
+    data: {
+      labels: s.map(r => r.year),
+      datasets: [
+        { type: "line", label: "Cleared", yAxisID: "pct", data: s.map(r => r.clearance * 100),
+          borderColor: C.hot, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: .25,
+          segment: { borderDash: ctx => s[ctx.p1DataIndex].year === P ? [5, 4] : undefined } },
+        { type: "bar", label: "Murders reported", yAxisID: "n", data: s.map(r => r.reported),
+          backgroundColor: s.map(r => r.year === P ? "#e9e3d6" : "#cbc3b3"),
+          borderColor: s.map(r => r.year === P ? C.muted : "transparent"),
+          borderWidth: s.map(r => r.year === P ? 1 : 0), borderDash: [3, 3],
+          barPercentage: 1, categoryPercentage: .85 },
+      ],
+    },
+    options: {
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 13 } },
+        n: { position: "left", beginAtZero: true, title: { display: true, text: "Murders reported" } },
+        pct: { position: "right", min: 0, max: 100, grid: { display: false },
+               ticks: { callback: v => v + "%" }, title: { display: true, text: "Cleared (FBI definition)" } },
+      },
+      plugins: { tooltip: { callbacks: {
+        title: items => items[0].label + (Number(items[0].label) === P ? " (partial year)" : ""),
+        label: c => c.dataset.type === "line"
+          ? ` Cleared: ${c.parsed.y.toFixed(1)}% (${s[c.dataIndex].cleared} cases)`
+          : ` Murders reported: ${c.parsed.y}` } } },
+    },
+  });
+
+  const t = d.outside.table.filter(r => r.year >= 2005);
+  new Chart(document.getElementById("rate"), {
+    type: "line",
+    data: { labels: t.map(r => r.year),
+      datasets: [{ data: t.map(r => r.rate_per_100k), borderColor: C.ink, backgroundColor: C.ink,
+        borderWidth: 2.5, pointRadius: 3, spanGaps: false, tension: .2 }] },
+    options: { scales: { x: { grid: { display: false } },
+      y: { beginAtZero: true, title: { display: true, text: "Murders per 100,000 residents" } } },
+      plugins: { tooltip: { callbacks: { label: c => c.parsed.y == null ? " no population estimate"
+        : ` ${c.parsed.y} per 100,000 (${t[c.dataIndex].reported} murders)` } } } },
+  });
+};
+</script>
+</body>
+</html>

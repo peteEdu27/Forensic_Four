@@ -23,7 +23,17 @@ python -m src.get_census       # wk12: needs CENSUS_API_KEY in .env -> data/cens
 python -m src.factor           # wk12: OLS -> reports/factor_ols.txt (see factor_writeup.md)
 python -m src.predict          # wk13: 3 models -> reports/feature_importances.csv
 streamlit run src/app.py       # wk14: the dashboard -> http://localhost:8501
+python -m src.get_dart         # finals: DART ridership (FTA, no key) -> data/dart_ridership.csv
+python -m src.site_data        # finals: every number on the website -> site/data/site.json
+python -m http.server -d site 8000   # finals: the website -> http://localhost:8000
 ```
+
+## The website (finals)
+
+`site/` is a static website (HTML, CSS, JavaScript; charts by Chart.js). It computes nothing:
+every number it shows is read from `site/data/site.json`, which `src/site_data.py` writes from
+the pipeline above. Pages: Overview, The Gaps, How We Cleaned It, What-If (clearance dial + DART
+ridership), What to Track, Use & Research, Sources. The Streamlit app still works as before.
 
 ## The dashboard (wk14)
 

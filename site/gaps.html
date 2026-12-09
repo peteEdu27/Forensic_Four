@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gaps · Dallas Clearance Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<div class="hero"><div class="in">
+  <p class="kicker">Finding 01 · The gaps in the public data</p>
+  <h1>The city's public feed lists <em><span data-k="gaps.summary.share" data-f="pct0"></span></em> of the murders Dallas reported to the FBI.</h1>
+  <p class="lede">From <span data-k="gaps.summary.years"></span>, the FBI series counts
+    <span data-k="gaps.summary.fbi_murders" data-f="int"></span> murders. The City of Dallas OpenData
+    incident feed, filtered for murder and homicide, has <span data-k="gaps.summary.city_rows" data-f="int"></span> rows.
+    That leaves <span data-k="gaps.summary.missing" data-f="int"></span> we can't see. We were told to document the gap, not explain it away, so that's what this page does.</p>
+</div></div>
+
+<main>
+  <section>
+    <h2>Year by year: FBI count vs. city feed</h2>
+    <p class="sub">The two sources measure different things, and we don't adjust either one to match the other.
+      The gray bars are what the FBI received. The teal bars are what the public can download from the city.</p>
+    <div class="chart">
+      <div class="legend"><span><i style="background:#cbc3b3"></i>FBI murders (MAP / UCR)</span>
+        <span><i style="background:#0f6e78"></i>City feed rows (MURDER or HOMICIDE)</span></div>
+      <div class="box"><canvas id="gap"></canvas></div>
+      <p class="caption">City feed: Dallas OpenData Police Incidents (qv6i-rri7), downloaded
+        <span data-k="fetched.city"></span>, rows where <code>offincident</code> contains MURDER or equals HOMICIDE,
+        grouped by service year. FBI: Murder Accountability Project, ORI TXDPD00.
+        2014 is a partial year in the city feed, <span data-k="partial_year"></span> is partial in the FBI series,
+        and 2026 has no FBI count yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The full table</h2>
+    <p class="sub">"Share" is city rows ÷ FBI murders. "Cleared" uses each source's own definition, so the two cleared columns don't measure the same thing.</p>
+    <div class="tablewrap"><table id="gaptable">
+      <thead><tr><th>Year</th><th>FBI murders</th><th>City rows</th><th>Share</th>
+        <th>FBI cleared</th><th>City "cleared" status</th><th>Labeled HOMICIDE</th><th class="note">Note</th></tr></thead>
+      <tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Every gap we found, and what we can and can't test</h2>
+    <p class="sub">Each card names the gap, gives the number from our files, and says honestly whether our data can test why it's there.</p>
+    <div class="grid">
+      <div class="card hotline"><span class="tag">Gap · City vs. FBI</span>
+        <h3>Half the murders are missing from the public feed</h3>
+        <p>The city portal says the feed is published for research, that rows are filtered for privacy, that some homicides are
+          coded as other offenses and reclassified later, and that DPD's Crime Analytics Dashboard is the authoritative source.</p>
+        <p><b>We can't test</b> the privacy filtering or the reclassification, because both happen before the data is published.</p></div>
+      <div class="card hotline"><span class="tag">Gap · Labels</span>
+        <h3>"HOMICIDE" shows up in <span data-k="gaps.homicide_label_first_year"></span></h3>
+        <p><span class="num" data-k="gaps.homicide_label"></span> rows are labeled HOMICIDE instead of MURDER, all from
+          <span data-k="gaps.homicide_label_first_year"></span> onward. A search for "MURDER" alone, which is the filter our course handout used, misses every one of them.</p>
+        <p><b>We fixed it</b> by searching for both labels.</p></div>
+      <div class="card hotline"><span class="tag">Gap · Categories</span>
+        <h3>No crime category before 2017</h3>
+        <p>The NIBRS crime category is blank for all <span class="num" data-k="gaps.no_nibrs"></span> murder rows from 2014–2016.
+          Filtering on that field alone would quietly drop three years.</p>
+        <p><b>We avoided it</b> by filtering on the offense description instead.</p></div>
+      <div class="card hotline"><span class="tag">Gap · Duplicates</span>
+        <h3>One incident, several rows</h3>
+        <p>The feed has <span class="num" data-k="gaps.city_total" data-f="int"></span> rows but
+          <span class="num" data-k="gaps.duplicates"></span> fewer distinct incident numbers. Some incidents appear more than once,
+          likely one row per victim or per offense. The feed doesn't say which.</p>
+        <p><b>We report rows</b> and list distinct incidents next to them. We don't guess which one the FBI counts.</p></div>
+      <div class="card coolline"><span class="tag cool">Gap · Definitions</span>
+        <h3>Three meanings of "solved"</h3>
+        <p><b>FBI:</b> arrest or exceptional means, counted in the year cleared (it can include older cases).
+          <b>Washington Post:</b> "Closed by arrest" only. <b>City feed:</b> a status field with its own categories.</p>
+        <p>Every chart on this site says which one it uses.</p></div>
+      <div class="card coolline"><span class="tag cool">Gap · Missing fields</span>
+        <h3>Age, sex and race: all "Unknown"</h3>
+        <p>In The Washington Post's Dallas file, age, sex and race are "Unknown" for
+          <span class="num" data-k="wapo.unknown_age" data-f="int"></span> of <span class="num" data-k="wapo.cases" data-f="int"></span> cases.
+          There's no weapon and no victim–offender relationship either. The file ends in <span data-k="wapo.last"></span>.</p>
+        <p><b>We can't test</b> those factors at all. That's why they're our top recommendation.</p></div>
+      <div class="card goldline"><span class="tag gold">Gap · Census</span>
+        <h3>No 2020, nothing before 2005</h3>
+        <p>The Census Bureau's 1-year estimates start in 2005, and the 2020 release was withdrawn.
+          The poverty test and the homicide rate cover only those years, with a hole at 2020.</p></div>
+      <div class="card goldline"><span class="tag gold">Gap · DART</span>
+        <h3>Transit data doesn't stop at the city limit</h3>
+        <p>DART serves 13 member cities, not just Dallas, and the federal file fills in recent months with estimates.
+          The ridership numbers are regional, while the murder counts are for the city only.</p></div>
+    </div>
+  </section>
+
+  <div class="next"></div>
+</main>
+
+<script>
+window.page = d => {
+  const rows = d.gaps.table;
+  new Chart(document.getElementById("gap"), {
+    type: "bar",
+    data: { labels: rows.map(r => r.year), datasets: [
+      { label: "FBI murders", data: rows.map(r => r.fbi_murders), backgroundColor: "#cbc3b3" },
+      { label: "City feed rows", data: rows.map(r => r.city_rows), backgroundColor: C.cool },
+    ] },
+    options: {
+      interaction: { mode: "index", intersect: false },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: "Murders" } } },
+      plugins: { tooltip: { callbacks: {
+        afterBody: items => { const r = rows[items[0].dataIndex];
+          return [r.share != null ? `City feed / FBI: ${(r.share * 100).toFixed(1)}%` : "", r.note].filter(Boolean); } } } },
+    },
+  });
+  const tb = document.querySelector("#gaptable tbody");
+  const n = v => v == null ? "–" : Math.round(v).toLocaleString("en-US");
+  tb.innerHTML = rows.map(r => `<tr><td>${r.year}</td><td>${n(r.fbi_murders)}</td><td>${n(r.city_rows)}</td>
+    <td>${r.share == null ? "–" : (r.share * 100).toFixed(1) + "%"}</td><td>${n(r.fbi_cleared)}</td>
+    <td>${n(r.city_cleared)}</td><td>${n(r.homicide_label)}</td><td class="note">${r.note}</td></tr>`).join("");
+};
+</script>
+</body>
+</html>

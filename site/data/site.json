@@ -1,0 +1,1688 @@
+{
+ "built": "2026-12-08",
+ "fetched": {
+  "city": "2026-11-11",
+  "dart": "2026-12-08",
+  "map": "2026-10-28"
+ },
+ "partial_year": 2025,
+ "series": [
+  {
+   "year": 1965,
+   "reported": 116,
+   "cleared": 109,
+   "clearance": 0.9396551724
+  },
+  {
+   "year": 1966,
+   "reported": 120,
+   "cleared": 112,
+   "clearance": 0.9333333333
+  },
+  {
+   "year": 1967,
+   "reported": 133,
+   "cleared": 123,
+   "clearance": 0.9248120301
+  },
+  {
+   "year": 1968,
+   "reported": 191,
+   "cleared": 171,
+   "clearance": 0.8952879581
+  },
+  {
+   "year": 1969,
+   "reported": 230,
+   "cleared": 194,
+   "clearance": 0.8434782609
+  },
+  {
+   "year": 1970,
+   "reported": 242,
+   "cleared": 232,
+   "clearance": 0.958677686
+  },
+  {
+   "year": 1971,
+   "reported": 207,
+   "cleared": 200,
+   "clearance": 0.9661835749
+  },
+  {
+   "year": 1972,
+   "reported": 192,
+   "cleared": 176,
+   "clearance": 0.9166666667
+  },
+  {
+   "year": 1973,
+   "reported": 230,
+   "cleared": 208,
+   "clearance": 0.9043478261
+  },
+  {
+   "year": 1974,
+   "reported": 196,
+   "cleared": 135,
+   "clearance": 0.6887755102
+  },
+  {
+   "year": 1975,
+   "reported": 237,
+   "cleared": 211,
+   "clearance": 0.8902953586
+  },
+  {
+   "year": 1976,
+   "reported": 230,
+   "cleared": 190,
+   "clearance": 0.8260869565
+  },
+  {
+   "year": 1977,
+   "reported": 224,
+   "cleared": 183,
+   "clearance": 0.8169642857
+  },
+  {
+   "year": 1978,
+   "reported": 230,
+   "cleared": 210,
+   "clearance": 0.9130434783
+  },
+  {
+   "year": 1979,
+   "reported": 307,
+   "cleared": 235,
+   "clearance": 0.7654723127
+  },
+  {
+   "year": 1980,
+   "reported": 319,
+   "cleared": 230,
+   "clearance": 0.7210031348
+  },
+  {
+   "year": 1981,
+   "reported": 298,
+   "cleared": 256,
+   "clearance": 0.8590604027
+  },
+  {
+   "year": 1982,
+   "reported": 306,
+   "cleared": 226,
+   "clearance": 0.7385620915
+  },
+  {
+   "year": 1983,
+   "reported": 268,
+   "cleared": 207,
+   "clearance": 0.7723880597
+  },
+  {
+   "year": 1984,
+   "reported": 294,
+   "cleared": 215,
+   "clearance": 0.731292517
+  },
+  {
+   "year": 1985,
+   "reported": 301,
+   "cleared": 212,
+   "clearance": 0.7043189369
+  },
+  {
+   "year": 1986,
+   "reported": 347,
+   "cleared": 223,
+   "clearance": 0.6426512968
+  },
+  {
+   "year": 1987,
+   "reported": 323,
+   "cleared": 222,
+   "clearance": 0.6873065015
+  },
+  {
+   "year": 1988,
+   "reported": 366,
+   "cleared": 253,
+   "clearance": 0.6912568306
+  },
+  {
+   "year": 1989,
+   "reported": 351,
+   "cleared": 266,
+   "clearance": 0.7578347578
+  },
+  {
+   "year": 1990,
+   "reported": 447,
+   "cleared": 313,
+   "clearance": 0.7002237136
+  },
+  {
+   "year": 1991,
+   "reported": 500,
+   "cleared": 350,
+   "clearance": 0.7
+  },
+  {
+   "year": 1992,
+   "reported": 387,
+   "cleared": 297,
+   "clearance": 0.7674418605
+  },
+  {
+   "year": 1993,
+   "reported": 317,
+   "cleared": 248,
+   "clearance": 0.7823343849
+  },
+  {
+   "year": 1994,
+   "reported": 295,
+   "cleared": 202,
+   "clearance": 0.6847457627
+  },
+  {
+   "year": 1995,
+   "reported": 276,
+   "cleared": 207,
+   "clearance": 0.75
+  },
+  {
+   "year": 1996,
+   "reported": 217,
+   "cleared": 154,
+   "clearance": 0.7096774194
+  },
+  {
+   "year": 1997,
+   "reported": 209,
+   "cleared": 154,
+   "clearance": 0.7368421053
+  },
+  {
+   "year": 1998,
+   "reported": 252,
+   "cleared": 144,
+   "clearance": 0.5714285714
+  },
+  {
+   "year": 1999,
+   "reported": 191,
+   "cleared": 128,
+   "clearance": 0.6701570681
+  },
+  {
+   "year": 2000,
+   "reported": 231,
+   "cleared": 131,
+   "clearance": 0.5670995671
+  },
+  {
+   "year": 2001,
+   "reported": 240,
+   "cleared": 126,
+   "clearance": 0.525
+  },
+  {
+   "year": 2002,
+   "reported": 196,
+   "cleared": 122,
+   "clearance": 0.6224489796
+  },
+  {
+   "year": 2003,
+   "reported": 226,
+   "cleared": 145,
+   "clearance": 0.6415929204
+  },
+  {
+   "year": 2004,
+   "reported": 248,
+   "cleared": 147,
+   "clearance": 0.5927419355
+  },
+  {
+   "year": 2005,
+   "reported": 202,
+   "cleared": 150,
+   "clearance": 0.7425742574
+  },
+  {
+   "year": 2006,
+   "reported": 187,
+   "cleared": 151,
+   "clearance": 0.807486631
+  },
+  {
+   "year": 2007,
+   "reported": 200,
+   "cleared": 116,
+   "clearance": 0.58
+  },
+  {
+   "year": 2008,
+   "reported": 170,
+   "cleared": 111,
+   "clearance": 0.6529411765
+  },
+  {
+   "year": 2009,
+   "reported": 166,
+   "cleared": 109,
+   "clearance": 0.656626506
+  },
+  {
+   "year": 2010,
+   "reported": 148,
+   "cleared": 97,
+   "clearance": 0.6554054054
+  },
+  {
+   "year": 2011,
+   "reported": 133,
+   "cleared": 86,
+   "clearance": 0.6466165414
+  },
+  {
+   "year": 2012,
+   "reported": 154,
+   "cleared": 89,
+   "clearance": 0.5779220779
+  },
+  {
+   "year": 2013,
+   "reported": 143,
+   "cleared": 86,
+   "clearance": 0.6013986014
+  },
+  {
+   "year": 2014,
+   "reported": 116,
+   "cleared": 67,
+   "clearance": 0.5775862069
+  },
+  {
+   "year": 2015,
+   "reported": 136,
+   "cleared": 81,
+   "clearance": 0.5955882353
+  },
+  {
+   "year": 2016,
+   "reported": 171,
+   "cleared": 85,
+   "clearance": 0.4970760234
+  },
+  {
+   "year": 2017,
+   "reported": 167,
+   "cleared": 133,
+   "clearance": 0.7964071856
+  },
+  {
+   "year": 2018,
+   "reported": 153,
+   "cleared": 61,
+   "clearance": 0.3986928105
+  },
+  {
+   "year": 2019,
+   "reported": 201,
+   "cleared": 119,
+   "clearance": 0.592039801
+  },
+  {
+   "year": 2020,
+   "reported": 247,
+   "cleared": 130,
+   "clearance": 0.5263157895
+  },
+  {
+   "year": 2021,
+   "reported": 206,
+   "cleared": 125,
+   "clearance": 0.6067961165
+  },
+  {
+   "year": 2022,
+   "reported": 206,
+   "cleared": 96,
+   "clearance": 0.4660194175
+  },
+  {
+   "year": 2023,
+   "reported": 242,
+   "cleared": 116,
+   "clearance": 0.479338843
+  },
+  {
+   "year": 2024,
+   "reported": 180,
+   "cleared": 83,
+   "clearance": 0.4611111111
+  },
+  {
+   "year": 2025,
+   "reported": 139,
+   "cleared": 72,
+   "clearance": 0.5179856115
+  }
+ ],
+ "headline": {
+  "unsolved": 4060,
+  "worst_year": 2018,
+  "worst_pct": 39.869281045751634,
+  "best_year": 1971,
+  "best_pct": 96.61835748792271,
+  "years": "1965\u20132024",
+  "latest_year": 2024,
+  "latest_reported": 180,
+  "latest_cleared": 83,
+  "latest_pct": 46.1
+ },
+ "gaps": {
+  "table": [
+   {
+    "year": 2014,
+    "city_rows": 44,
+    "city_incidents": 42,
+    "city_cleared": 27,
+    "no_nibrs_category": 44,
+    "homicide_label": 0,
+    "fbi_murders": 116.0,
+    "fbi_cleared": 67.0,
+    "share": 0.379,
+    "note": "City feed starts June 1, 2014"
+   },
+   {
+    "year": 2015,
+    "city_rows": 70,
+    "city_incidents": 68,
+    "city_cleared": 32,
+    "no_nibrs_category": 70,
+    "homicide_label": 0,
+    "fbi_murders": 136.0,
+    "fbi_cleared": 81.0,
+    "share": 0.515,
+    "note": ""
+   },
+   {
+    "year": 2016,
+    "city_rows": 122,
+    "city_incidents": 118,
+    "city_cleared": 61,
+    "no_nibrs_category": 122,
+    "homicide_label": 0,
+    "fbi_murders": 171.0,
+    "fbi_cleared": 85.0,
+    "share": 0.713,
+    "note": ""
+   },
+   {
+    "year": 2017,
+    "city_rows": 119,
+    "city_incidents": 114,
+    "city_cleared": 66,
+    "no_nibrs_category": 0,
+    "homicide_label": 0,
+    "fbi_murders": 167.0,
+    "fbi_cleared": 133.0,
+    "share": 0.713,
+    "note": ""
+   },
+   {
+    "year": 2018,
+    "city_rows": 74,
+    "city_incidents": 73,
+    "city_cleared": 37,
+    "no_nibrs_category": 0,
+    "homicide_label": 3,
+    "fbi_murders": 153.0,
+    "fbi_cleared": 61.0,
+    "share": 0.484,
+    "note": ""
+   },
+   {
+    "year": 2019,
+    "city_rows": 86,
+    "city_incidents": 84,
+    "city_cleared": 49,
+    "no_nibrs_category": 0,
+    "homicide_label": 5,
+    "fbi_murders": 201.0,
+    "fbi_cleared": 119.0,
+    "share": 0.428,
+    "note": ""
+   },
+   {
+    "year": 2020,
+    "city_rows": 102,
+    "city_incidents": 101,
+    "city_cleared": 52,
+    "no_nibrs_category": 0,
+    "homicide_label": 7,
+    "fbi_murders": 247.0,
+    "fbi_cleared": 130.0,
+    "share": 0.413,
+    "note": ""
+   },
+   {
+    "year": 2021,
+    "city_rows": 92,
+    "city_incidents": 91,
+    "city_cleared": 36,
+    "no_nibrs_category": 0,
+    "homicide_label": 12,
+    "fbi_murders": 206.0,
+    "fbi_cleared": 125.0,
+    "share": 0.447,
+    "note": ""
+   },
+   {
+    "year": 2022,
+    "city_rows": 111,
+    "city_incidents": 107,
+    "city_cleared": 57,
+    "no_nibrs_category": 0,
+    "homicide_label": 16,
+    "fbi_murders": 206.0,
+    "fbi_cleared": 96.0,
+    "share": 0.539,
+    "note": ""
+   },
+   {
+    "year": 2023,
+    "city_rows": 115,
+    "city_incidents": 112,
+    "city_cleared": 64,
+    "no_nibrs_category": 0,
+    "homicide_label": 13,
+    "fbi_murders": 242.0,
+    "fbi_cleared": 116.0,
+    "share": 0.475,
+    "note": ""
+   },
+   {
+    "year": 2024,
+    "city_rows": 93,
+    "city_incidents": 90,
+    "city_cleared": 45,
+    "no_nibrs_category": 0,
+    "homicide_label": 13,
+    "fbi_murders": 180.0,
+    "fbi_cleared": 83.0,
+    "share": 0.517,
+    "note": ""
+   },
+   {
+    "year": 2025,
+    "city_rows": 85,
+    "city_incidents": 80,
+    "city_cleared": 53,
+    "no_nibrs_category": 0,
+    "homicide_label": 21,
+    "fbi_murders": 139.0,
+    "fbi_cleared": 72.0,
+    "share": 0.612,
+    "note": "FBI count for 2025 is partial"
+   },
+   {
+    "year": 2026,
+    "city_rows": 55,
+    "city_incidents": 53,
+    "city_cleared": 27,
+    "no_nibrs_category": 0,
+    "homicide_label": 8,
+    "fbi_murders": null,
+    "fbi_cleared": null,
+    "share": null,
+    "note": "No FBI count yet; city year still open"
+   }
+  ],
+  "summary": {
+   "years": "2015\u20132024",
+   "fbi_murders": 1909,
+   "city_rows": 984,
+   "share": 0.515,
+   "missing": 925
+  },
+  "labels": [
+   {
+    "label": "MURDER",
+    "n": 853
+   },
+   {
+    "label": "CAPITAL MURDER BY TERROR THREAT/OTHER FELONY",
+    "n": 157
+   },
+   {
+    "label": "HOMICIDE",
+    "n": 98
+   },
+   {
+    "label": "CAPITAL MURDER OF MULTIPLE PERSONS",
+    "n": 57
+   },
+   {
+    "label": "MURDER (NO CODE)",
+    "n": 2
+   },
+   {
+    "label": "CAPITAL MURDER WHILE REMUNERATION",
+    "n": 1
+   }
+  ],
+  "duplicates": 35,
+  "no_nibrs": 236,
+  "homicide_label": 98,
+  "homicide_label_first_year": 2018,
+  "city_total": 1168
+ },
+ "wapo": {
+  "cases": 1567,
+  "first": "2007-01",
+  "last": "2017-04",
+  "unknown_age": 1567,
+  "unknown_sex": 1567,
+  "unknown_race": 1567,
+  "dispositions": {
+   "Closed by arrest": 813,
+   "Open/No arrest": 676,
+   "Closed without arrest": 78
+  }
+ },
+ "dial": {
+  "years": "1965\u20132024",
+  "actual_overall_pct": 71.0,
+  "extra": {
+   "30": 0,
+   "31": 0,
+   "32": 0,
+   "33": 0,
+   "34": 0,
+   "35": 0,
+   "36": 0,
+   "37": 0,
+   "38": 0,
+   "39": 0,
+   "40": 0,
+   "41": 1,
+   "42": 3,
+   "43": 4,
+   "44": 6,
+   "45": 7,
+   "46": 9,
+   "47": 13,
+   "48": 18,
+   "49": 26,
+   "50": 35,
+   "51": 44,
+   "52": 54,
+   "53": 65,
+   "54": 80,
+   "55": 94,
+   "56": 108,
+   "57": 123,
+   "58": 143,
+   "59": 167,
+   "60": 195,
+   "61": 226,
+   "62": 260,
+   "63": 294,
+   "64": 330,
+   "65": 370,
+   "66": 414,
+   "67": 462,
+   "68": 511,
+   "69": 562,
+   "70": 623,
+   "71": 695,
+   "72": 770,
+   "73": 848,
+   "74": 931,
+   "75": 1019,
+   "76": 1111,
+   "77": 1209,
+   "78": 1313,
+   "79": 1420,
+   "80": 1528,
+   "81": 1638,
+   "82": 1750,
+   "83": 1865,
+   "84": 1981,
+   "85": 2098,
+   "86": 2217,
+   "87": 2338,
+   "88": 2459,
+   "89": 2580,
+   "90": 2705
+  }
+ },
+ "outside": {
+  "table": [
+   {
+    "year": 1965,
+    "reported": 116,
+    "cleared": 109,
+    "clearance": 0.9396551724,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1966,
+    "reported": 120,
+    "cleared": 112,
+    "clearance": 0.9333333333,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1967,
+    "reported": 133,
+    "cleared": 123,
+    "clearance": 0.9248120301,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1968,
+    "reported": 191,
+    "cleared": 171,
+    "clearance": 0.8952879581,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1969,
+    "reported": 230,
+    "cleared": 194,
+    "clearance": 0.8434782609,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1970,
+    "reported": 242,
+    "cleared": 232,
+    "clearance": 0.958677686,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1971,
+    "reported": 207,
+    "cleared": 200,
+    "clearance": 0.9661835749,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1972,
+    "reported": 192,
+    "cleared": 176,
+    "clearance": 0.9166666667,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1973,
+    "reported": 230,
+    "cleared": 208,
+    "clearance": 0.9043478261,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1974,
+    "reported": 196,
+    "cleared": 135,
+    "clearance": 0.6887755102,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1975,
+    "reported": 237,
+    "cleared": 211,
+    "clearance": 0.8902953586,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1976,
+    "reported": 230,
+    "cleared": 190,
+    "clearance": 0.8260869565,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1977,
+    "reported": 224,
+    "cleared": 183,
+    "clearance": 0.8169642857,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1978,
+    "reported": 230,
+    "cleared": 210,
+    "clearance": 0.9130434783,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1979,
+    "reported": 307,
+    "cleared": 235,
+    "clearance": 0.7654723127,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1980,
+    "reported": 319,
+    "cleared": 230,
+    "clearance": 0.7210031348,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1981,
+    "reported": 298,
+    "cleared": 256,
+    "clearance": 0.8590604027,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1982,
+    "reported": 306,
+    "cleared": 226,
+    "clearance": 0.7385620915,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1983,
+    "reported": 268,
+    "cleared": 207,
+    "clearance": 0.7723880597,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1984,
+    "reported": 294,
+    "cleared": 215,
+    "clearance": 0.731292517,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1985,
+    "reported": 301,
+    "cleared": 212,
+    "clearance": 0.7043189369,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1986,
+    "reported": 347,
+    "cleared": 223,
+    "clearance": 0.6426512968,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1987,
+    "reported": 323,
+    "cleared": 222,
+    "clearance": 0.6873065015,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1988,
+    "reported": 366,
+    "cleared": 253,
+    "clearance": 0.6912568306,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1989,
+    "reported": 351,
+    "cleared": 266,
+    "clearance": 0.7578347578,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1990,
+    "reported": 447,
+    "cleared": 313,
+    "clearance": 0.7002237136,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1991,
+    "reported": 500,
+    "cleared": 350,
+    "clearance": 0.7,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1992,
+    "reported": 387,
+    "cleared": 297,
+    "clearance": 0.7674418605,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1993,
+    "reported": 317,
+    "cleared": 248,
+    "clearance": 0.7823343849,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1994,
+    "reported": 295,
+    "cleared": 202,
+    "clearance": 0.6847457627,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1995,
+    "reported": 276,
+    "cleared": 207,
+    "clearance": 0.75,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1996,
+    "reported": 217,
+    "cleared": 154,
+    "clearance": 0.7096774194,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1997,
+    "reported": 209,
+    "cleared": 154,
+    "clearance": 0.7368421053,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1998,
+    "reported": 252,
+    "cleared": 144,
+    "clearance": 0.5714285714,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 1999,
+    "reported": 191,
+    "cleared": 128,
+    "clearance": 0.6701570681,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2000,
+    "reported": 231,
+    "cleared": 131,
+    "clearance": 0.5670995671,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2001,
+    "reported": 240,
+    "cleared": 126,
+    "clearance": 0.525,
+    "trips": null,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2002,
+    "reported": 196,
+    "cleared": 122,
+    "clearance": 0.6224489796,
+    "trips": 69550729.0,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2003,
+    "reported": 226,
+    "cleared": 145,
+    "clearance": 0.6415929204,
+    "trips": 66229096.0,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2004,
+    "reported": 248,
+    "cleared": 147,
+    "clearance": 0.5927419355,
+    "trips": 58959265.0,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2005,
+    "reported": 202,
+    "cleared": 150,
+    "clearance": 0.7425742574,
+    "trips": 62295588.0,
+    "poverty_rate": 0.2211287097,
+    "unemployment_rate": null,
+    "population": 1144946.0,
+    "rate_per_100k": 17.6
+   },
+   {
+    "year": 2006,
+    "reported": 187,
+    "cleared": 151,
+    "clearance": 0.807486631,
+    "trips": 66951711.0,
+    "poverty_rate": 0.2211629107,
+    "unemployment_rate": null,
+    "population": 1192538.0,
+    "rate_per_100k": 15.7
+   },
+   {
+    "year": 2007,
+    "reported": 200,
+    "cleared": 116,
+    "clearance": 0.58,
+    "trips": 74711926.0,
+    "poverty_rate": 0.2113933009,
+    "unemployment_rate": null,
+    "population": 1240044.0,
+    "rate_per_100k": 16.1
+   },
+   {
+    "year": 2008,
+    "reported": 170,
+    "cleared": 111,
+    "clearance": 0.6529411765,
+    "trips": 70855005.0,
+    "poverty_rate": 0.2259935846,
+    "unemployment_rate": null,
+    "population": 1227082.0,
+    "rate_per_100k": 13.9
+   },
+   {
+    "year": 2009,
+    "reported": 166,
+    "cleared": 109,
+    "clearance": 0.656626506,
+    "trips": 66021804.0,
+    "poverty_rate": 0.2315710108,
+    "unemployment_rate": null,
+    "population": 1299590.0,
+    "rate_per_100k": 12.8
+   },
+   {
+    "year": 2010,
+    "reported": 148,
+    "cleared": 97,
+    "clearance": 0.6554054054,
+    "trips": 62977811.0,
+    "poverty_rate": 0.2355676577,
+    "unemployment_rate": null,
+    "population": 1202797.0,
+    "rate_per_100k": 12.3
+   },
+   {
+    "year": 2011,
+    "reported": 133,
+    "cleared": 86,
+    "clearance": 0.6466165414,
+    "trips": 68348744.0,
+    "poverty_rate": 0.2534016806,
+    "unemployment_rate": 0.0977973174,
+    "population": 1223378.0,
+    "rate_per_100k": 10.9
+   },
+   {
+    "year": 2012,
+    "reported": 154,
+    "cleared": 89,
+    "clearance": 0.5779220779,
+    "trips": 71650592.0,
+    "poverty_rate": 0.2392993997,
+    "unemployment_rate": 0.0927521635,
+    "population": 1241108.0,
+    "rate_per_100k": 12.4
+   },
+   {
+    "year": 2013,
+    "reported": 143,
+    "cleared": 86,
+    "clearance": 0.6013986014,
+    "trips": 70144337.0,
+    "poverty_rate": 0.2435158954,
+    "unemployment_rate": 0.0791222017,
+    "population": 1257676.0,
+    "rate_per_100k": 11.4
+   },
+   {
+    "year": 2014,
+    "reported": 116,
+    "cleared": 67,
+    "clearance": 0.5775862069,
+    "trips": 71558160.0,
+    "poverty_rate": 0.2451570017,
+    "unemployment_rate": 0.0662874426,
+    "population": 1281031.0,
+    "rate_per_100k": 9.1
+   },
+   {
+    "year": 2015,
+    "reported": 136,
+    "cleared": 81,
+    "clearance": 0.5955882353,
+    "trips": 69299577.0,
+    "poverty_rate": 0.2246765627,
+    "unemployment_rate": 0.0518536413,
+    "population": 1300082.0,
+    "rate_per_100k": 10.5
+   },
+   {
+    "year": 2016,
+    "reported": 171,
+    "cleared": 85,
+    "clearance": 0.4970760234,
+    "trips": 65976123.0,
+    "poverty_rate": 0.194167737,
+    "unemployment_rate": 0.0468217068,
+    "population": 1317942.0,
+    "rate_per_100k": 13.0
+   },
+   {
+    "year": 2017,
+    "reported": 167,
+    "cleared": 133,
+    "clearance": 0.7964071856,
+    "trips": 64809511.0,
+    "poverty_rate": 0.1847885986,
+    "unemployment_rate": 0.0522670508,
+    "population": 1341103.0,
+    "rate_per_100k": 12.5
+   },
+   {
+    "year": 2018,
+    "reported": 153,
+    "cleared": 61,
+    "clearance": 0.3986928105,
+    "trips": 64013447.0,
+    "poverty_rate": 0.1802394688,
+    "unemployment_rate": 0.043181547,
+    "population": 1345076.0,
+    "rate_per_100k": 11.4
+   },
+   {
+    "year": 2019,
+    "reported": 201,
+    "cleared": 119,
+    "clearance": 0.592039801,
+    "trips": 69295731.0,
+    "poverty_rate": 0.1745801068,
+    "unemployment_rate": 0.0461174351,
+    "population": 1343565.0,
+    "rate_per_100k": 15.0
+   },
+   {
+    "year": 2020,
+    "reported": 247,
+    "cleared": 130,
+    "clearance": 0.5263157895,
+    "trips": 40600731.0,
+    "poverty_rate": null,
+    "unemployment_rate": null,
+    "population": null,
+    "rate_per_100k": null
+   },
+   {
+    "year": 2021,
+    "reported": 206,
+    "cleared": 125,
+    "clearance": 0.6067961165,
+    "trips": 37197204.0,
+    "poverty_rate": 0.1646878515,
+    "unemployment_rate": 0.0602938429,
+    "population": 1288441.0,
+    "rate_per_100k": 16.0
+   },
+   {
+    "year": 2022,
+    "reported": 206,
+    "cleared": 96,
+    "clearance": 0.4660194175,
+    "trips": 42598564.0,
+    "poverty_rate": 0.177788929,
+    "unemployment_rate": 0.0401742104,
+    "population": 1299553.0,
+    "rate_per_100k": 15.9
+   },
+   {
+    "year": 2023,
+    "reported": 242,
+    "cleared": 116,
+    "clearance": 0.479338843,
+    "trips": 50906641.0,
+    "poverty_rate": 0.1583872815,
+    "unemployment_rate": 0.0441159486,
+    "population": 1302859.0,
+    "rate_per_100k": 18.6
+   },
+   {
+    "year": 2024,
+    "reported": 180,
+    "cleared": 83,
+    "clearance": 0.4611111111,
+    "trips": 55065984.0,
+    "poverty_rate": 0.1394291231,
+    "unemployment_rate": 0.04330929,
+    "population": 1326093.0,
+    "rate_per_100k": 13.6
+   }
+  ],
+  "dart": {
+   "murders_vs_trips": {
+    "r": -0.565,
+    "p": 0.005,
+    "n": 23,
+    "years": "2002\u20132024",
+    "dropped": []
+   },
+   "murders_vs_trips_no_pandemic": {
+    "r": -0.495,
+    "p": 0.026,
+    "n": 20,
+    "years": "2002\u20132024",
+    "dropped": [
+     2020,
+     2021,
+     2022
+    ]
+   },
+   "clearance_vs_trips": {
+    "r": 0.335,
+    "p": 0.119,
+    "n": 23,
+    "years": "2002\u20132024",
+    "dropped": []
+   },
+   "clearance_vs_trips_no_pandemic": {
+    "r": 0.269,
+    "p": 0.251,
+    "n": 20,
+    "years": "2002\u20132024",
+    "dropped": [
+     2020,
+     2021,
+     2022
+    ]
+   },
+   "change_murders_vs_change_trips": {
+    "r": -0.257,
+    "p": 0.249,
+    "n": 22,
+    "years": "2003\u20132024",
+    "dropped": []
+   },
+   "trips_2019": 69295731,
+   "trips_2020": 40600731,
+   "murders_2019": 201,
+   "murders_2020": 247
+  },
+  "dart_years": [
+   {
+    "year": 2002,
+    "trips": 69550729,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2003,
+    "trips": 66229096,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2004,
+    "trips": 58959265,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2005,
+    "trips": 62295588,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2006,
+    "trips": 66951711,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2007,
+    "trips": 74711926,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2008,
+    "trips": 70855005,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2009,
+    "trips": 66021804,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2010,
+    "trips": 62977811,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2011,
+    "trips": 68348744,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2012,
+    "trips": 71650592,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2013,
+    "trips": 70144337,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2014,
+    "trips": 71558160,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2015,
+    "trips": 69299577,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2016,
+    "trips": 65976123,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2017,
+    "trips": 64809511,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2018,
+    "trips": 64013447,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2019,
+    "trips": 69295731,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2020,
+    "trips": 40600731,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2021,
+    "trips": 37197204,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2022,
+    "trips": 42598564,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2023,
+    "trips": 50906641,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2024,
+    "trips": 55065984,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2025,
+    "trips": 53698112,
+    "months": 12,
+    "partial": false
+   },
+   {
+    "year": 2026,
+    "trips": 44167612,
+    "months": 10,
+    "partial": true
+   }
+  ]
+ },
+ "factor": {
+  "primary": {
+   "formula": "clearance_pct ~ poverty_pct",
+   "coef": 1.507,
+   "p": 0.046,
+   "r2": 0.214,
+   "n": 19
+  },
+  "lag1": {
+   "formula": "clearance_pct ~ poverty_pct_lag1",
+   "coef": 1.521,
+   "p": 0.1,
+   "r2": 0.17,
+   "n": 17
+  }
+ },
+ "model": {
+  "cases": 1567,
+  "train": 1175,
+  "test": 392,
+  "features": [
+   "year",
+   "month",
+   "lat",
+   "lon"
+  ],
+  "dropped": [
+   "age",
+   "victim_sex",
+   "victim_race"
+  ],
+  "unsolved_share": 0.481,
+  "baseline": 0.538,
+  "scores": [
+   {
+    "model": "logistic",
+    "test": 0.518,
+    "pts_vs_baseline": -2.0
+   },
+   {
+    "model": "tree",
+    "test": 0.467,
+    "pts_vs_baseline": -7.1
+   },
+   {
+    "model": "mlp",
+    "test": 0.5,
+    "pts_vs_baseline": -3.8
+   }
+  ],
+  "importances": [
+   {
+    "feature": "lon",
+    "importance": 0.569
+   },
+   {
+    "feature": "lat",
+    "importance": 0.25
+   },
+   {
+    "feature": "year",
+    "importance": 0.164
+   },
+   {
+    "feature": "month",
+    "importance": 0.017
+   }
+  ]
+ },
+ "sources": {
+  "intro": "Everything on this site comes from the five public sources below. They don't all define a \"solved\" murder the same way, so don't compare their numbers directly.",
+  "privacy": "We study overall patterns, not individual people. Victims' names never appear on this site. Map background \u00a9 Esri.",
+  "list": [
+   {
+    "name": "Murder Accountability Project (FBI counts)",
+    "what": "How many murders Dallas police reported and cleared each year.",
+    "years": "1965\u20132025 (2025 is a partial year)",
+    "used_for": "Overview chart, the Gaps table, What-If, poverty test",
+    "counts_as_solved": "Cleared: an arrest was made, or the case closed for a special reason, such as the suspect dying.",
+    "limits": "A year's count can include murders from earlier years.",
+    "link": "https://www.murderdata.org/p/data-docs.html",
+    "cite": "Murder Accountability Project, UCR homicide and clearance data (UCR65_25), murderdata.org, accessed 2026-10-28.",
+    "built_by": "src/get_data.py"
+   },
+   {
+    "name": "The Washington Post (Unsolved Homicide Database)",
+    "what": "One row for each of 1,567 Dallas homicides, with its date, location and outcome.",
+    "years": "January 2007 to April 2017",
+    "used_for": "Case map and the prediction models",
+    "counts_as_solved": "The models count only \"Closed by arrest\" as solved. The map's closed color also includes \"Closed without arrest.\"",
+    "limits": "Victim age, sex and race are \"Unknown\" for every Dallas case. It has no weapon or victim-offender relationship.",
+    "link": "https://github.com/washingtonpost/data-homicides",
+    "cite": "The Washington Post, Unsolved Homicide Database, github.com/washingtonpost/data-homicides, 2018. License: CC BY-NC-SA 4.0.",
+    "built_by": "src/get_data.py"
+   },
+   {
+    "name": "City of Dallas OpenData (Police Incidents)",
+    "what": "Police incident reports. We keep only the ones labeled murder or homicide.",
+    "years": "June 2014 to the day it was downloaded",
+    "used_for": "The Gaps page: city feed vs. FBI count, year by year",
+    "counts_as_solved": "We don't use it to count solved cases.",
+    "limits": "It lists far fewer murders than the FBI counts for the same years, and the city updates it daily. The download isn't stored in our repo; src/fetch_city.py rebuilds it with a free app token.",
+    "link": "https://www.dallasopendata.com/Public-Safety/Police-Incidents/qv6i-rri7",
+    "cite": "City of Dallas Open Data, Police Incidents (qv6i-rri7), dallasopendata.com.",
+    "built_by": "src/fetch_city.py"
+   },
+   {
+    "name": "U.S. Census Bureau (American Community Survey)",
+    "what": "The share of people in the City of Dallas living in poverty, by year.",
+    "years": "2005\u20132024 (no 2020 release)",
+    "used_for": "Poverty test and the homicide rate per 100,000",
+    "counts_as_solved": "Doesn't apply.",
+    "limits": "It starts in 2005, so the poverty test covers only 19 years.",
+    "link": "https://www.census.gov/programs-surveys/acs",
+    "cite": "U.S. Census Bureau, American Community Survey 1-year estimates, tables B17001, B19013, B01003 and B23025, Dallas city, Texas.",
+    "built_by": "src/get_census.py"
+   },
+   {
+    "name": "Federal Transit Administration (DART ridership)",
+    "what": "Trips taken on DART buses, trains, vanpools and on-demand service, by month.",
+    "years": "2002 to the most recent reported month",
+    "used_for": "The What-If page: DART ridership next to murders",
+    "counts_as_solved": "Doesn't apply.",
+    "limits": "DART serves 13 cities, not only Dallas. The FTA estimates recent months an agency hasn't reported yet. Citywide yearly totals can't show where or when riders and crimes meet.",
+    "link": "https://data.transportation.gov/d/8bui-9xvu",
+    "cite": "Federal Transit Administration, National Transit Database, Complete Monthly Ridership (with adjustments and estimates), dataset 8bui-9xvu, data.transportation.gov; DART NTD ID 60056.",
+    "built_by": "src/get_dart.py"
+   }
+  ],
+  "details": [
+   {
+    "label": "Years",
+    "key": "years"
+   },
+   {
+    "label": "Used for",
+    "key": "used_for"
+   },
+   {
+    "label": "What counts as solved",
+    "key": "counts_as_solved"
+   },
+   {
+    "label": "Limits",
+    "key": "limits"
+   },
+   {
+    "label": "Citation",
+    "key": "cite"
+   },
+   {
+    "label": "Downloaded by",
+    "key": "built_by"
+   }
+  ]
+ }
+}
