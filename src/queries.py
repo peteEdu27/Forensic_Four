@@ -26,6 +26,15 @@ def top_beats(db=DB) -> pd.DataFrame:
         con.close()
 
 
+def murders_by_year(db=DB) -> pd.DataFrame:
+    """Q1 as a function, for the app's Data Cleaning tab: year, murders."""
+    con = sqlite3.connect(db)
+    try:
+        return pd.read_sql(Q1, con)
+    finally:
+        con.close()
+
+
 def main():
     con = sqlite3.connect(DB)
     for q in (Q1, Q2, Q3):

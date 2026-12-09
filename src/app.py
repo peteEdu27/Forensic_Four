@@ -26,7 +26,8 @@ from src.charts import full_range
 from src.dashboard import (complete_years, extra_cleared, headline_stats,
                            read_text_if_exists, year_span)
 from src.factor import OLS_OUT
-from src.queries import top_beats
+from src import cleaning
+from src.queries import murders_by_year, top_beats
 from src.series import PARTIAL_YEAR, suspicious_years
 from src.sources import DETAILS, INTRO, PRIVACY, SOURCES
 
@@ -64,6 +65,15 @@ def load_top_beats() -> pd.DataFrame | None:
 
 
 @st.cache_data
+def load_city_by_year() -> pd.DataFrame | None:
+    if not DB_FILE.exists():
+        return None
+    city = murders_by_year(DB_FILE)
+    city["year"] = city["year"].astype(int)     # servyr is stored as a float
+    return city
+
+
+@st.cache_data
 def load_points() -> pd.DataFrame | None:
     path = ROOT / POINTS_FILE
     return pd.read_csv(path) if path.exists() else None
@@ -83,8 +93,9 @@ def load_importances() -> pd.Series | None:
 
 
 s = load_series()
-tab_series, tab_map, tab_whatif, tab_model, tab_method, tab_sources = st.tabs(
-    ["Series", "Map", "What-If", "Model", "Methodology", "Data Sources"])
+(tab_series, tab_map, tab_whatif, tab_model, tab_method, tab_sources,
+ tab_cleaning) = st.tabs(["Series", "Map", "What-If", "Model", "Methodology",
+                          "Data Sources", "Data Cleaning"])
 
 
 # ============================================================
@@ -248,3 +259,70 @@ with tab_sources:
                                   for label, key in DETAILS))
             st.link_button("Open the source", source["link"])
     st.caption(PRIVACY)
+
+
+# ============================================================
+# Data Cleaning: where the sources disagree, and what we fixed (src/cleaning.py)
+# ============================================================
+
+GAP_COLUMNS = {
+    "year": st.column_config.NumberColumn("Year", format="%d"),
+    "fbi_reported": "FBI reported", "city_feed": "City feed",
+    "missing_from_feed": "Not in city feed",
+    "feed_share": st.column_config.NumberColumn("City feed ÷ FBI", format="percent"),
+    "post_cases": "Post cases", "case_gap": "Case gap",
+    "fbi_cleared": "FBI cleared", "post_arrests": "Post: closed by arrest",
+    "solved_gap": "Solved gap",
+}
+
+with tab_cleaning:
+    st.header("Data gaps and cleaning")
+    st.write(cleaning.INTRO)
+
+    st.subheader("Gap 1: the city's public feed vs. the FBI counts")
+    st.write(cleaning.CITY_INTRO)
+    city = load_city_by_year()
+    if city is None:
+        st.info(cleaning.CITY_MISSING)
+    else:
+        st.dataframe(cleaning.fbi_vs_city(s, city), hide_index=True,
+                     column_config=GAP_COLUMNS)
+        st.caption(f"{PARTIAL_YEAR} is a partial year in the FBI counts, and the city "
+                   "feed's newest year is only as complete as the day it was downloaded.")
+    st.markdown("**Possible explanations.** We list them and don't pick one:\n"
+                + "\n".join(f"- {e}" for e in cleaning.CITY_EXPLANATIONS))
+
+    st.subheader("Gap 2: the Washington Post vs. the FBI counts")
+    points = load_points()
+    if points is None:
+        st.warning(f"{POINTS_FILE} is missing. Run `python -m src.casemap`.")
+    else:
+        st.dataframe(cleaning.fbi_vs_post(s, points), hide_index=True,
+                     column_config=GAP_COLUMNS)
+        st.caption(cleaning.POST_NOTE)
+        st.markdown(f"Even inside one source, the rule matters. The same "
+                    f"{len(points):,} Post cases:")
+        st.dataframe(cleaning.solved_definitions(points), hide_index=True,
+                     column_config={"rule": "Counted as solved when…",
+                                    "solved": "Solved",
+                                    "share": st.column_config.NumberColumn(
+                                        "Share", format="percent")})
+
+    st.subheader("Problems we found and how we fixed them")
+    for fix in cleaning.FIXES:
+        with st.expander(fix["problem"]):
+            st.write(fix["fix"])
+            st.caption(f"Code: {fix['where']}")
+
+    st.subheader("Before and after")
+    for example in cleaning.BEFORE_AFTER:
+        with st.container(border=True):
+            st.markdown(f"**{example['title']}**")
+            before, after = st.columns(2)
+            before.markdown(f"**Before:** {example['before']}")
+            after.markdown(f"**After:** {example['after']}")
+            st.caption(f"Code: {example['where']}")
+
+    st.subheader("Libraries")
+    st.dataframe(cleaning.library_table(), hide_index=True)
+    st.caption(cleaning.LIBRARIES_NOTE)
