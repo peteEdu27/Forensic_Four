@@ -205,10 +205,14 @@ def new_slide(num, part, headline, takeaway, source, notes, headline_size=32):
     f.fore_color.rgb = BG
     text(sl, M, 0.32, 6, 0.3, [[("The Dallas Clearance Project", {"font": DISPLAY, "bold": True, "size": 14}),
                                 (" ●", {"color": AMBER, "size": 14})]])
-    hdr = text(sl, W - M - 7, 0.33, 7, 0.32, [[("FORENSIC FOUR  ·  ITSS/OPRE 3312  ·  LIVE SITE  ", {}),
-                                              (LIVE_SHOW, {"color": TEAL, "bold": True, "size": 12})]],
-               size=10, font=MONO, color=MUTED, align=PP_ALIGN.RIGHT)
-    hdr.text_frame.paragraphs[0].runs[-1].hyperlink.address = LIVE_URL
+    if _count == 1:   # the live site's address goes on the first slide only
+        hdr = text(sl, W - M - 7, 0.33, 7, 0.32, [[("FORENSIC FOUR  ·  ITSS/OPRE 3312  ·  LIVE SITE  ", {}),
+                                                  (LIVE_SHOW, {"color": TEAL, "bold": True, "size": 12})]],
+                   size=10, font=MONO, color=MUTED, align=PP_ALIGN.RIGHT)
+        hdr.text_frame.paragraphs[0].runs[-1].hyperlink.address = LIVE_URL
+    else:
+        text(sl, W - M - 7, 0.36, 7, 0.3, "FORENSIC FOUR  ·  ITSS/OPRE 3312  ·  CLOSING THE CASE",
+             size=10, font=MONO, color=MUTED, align=PP_ALIGN.RIGHT)
     box(sl, 0, 0.75, W, 0.012, LINE)
     if num:
         text(sl, M, 0.98, 8, 0.3, f"{num}  /  {part.upper()}", size=12, font=MONO, color=AMBER_INK)
@@ -859,8 +863,7 @@ box(sl, M, 5.95, 7.2, 0.9, SURFACE, line=LINE)
 box(sl, M, 5.95, 0.06, 0.9, AMBER)
 text(sl, M + 0.3, 5.95, 6.75, 0.9,
      [[("Reproducible. ", {"bold": True, "color": INK}),
-       ("Every file in reports/ is built by a script in src/. Code: github.com/peteEdu27/Forensic_Four. "
-        f"Live site: {LIVE_SHOW}", {})]],
+       ("Every file in reports/ is built by a script in src/. Code: github.com/peteEdu27/Forensic_Four", {})]],
      size=13, color=SOFT, anchor=MSO_ANCHOR.MIDDLE)
 tx = M + 7.5
 tw = W - M - tx
