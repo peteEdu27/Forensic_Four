@@ -350,19 +350,29 @@ if page == "What We Can't Claim":
 # Series: slider-filtered chart + the suspicious-year annotation
 # ============================================================
 
-def series_chart(view: pd.DataFrame, flagged: int) -> alt.LayerChart:
-    """Week-10 honesty rules: y from 0 to 100, gaps broken, partial year marked."""
+def series_chart(view: pd.DataFrame, flagged: int,
+                 arrests: pd.DataFrame | None = None) -> alt.LayerChart:
+    """Gold: FBI clearance. Teal: Post's closed-by-arrest share. Partial year marked."""
     complete = view[view["year"] != PARTIAL_YEAR]
     partial = view[view["year"] == PARTIAL_YEAR]
     x = alt.X("year:Q", title="Year", axis=alt.Axis(format="d"))
-    y = alt.Y("clearance_pct:Q", title=FBI_LABEL, scale=alt.Scale(domain=[0, 100]))
+    y = alt.Y("clearance_pct:Q", title="Solved (%)", scale=alt.Scale(domain=[0, 100]))
     tip = [alt.Tooltip("year:Q", format="d"), "reported:Q", "cleared:Q",
-           alt.Tooltip("clearance_pct:Q", title="clearance %", format=".1f")]
+           alt.Tooltip("clearance_pct:Q", title="FBI solved %", format=".1f")]
 
-    layers = [alt.Chart(complete).mark_line(point=True).encode(x=x, y=y, tooltip=tip)]
+    layers = [alt.Chart(complete).mark_line(point=True, color="#e3a008")
+              .encode(x=x, y=y, tooltip=tip)]
     if len(partial):
-        layers.append(alt.Chart(partial).mark_point(filled=False, size=90)
+        layers.append(alt.Chart(partial).mark_point(filled=False, size=90, color="#e3a008")
                       .encode(x=x, y=y, tooltip=tip))
+    if arrests is not None and len(arrests):
+        layers.append(alt.Chart(arrests).mark_line(point={"color": "#2b7a8c"}, color="#2b7a8c", strokeWidth=3)
+                      .encode(x=x, y="arrest_pct:Q",
+                              tooltip=[alt.Tooltip("year:Q", format="d"),
+                                       alt.Tooltip("post_cases:Q", title="Post cases"),
+                                       alt.Tooltip("post_arrests:Q", title="Arrests"),
+                                       alt.Tooltip("arrest_pct:Q", title="Arrest %",
+                                                   format=".1f")]))
     if view["year"].eq(flagged).any():
         layers.append(alt.Chart(pd.DataFrame({"year": [flagged]}))
                       .mark_rule(strokeDash=[4, 4], color="gray").encode(x=x))
@@ -392,22 +402,20 @@ if page == "Series":
 
     reasons = suspicious_years(s.set_index("year"))
     flagged, why = reasons[0]
-    st.altair_chart(series_chart(view, flagged))
-    st.caption(f"Open circle: {PARTIAL_YEAR} isn't finished yet. Dashed line: {flagged}.")
-    html('<h3 style="margin-top:36px">Murders reported vs. murders solved</h3>')
-    counts = view.dropna(subset=["reported"])
-    x = alt.X("year:O", title=None, axis=alt.Axis(labelAngle=-90, labelOverlap=True))
-    tip = [alt.Tooltip("year:O", title="Year"),
-           alt.Tooltip("reported:Q", title="Reported", format=",.0f"),
-           alt.Tooltip("cleared:Q", title="Solved", format=",.0f")]
-    reported = alt.Chart(counts).mark_bar(color="#cdb495").encode(
-        x=x, y=alt.Y("reported:Q", title="Murders"), tooltip=tip)
-    solved = alt.Chart(counts).mark_bar(color="#e3a008", size=6).encode(
-        x=x, y="cleared:Q", tooltip=tip)
-    st.altair_chart((reported + solved).properties(height=320))
-    st.caption("Tan bar: murders reported. Gold bar: murders solved that year (FBI "
-               "count, which can include older cases).")
-
+    arrests = None
+    points = load_points()
+    if points is not None:
+        arrests = cleaning.fbi_vs_post(s, points)
+        arrests = arrests[arrests["year"] < arrests["year"].max()]    # last year is partial
+        arrests = arrests[arrests["year"].between(*years)]
+        arrests["arrest_pct"] = arrests["post_arrests"] / arrests["post_cases"] * 100
+    st.altair_chart(series_chart(view, flagged, arrests))
+    html('<div class="mono" style="margin-top:-6px"><span style="color:#b07d00">━ FBI: '
+         'reported solved</span> &nbsp;&nbsp; <span style="color:#2b7a8c">━ Washington '
+         'Post: closed by arrest</span></div>')
+    st.caption(f"The FBI counts a case solved in the year it closes, including old cases and "
+               "ones closed without an arrest. The Post counts only arrests, 2007–2016. "
+               f"Open circle: {PARTIAL_YEAR} isn't finished. Dashed line: {flagged}.")
     st.markdown(f"**Odd year: {flagged}.** {why}")
     with st.expander("Other odd years"):
         for year, reason in reasons[1:]:
