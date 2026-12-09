@@ -290,7 +290,7 @@ if page == "Overview":
         html(f'<div class="hero"><div class="tape"></div>'
              f'<div class="mono kicker">Case file &nbsp;·&nbsp; Dallas homicide '
              f'&nbsp;·&nbsp; {span}</div>'
-             f'<div class="big">{feed / fbi:.0%}</div>'
+             f'<div class="big">Only {feed / fbi:.0%}</div>'
              f'<p class="claim">of the murders Dallas reported to the FBI appear in the '
              f'city\'s public crime feed.</p>'
              f'<p class="sub">{fbi:,} reported to the FBI. {feed:,} in the open data. '
