@@ -59,6 +59,20 @@ SOURCES = [
                 "tables B17001, B19013, B01003 and B23025, Dallas city, Texas.",
         "built_by": "src/get_census.py",
     },
+    {
+        "name": "FRED, Federal Reserve Bank of St. Louis (home prices, unemployment)",
+        "what": "Two outside yearly factors for the What-If tab: the Dallas-Plano-Irving "
+                "home price index and the Dallas County unemployment rate.",
+        "years": "Home prices 1976 on; unemployment 1990 on (complete years only)",
+        "used_for": "What-If tab",
+        "counts_as_solved": "Doesn't apply.",
+        "limits": "City-wide yearly averages, so they can't show differences between "
+                  "neighborhoods. The metro area is bigger than the City of Dallas.",
+        "link": "https://fred.stlouisfed.org/series/ATNHPIUS19124Q",
+        "cite": "U.S. Federal Housing Finance Agency, ATNHPIUS19124Q; U.S. Bureau of Labor "
+                "Statistics, TXDALL3URN; retrieved from FRED, fred.stlouisfed.org.",
+        "built_by": "src/get_extra.py",
+    },
 ]
 
 # (label on the page, key in each source)
@@ -71,7 +85,7 @@ DETAILS = [
     ("Downloaded by", "built_by"),
 ]
 
-INTRO = ("Everything on this site comes from the four public sources below. They don't all "
+INTRO = ("Everything on this site comes from the five public sources below. They don't all "
          "define a \"solved\" murder the same way, so don't compare their numbers directly.")
 
 PRIVACY = ("We study overall patterns, not individual people. Victims' names never appear "

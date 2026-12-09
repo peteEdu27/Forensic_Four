@@ -53,7 +53,12 @@ changes — plausibly drive both series independently of poverty.
 
 ## Cross-examination
 
-The two strongest attacks received in cross-examination were:
+The two strongest challenges we expect, and our answers:
 
-1. **[SQUAD TO FILL IN: attack 1]** Our response: **[SQUAD TO FILL IN]**
-2. **[SQUAD TO FILL IN: attack 2]** Our response: **[SQUAD TO FILL IN]**
+1. **"Poverty can't raise clearance. Your result must be wrong."** Our response: we don't claim it
+   does. The result is an association over 19 years, the opposite of what we pre-registered, and we
+   report it as found instead of re-specifying the model until it agreed with us. The likeliest
+   explanation is a confounder such as staffing or counting-rule changes.
+2. **"19 years is too few to say anything."** Our response: agreed, and that is why we report the
+   p-values (0.046 primary, 0.100 lag-1) and call the result weak. It is a lead for the next
+   investigator, not a conclusion.
