@@ -3,62 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use &amp; Research · Dallas Clearance Project</title>
+<title>Using This · Dallas Clearance Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script src="assets/site.js?v=2"></script>
 </head>
 <body>
+<article>
 
-<div class="hero"><div class="in">
-  <p class="kicker">Putting it to work</p>
-  <h1>Who this dashboard is for, and <em>what's left to find out</em>.</h1>
-  <p class="lede">Every chart here rebuilds from public sources with a handful of commands, so anyone can use it, check it, or extend it.</p>
-</div></div>
+<header class="lead">
+  <p class="label">Using this</p>
+  <h1>Who this dashboard is for, and what's left to find out</h1>
+  <p class="dek">Every chart here rebuilds from public sources with a handful of commands. Anyone can use it, check it, or extend it.</p>
+</header>
 
-<main>
-  <section>
-    <h2>How this dashboard can be used</h2>
-    <div class="grid">
-      <div class="card coolline"><span class="tag cool">City council &amp; staff</span><h3>Ask better questions of the data</h3>
-        <p>Use the Gaps page to ask why the public feed and the FBI count differ, and the What to Track page as a checklist for the next open-data update.</p></div>
-      <div class="card coolline"><span class="tag cool">Police analysts</span><h3>A baseline to beat</h3>
-        <p>Our models set a public baseline. A department model using weapon, relationship and staffing data can be measured against it.</p></div>
-      <div class="card goldline"><span class="tag gold">Journalists</span><h3>Check a number in minutes</h3>
-        <p>Every figure comes with its source, its definition of "cleared," and the script that built it. That makes it quick to verify before quoting.</p></div>
-      <div class="card goldline"><span class="tag gold">Residents</span><h3>See the long view</h3>
-        <p>Sixty years of clearance in one chart, with the partial year and the definitions marked, so a single bad year isn't mistaken for a trend.</p></div>
-      <div class="card hotline"><span class="tag">Students &amp; researchers</span><h3>A starting point</h3>
-        <p>Clone the repo, rerun the pipeline, and swap in a new outside dataset. The What-If page is built to take another yearly factor.</p></div>
-      <div class="card hotline"><span class="tag">Other cities</span><h3>A template</h3>
-        <p>Change one FBI agency ID and one city feed, and the same audit runs for another police department.</p></div>
-    </div>
-  </section>
+<h2>How it can be used</h2>
+<div class="measure">
+  <p><b>City council and staff</b> can use the Gaps page to ask why the public data and the FBI count differ, and the recommendations page as a checklist for the next open-data update.</p>
+  <p><b>Police analysts</b> get a public baseline. A department model with weapon, relationship and staffing data can be measured against the models we couldn't get past it.</p>
+  <p><b>Journalists</b> can check a number in minutes. Every figure comes with its source, its definition of "cleared," and the script that built it.</p>
+  <p><b>Residents</b> see sixty years in one chart, with partial years and definitions marked, so one bad year isn't mistaken for a trend.</p>
+  <p><b>Students and researchers</b> can clone the project, rerun it, and swap in a new outside dataset. The What-If page takes any factor with one value per year.</p>
+  <p><b>Other cities</b> can reuse it: change one FBI agency ID and one city data feed, and the same audit runs for another police department.</p>
+</div>
 
-  <section>
-    <h2>Room for further research</h2>
-    <p class="sub">Questions our data raised but can't answer yet, roughly in the order we'd take them on.</p>
-    <div class="steps">
-      <div class="step"><div><h3>Match the city feed to the FBI, case by case</h3>
-        <p>Compare against the FBI's own Crime Data Explorer and DPD's Crime Analytics Dashboard to find which kinds of homicides are missing from the public feed.</p></div></div>
-      <div class="step"><div><h3>Does clearing more cases go with fewer murders later?</h3>
-        <p>Test whether a high-clearance year is followed by fewer murders, across many cities, using the full FBI archive. That's the question behind the clearance dial.</p></div></div>
-      <div class="step"><div><h3>Transit at the street level</h3>
-        <p>Join DART station ridership by month to police beats and homicide locations, instead of citywide yearly totals.</p></div></div>
-      <div class="step"><div><h3>Staffing and caseload</h3>
-        <p>Assemble yearly detective staffing from city budgets and FBI employee counts, and retest the poverty result with staffing as a control.</p></div></div>
-      <div class="step"><div><h3>Peer cities</h3>
-        <p>The Washington Post's file covers 50 cities. Comparing Dallas with peers would show whether its pattern is local or national.</p></div></div>
-      <div class="step"><div><h3>Better outcome data</h3>
-        <p>Use the city feed's status field and dates to measure time to clearance, once its categories are documented.</p></div></div>
-    </div>
-  </section>
+<h2>Room for further research</h2>
+<ol class="findings">
+  <li><h3>Match the public data to the FBI count, case by case</h3>
+    <p>Compare against the FBI's Crime Data Explorer and the department's Crime Analytics Dashboard to see which kinds of homicides are missing from the public data.</p></li>
+  <li><h3>Does clearing more cases go with fewer murders later?</h3>
+    <p>Test whether a high-clearance year is followed by fewer murders, across many cities, using the full FBI archive. That's the question behind the clearance dial.</p></li>
+  <li><h3>Transit at street level</h3>
+    <p>Join DART station ridership by month to police beats and homicide locations, instead of citywide yearly totals.</p></li>
+  <li><h3>Staffing and caseload</h3>
+    <p>Build a yearly detective-staffing series from city budgets and FBI employee counts, then retest the poverty result with staffing as a control.</p></li>
+  <li><h3>Peer cities</h3>
+    <p>The Washington Post's file covers 50 cities. Comparing Dallas with its peers would show whether its pattern is local or national.</p></li>
+  <li><h3>Time to clearance</h3>
+    <p>Once the city's status categories are documented, use them with the incident dates to measure how long cases take to clear.</p></li>
+</ol>
 
-  <section>
-    <h2>Rebuild every number yourself</h2>
-    <p class="sub">From an empty folder to this website. Two free keys are needed: a Dallas OpenData app token and a Census API key.</p>
+<h2>Rebuild every number yourself</h2>
+<div class="measure"><p>From an empty folder to this website. You'll need two free keys: a Dallas OpenData app token and a Census API key.</p></div>
 <pre><span class="c"># get the code and the exact library versions</span>
 git clone https://github.com/peteEdu27/Forensic_Four.git
 cd Forensic_Four
@@ -66,7 +54,7 @@ python -m venv .venv &amp;&amp; .venv\Scripts\activate
 pip install -r requirements.txt
 
 <span class="c"># download and clean every source (cached after the first run)</span>
-python -m src.get_data      <span class="c"># FBI counts + Washington Post</span>
+python -m src.get_data      <span class="c"># FBI counts + The Washington Post</span>
 python -m src.fetch_city    <span class="c"># Dallas OpenData   (needs DALLAS_APP_TOKEN)</span>
 python -m src.get_census    <span class="c"># Census ACS        (needs CENSUS_API_KEY)</span>
 python -m src.get_dart      <span class="c"># DART ridership    (no key)</span>
@@ -74,12 +62,11 @@ python -m src.series
 python -m src.casemap
 python -m src.predict
 
-<span class="c"># write every number on this site, then view it</span>
+<span class="c"># write every number on this site, then open it</span>
 python -m src.site_data
 python -m http.server -d site 8000</pre>
-  </section>
 
-  <div class="next"></div>
-</main>
+<nav class="pager"></nav>
+</article>
 </body>
 </html>

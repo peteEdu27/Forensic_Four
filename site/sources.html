@@ -6,56 +6,44 @@
 <title>Sources · Dallas Clearance Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script src="assets/site.js?v=2"></script>
 </head>
 <body>
+<article>
 
-<div class="hero"><div class="in">
-  <p class="kicker">Sources · Where every number comes from</p>
-  <h1>Five public sources. <em>No hand-typed numbers.</em></h1>
-  <p class="lede" data-k="sources.intro"></p>
-</div></div>
+<header class="lead">
+  <p class="label">Sources</p>
+  <h1>Five public sources, and no numbers typed in by hand</h1>
+  <p class="dek" data-k="sources.intro"></p>
+  <p class="byline">Numbers built <span data-k="built"></span>. City data downloaded <span data-k="fetched.city"></span>; DART data downloaded <span data-k="fetched.dart"></span>.
+    <a href="data/site.json">See every number in one file</a>.</p>
+</header>
 
-<main>
-  <section>
-    <h2>The sources</h2>
-    <p class="sub">Each one says what it is, what it can't tell us, how to cite it, and which script downloads it.</p>
-    <div class="grid" id="sourcelist"></div>
-    <div class="honest"><b>Privacy</b><span data-k="sources.privacy"></span>
-      Every claim on this site is stated as an association, not a cause.</div>
-  </section>
+<div id="sourcelist"></div>
 
-  <section>
-    <h2>Code and data</h2>
-    <div class="grid">
-      <div class="card"><span class="tag ink">Repository</span><h3>github.com/peteEdu27/Forensic_Four</h3>
-        <p>All scripts, tests, the methods writeups and this website. Raw downloads aren't committed, but the scripts rebuild them.</p>
-        <p><a href="https://github.com/peteEdu27/Forensic_Four">Open the repo →</a></p></div>
-      <div class="card"><span class="tag ink">The numbers file</span><h3>data/site.json</h3>
-        <p>Every number on this site, written by <code>src/site_data.py</code>.
-          Built <span data-k="built"></span>. City feed downloaded <span data-k="fetched.city"></span>; DART downloaded <span data-k="fetched.dart"></span>.</p>
-        <p><a href="data/site.json">View the raw file →</a></p></div>
-      <div class="card"><span class="tag ink">Libraries</span><h3>pandas, requests, statsmodels, scikit-learn, scipy…</h3>
-        <p>The full list, and what each library did, is on the cleaning page.</p>
-        <p><a href="cleaning.html#libraries">See the libraries →</a></p></div>
-    </div>
-  </section>
+<p class="note"><b>Privacy</b><span data-k="sources.privacy"></span> Every finding on this site is an association, not a cause.</p>
 
-  <div class="next"></div>
-</main>
+<h2>Code</h2>
+<div class="measure">
+  <p>Every script, test and write-up, plus this website, is in the project's public repository:
+    <a href="https://github.com/peteEdu27/Forensic_Four">github.com/peteEdu27/Forensic_Four</a>. Raw downloads aren't committed; the scripts rebuild them.
+    The libraries we used, and what each one did, are listed on the <a href="cleaning.html#libraries">cleaning page</a>.</p>
+</div>
+
+<nav class="pager"></nav>
+</article>
 
 <script>
 window.page = d => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const lines = ["coolline", "hotline", "goldline", "coolline", "goldline"];
-  document.getElementById("sourcelist").innerHTML = d.sources.list.map((s, i) => `
-    <div class="card ${lines[i % lines.length]}">
-      <h3>${esc(s.name)}</h3><p>${esc(s.what)}</p>
-      ${d.sources.details.map(x => `<p style="font-size:15px"><b>${esc(x.label)}:</b> ${esc(s[x.key])}</p>`).join("")}
-      <p><a href="${esc(s.link)}" target="_blank" rel="noopener">Open the source →</a></p>
-    </div>`).join("");
+  document.getElementById("sourcelist").innerHTML = d.sources.list.map(s => `
+    <h2>${esc(s.name)}</h2>
+    <div class="measure"><p>${esc(s.what)} <a href="${esc(s.link)}" target="_blank" rel="noopener">Open the source</a>.</p></div>
+    <div class="tablewrap" style="max-width:var(--measure)"><table class="prose"><tbody>
+      ${d.sources.details.map(x => `<tr><td>${esc(x.label)}</td><td>${esc(s[x.key])}</td></tr>`).join("")}
+    </tbody></table></div>`).join("");
 };
 </script>
 </body>

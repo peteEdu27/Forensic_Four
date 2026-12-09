@@ -55,6 +55,15 @@ def load_series(path=SERIES_FILE) -> pd.DataFrame:
     return s
 
 
+def decade(series: pd.DataFrame, first: int) -> dict:
+    """Pooled clearance over ten complete years: sum cleared / sum reported."""
+    d = complete_years(series)
+    d = d[(d.year >= first) & (d.year < first + 10)]
+    return {"years": year_span(d), "reported": int(d.reported.sum()),
+            "cleared": int(d.cleared.sum()),
+            "pct": round(float(d.cleared.sum() / d.reported.sum() * 100), 1)}
+
+
 def fetched_on(path: Path) -> str:
     """The date a cached download was saved, YYYY-MM-DD (from the file's timestamp)."""
     return datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d")
@@ -179,6 +188,8 @@ def dart_findings(t: pd.DataFrame) -> dict:
             "d_trips", "d_murders"),
         "trips_2019": int(row.loc[2019, "trips"]),
         "trips_2020": int(row.loc[2020, "trips"]),
+        "trips_drop_2020_pct": round(float(
+            (1 - row.loc[2020, "trips"] / row.loc[2019, "trips"]) * 100), 1),
         "murders_2019": int(row.loc[2019, "reported"]),
         "murders_2020": int(row.loc[2020, "reported"]),
     }
@@ -257,7 +268,10 @@ def build() -> dict:
         "headline": {**headline_stats(series), "years": year_span(complete_years(series)),
                      "latest_year": int(latest.year), "latest_reported": int(latest.reported),
                      "latest_cleared": int(latest.cleared),
-                     "latest_pct": round(float(latest.clearance) * 100, 1)},
+                     "latest_pct": round(float(latest.clearance) * 100, 1),
+                     # first ten years of the archive vs. the last ten complete years
+                     "then": decade(series, int(series.year.min())),
+                     "now": decade(series, int(latest.year) - 9)},
         "gaps": {"table": records(gaps), "summary": gap_summary(gaps),
                  "labels": city_offense_labels(),
                  "duplicates": int(city.city_rows.sum() - city.city_incidents.sum()),

@@ -384,7 +384,19 @@
   "latest_year": 2024,
   "latest_reported": 180,
   "latest_cleared": 83,
-  "latest_pct": 46.1
+  "latest_pct": 46.1,
+  "then": {
+   "years": "1965\u20131974",
+   "reported": 1857,
+   "cleared": 1660,
+   "pct": 89.4
+  },
+  "now": {
+   "years": "2015\u20132024",
+   "reported": 1909,
+   "cleared": 1029,
+   "pct": 53.9
+  }
  },
  "gaps": {
   "table": [
@@ -1373,6 +1385,7 @@
    },
    "trips_2019": 69295731,
    "trips_2020": 40600731,
+   "trips_drop_2020_pct": 41.4,
    "murders_2019": 201,
    "murders_2020": 247
   },

@@ -6,95 +6,74 @@
 <title>What-If · Dallas Clearance Project</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 </head>
 <body>
+<article>
 
-<div class="hero"><div class="in">
-  <p class="kicker">Finding 02 · What-if</p>
-  <h1>Two what-ifs: a <em>clearance dial</em>, and a city that rides the train.</h1>
-  <p class="lede">First, what Dallas's clearance record would look like at a different rate. Second, an outside dataset
-    nobody expects in a homicide study: DART ridership from the Federal Transit Administration, set next to the murder count.</p>
-</div></div>
+<header class="lead">
+  <p class="label">What-if</p>
+  <h1>In years when DART ridership was lower, Dallas tended to have more murders</h1>
+  <p class="dek">We set federal transit ridership next to sixty years of homicide data. The link is real, but it's mostly a long-term
+    trend, and it can't tell us that one causes the other. First, though: what if Dallas had simply cleared more cases?</p>
+  <p class="byline">Outside data: Federal Transit Administration, National Transit Database, DART monthly ridership, 2002 onward</p>
+</header>
 
-<main>
-  <section>
-    <h2>What if Dallas had held a different clearance rate?</h2>
-    <p class="sub">Across <span data-k="dial.years"></span>, Dallas cleared <span class="num" data-k="dial.actual_overall_pct" data-f="pct1"></span>
-      of reported murders overall (FBI definition). Drag the dial to set a rate, and see how many more cases would have been cleared in the years that fell below it.</p>
-    <div class="card"><div class="dial">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <span>Clearance rate held every year</span><span class="rate" id="rate">60%</span></div>
-        <input type="range" id="dial" min="30" max="90" step="1" value="60" aria-label="Clearance rate">
-        <div class="ticks"><span>30%</span><span>60%</span><span>90%</span></div>
-      </div>
-      <div>
-        <div class="out" id="extra">–</div>
-        <div style="color:var(--muted)">more murders cleared, <span data-k="dial.years"></span></div>
-      </div>
-    </div></div>
-    <div class="honest"><b>A model, not a promise</b>
-      The dial holds everything else fixed: the same murders, in the same years. It describes a different outcome, not that anyone
-      tried harder or less hard. Years already above the dial add nothing and subtract nothing.
-      <span data-k="partial_year"></span> is left out as a partial year.</div>
-  </section>
+<h2>The clearance dial</h2>
+<div class="measure"><p>Across <span data-k="dial.years"></span>, Dallas cleared <span class="num" data-k="dial.actual_overall_pct" data-f="pct1"></span> of reported murders (FBI definition).
+  Set a rate below. The number shows how many more murders would have been cleared in the years that fell short of it.</p></div>
+<div class="dial">
+  <div class="row"><span>If Dallas had cleared this share every year</span><span class="num" id="rate" style="font-size:28px">60%</span></div>
+  <input type="range" id="dial" min="30" max="90" step="1" value="60" aria-label="Clearance rate">
+  <div class="out" id="extra">–</div>
+  <div class="outl">more murders cleared, <span data-k="dial.years"></span></div>
+</div>
+<p class="note"><b>A model, not a promise</b>The dial keeps everything else fixed: the same murders, in the same years. Years already above the dial don't add or subtract anything.
+  <span data-k="partial_year"></span> is left out as a partial year. Whether clearing more cases would have meant fewer murders later is something our data can't answer.
+  It's the first item on our list for further research.</p>
 
-  <section>
-    <h2>Outside data: DART ridership vs. murders</h2>
-    <p class="sub">Total DART trips per year (bus, light rail, commuter rail, vanpool and on-demand), from the National Transit Database, next to Dallas murders reported to the FBI.</p>
-    <div class="chart">
-      <div class="legend"><span><i style="background:#a16207"></i>DART trips (millions), left axis</span>
-        <span><i style="background:#c2410c"></i>Murders reported, right axis</span></div>
-      <div class="box"><canvas id="dart"></canvas></div>
-      <p class="caption">Federal Transit Administration, National Transit Database, Complete Monthly Ridership
-        (dataset 8bui-9xvu, DART = NTD ID 60056), downloaded <span data-k="fetched.dart"></span>, summed by calendar year.
-        DART's ridership fell from <span class="num" data-k="outside.dart.trips_2019" data-f="m"></span> trips in 2019 to
-        <span class="num" data-k="outside.dart.trips_2020" data-f="m"></span> in 2020, the same year murders rose from
-        <span class="num" data-k="outside.dart.murders_2019"></span> to <span class="num" data-k="outside.dart.murders_2020"></span>.</p>
-    </div>
-  </section>
+<h2>Ridership and murders, 2002–2024</h2>
+<div class="measure"><p>DART's ridership fell from <span class="num" data-k="outside.dart.trips_2019" data-f="m"></span> trips in 2019 to
+  <span class="num" data-k="outside.dart.trips_2020" data-f="m"></span> in 2020. That same year, murders rose from <span class="num" data-k="outside.dart.murders_2019"></span>
+  to <span class="num red" data-k="outside.dart.murders_2020"></span>. But the pattern started long before the pandemic.</p></div>
 
-  <section>
-    <h2>How strong is the association?</h2>
-    <p class="sub">The Pearson correlation <i>r</i> runs from −1 to +1. A negative value means that in years with more DART trips, Dallas tended to have fewer murders.
-      <i>p</i> is the chance of seeing a correlation this strong if there were no real relationship.</p>
-    <div class="grid">
-      <div class="card goldline"><span class="tag gold">All years</span><h3>Trips vs. murders</h3>
-        <p><span class="num" style="font-size:30px" data-k="outside.dart.murders_vs_trips.r" data-f="r"></span></p>
-        <p>p = <span class="num" data-k="outside.dart.murders_vs_trips.p" data-f="p"></span>, n = <span class="num" data-k="outside.dart.murders_vs_trips.n"></span> years
-          (<span data-k="outside.dart.murders_vs_trips.years"></span>)</p></div>
-      <div class="card goldline"><span class="tag gold">Without 2020–22</span><h3>Take out the pandemic</h3>
-        <p><span class="num" style="font-size:30px" data-k="outside.dart.murders_vs_trips_no_pandemic.r" data-f="r"></span></p>
-        <p>p = <span class="num" data-k="outside.dart.murders_vs_trips_no_pandemic.p" data-f="p"></span>, n = <span class="num" data-k="outside.dart.murders_vs_trips_no_pandemic.n"></span> years.
-          The association is still there without the pandemic years.</p></div>
-      <div class="card hotline"><span class="tag">Year-over-year change</span><h3>Take out the long trend</h3>
-        <p><span class="num" style="font-size:30px" data-k="outside.dart.change_murders_vs_change_trips.r" data-f="r"></span></p>
-        <p>p = <span class="num" data-k="outside.dart.change_murders_vs_change_trips.p" data-f="p"></span>, n = <span class="num" data-k="outside.dart.change_murders_vs_change_trips.n"></span>.
-          Comparing each year's <i>change</i> weakens the link a lot, and it's no longer statistically significant.</p></div>
-      <div class="card coolline"><span class="tag cool">Clearance</span><h3>Trips vs. clearance rate</h3>
-        <p><span class="num" style="font-size:30px" data-k="outside.dart.clearance_vs_trips.r" data-f="r"></span></p>
-        <p>p = <span class="num" data-k="outside.dart.clearance_vs_trips.p" data-f="p"></span>, n = <span class="num" data-k="outside.dart.clearance_vs_trips.n"></span>.
-          Not statistically significant: ridership tells us little about whether a case gets cleared.</p></div>
-    </div>
-    <div class="honest"><b>What this does and doesn't say</b>
-      Years with more DART trips are <i>associated</i> with fewer Dallas murders. It does not show that transit prevents murder.
-      Much of the link comes from both series drifting over two decades, and shared causes such as the pandemic, the economy and population growth
-      can move both at once. DART also serves 13 cities, while the murder count covers only Dallas. To test transit for real, you'd need ridership
-      by station and month, matched to police beats. That's on our list of what to track.</div>
-  </section>
+<figure>
+  <p class="chart-title">DART trips per year (line) and Dallas murders (bars)</p>
+  <div class="key"><span><i style="background:#111;height:3px;vertical-align:3px"></i>DART trips, millions (left)</span>
+    <span><i style="background:#f7e3e1;outline:1px solid #b3261e"></i>Murders reported (right)</span></div>
+  <div class="box"><canvas id="dart"></canvas></div>
+  <figcaption>DART: Federal Transit Administration, National Transit Database, Complete Monthly Ridership (dataset 8bui-9xvu; DART is agency 60056), downloaded
+    <span data-k="fetched.dart"></span>, all modes summed by calendar year. Murders: FBI counts via the Murder Accountability Project.</figcaption>
+</figure>
 
-  <section>
-    <h2>Every year, side by side</h2>
-    <div class="chart short"><div class="box"><canvas id="scatter"></canvas></div>
-      <p class="caption">Each dot is one year from 2002–2024. Hover to see which year. The 2020–2022 pandemic years are drawn hollow.</p></div>
-  </section>
+<h2>How strong is the link?</h2>
+<div class="measure"><p>The correlation <i>r</i> runs from −1 to +1. Negative means more DART trips went with fewer murders. The <i>p</i>-value is the chance of seeing a link this strong by luck alone.
+  We ran it four ways, and the honest answer depends on how you ask.</p></div>
+<div class="readouts">
+  <div><div class="h">Every year</div><div class="r" data-k="outside.dart.murders_vs_trips.r" data-f="r"></div>
+    p = <span data-k="outside.dart.murders_vs_trips.p" data-f="p"></span>, <span data-k="outside.dart.murders_vs_trips.n"></span> years</div>
+  <div><div class="h">Without 2020–2022</div><div class="r" data-k="outside.dart.murders_vs_trips_no_pandemic.r" data-f="r"></div>
+    p = <span data-k="outside.dart.murders_vs_trips_no_pandemic.p" data-f="p"></span>. It isn't just the pandemic.</div>
+  <div class="faded"><div class="h">Year-over-year changes</div><div class="r" data-k="outside.dart.change_murders_vs_change_trips.r" data-f="r"></div>
+    p = <span data-k="outside.dart.change_murders_vs_change_trips.p" data-f="p"></span>. With the long trend removed, the link mostly fades.</div>
+  <div class="faded"><div class="h">Trips and clearance rate</div><div class="r" data-k="outside.dart.clearance_vs_trips.r" data-f="r"></div>
+    p = <span data-k="outside.dart.clearance_vs_trips.p" data-f="p"></span>. Not significant.</div>
+</div>
+<p class="note"><b>What this does and doesn't show</b>Years with more DART trips are associated with fewer Dallas murders. That doesn't mean transit prevents murder.
+  Both series drift over two decades, and shared causes such as the pandemic, the economy and population growth can move both at once. DART also serves
+  13 cities, while the murder count is for Dallas alone. A real test needs ridership by station and month, matched to police beats. That's recommendation six.</p>
 
-  <div class="next"></div>
-</main>
+<figure>
+  <p class="chart-title">Each year as one dot</p>
+  <p class="chart-sub">Hollow dots are the pandemic years, 2020–2022. Hover for the year.</p>
+  <div class="box short"><canvas id="scatter"></canvas></div>
+</figure>
+
+<nav class="pager"></nav>
+</article>
 
 <script>
 window.page = d => {
@@ -106,20 +85,24 @@ window.page = d => {
   dial.addEventListener("input", show); show();
 
   const t = d.outside.table.filter(r => r.trips != null);
+  const at = y => t.findIndex(r => r.year === y);
   new Chart(document.getElementById("dart"), {
     data: { labels: t.map(r => r.year), datasets: [
       { type: "line", label: "DART trips", yAxisID: "trips", data: t.map(r => r.trips / 1e6),
-        borderColor: C.gold, backgroundColor: C.gold, borderWidth: 3, pointRadius: 3, tension: .25 },
-      { type: "line", label: "Murders", yAxisID: "m", data: t.map(r => r.reported),
-        borderColor: C.hot, backgroundColor: C.hot, borderWidth: 2, borderDash: [6, 4], pointRadius: 3, tension: .25 },
+        borderColor: C.ink, backgroundColor: C.ink, borderWidth: 3, pointRadius: 0, pointHoverRadius: 4, tension: 0, order: 0 },
+      { type: "bar", label: "Murders", yAxisID: "m", data: t.map(r => r.reported),
+        backgroundColor: C.redWash, borderColor: C.red, borderWidth: 1, barPercentage: .8, order: 1 },
     ] },
     options: {
       interaction: { mode: "index", intersect: false },
-      scales: { x: { grid: { display: false } },
-        trips: { position: "left", beginAtZero: true, title: { display: true, text: "DART trips (millions)" } },
-        m: { position: "right", beginAtZero: true, grid: { display: false }, title: { display: true, text: "Murders reported" } } },
-      plugins: { tooltip: { callbacks: { label: c => c.dataset.label === "DART trips"
-        ? ` DART trips: ${c.parsed.y.toFixed(1)}M` : ` Murders: ${c.parsed.y}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: C.body } },
+        trips: { position: "left", beginAtZero: true, ticks: { color: C.body, callback: v => v + "M" } },
+        m: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { color: C.red } } },
+      plugins: {
+        tooltip: { callbacks: { label: c => c.dataset.label === "DART trips"
+          ? ` DART trips: ${c.parsed.y.toFixed(1)} million` : ` Murders: ${c.parsed.y}` } },
+        notes: { items: [{ ds: 0, i: at(2020), text: `2020: ridership falls\n${Math.round(d.outside.dart.trips_drop_2020_pct)}% from 2019`, dy: 40, dx: -14, align: "right" }] },
+      },
     },
   });
 
@@ -128,12 +111,11 @@ window.page = d => {
     type: "scatter",
     data: { datasets: [{ data: t.map(r => ({ x: r.trips / 1e6, y: r.reported, year: r.year })),
       pointRadius: 6, pointHoverRadius: 8,
-      backgroundColor: t.map(r => pandemic.includes(r.year) ? "transparent" : C.gold),
-      borderColor: C.gold, borderWidth: 2 }] },
+      backgroundColor: t.map(r => pandemic.includes(r.year) ? "#fff" : C.ink), borderColor: C.ink, borderWidth: 1.5 }] },
     options: {
-      scales: { x: { title: { display: true, text: "DART trips that year (millions)" } },
-        y: { beginAtZero: true, title: { display: true, text: "Murders reported" } } },
-      plugins: { tooltip: { callbacks: { label: c => ` ${c.raw.year}: ${c.raw.x.toFixed(1)}M trips, ${c.raw.y} murders` } } },
+      scales: { x: { title: { display: true, text: "DART trips that year (millions)", color: C.body } },
+        y: { beginAtZero: true, title: { display: true, text: "Murders reported", color: C.body } } },
+      plugins: { tooltip: { callbacks: { label: c => ` ${c.raw.year}: ${c.raw.x.toFixed(1)} million trips, ${c.raw.y} murders` } } },
     },
   });
 };
