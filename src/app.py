@@ -305,10 +305,9 @@ if page == "Overview":
         c.metric(f"Missing from the feed, {span}", f"{fbi - feed:,}")
         st.write("")
         st.altair_chart(gap_chart(gap))
-        st.caption("Dark bar: murders Dallas reported to the FBI. Amber bar: murders in "
-                   "the city's public incident feed. Sources: FBI UCR via Murder "
-                   "Accountability Project; City of Dallas OpenData. "
-                   f"{PARTIAL_YEAR} left out as a partial year. Aggregate counts only.")
+        st.caption("Tall bar: murders reported to the FBI. Gold bar: murders in the "
+                   "city's public data. Sources: FBI (via Murder Accountability Project), "
+                   "Dallas OpenData.")
     else:
         chapter("Overview", f"{stats['unsolved']:,} Dallas murders went uncleared, net.",
                 year_span(complete_years(s)))
@@ -325,15 +324,13 @@ if page == "Overview":
 
 if page == "What We Can't Claim":
     chapter(page, "What we can't claim",
-            "Every finding here is an association in public, aggregate data. "
-            "These are the lines we won't cross.")
+            "Everything here is a link in the data, not proof of a cause.")
     st.markdown("\n".join(f"- {item}" for item in findings.CANT_CLAIM))
-    html('<h2 style="margin-top:40px">Confounders</h2>')
+    html('<h2 style="margin-top:40px">Other things that could explain it</h2>')
     cards([(f"{i:02d}", name, text)
            for i, (name, text) in enumerate(findings.CONFOUNDERS, 1)])
     if findings.CROSS_EXAM:
-        html('<h2 style="margin-top:24px">Cross-examination</h2>')
-        st.caption("The hardest challenges we expect, and our answers.")
+        html('<h2 style="margin-top:24px">Tough questions, and our answers</h2>')
         for attack, response in findings.CROSS_EXAM:
             html(f'<div class="quote">{attack}</div>')
             st.markdown(f"**Our answer.** {response}")
@@ -368,11 +365,10 @@ if page == "Series":
     early = cs[cs["year"] < cs["year"].min() + 10]
     recent = cs.tail(6)
     chapter(page, "Dallas used to solve nearly every murder.",
-            f"From {early['clearance'].mean():.0%} cleared in {year_span(early)} to under "
-            f"half in {int((recent['clearance'] < 0.5).sum())} of the last "
-            f"{len(recent)} complete years ({year_span(recent)}).")
+            f"{early['clearance'].mean():.0%} solved in {year_span(early)}. Under half in "
+            f"{int((recent['clearance'] < 0.5).sum())} of the last {len(recent)} years.")
     c1, c2, c3 = st.columns(3)
-    c1.metric("Cumulative unsolved (net)", f"{stats['unsolved']:,}",
+    c1.metric("Unsolved, all years", f"{stats['unsolved']:,}",
               help="Sum of reported − cleared, complete years only. The FBI counts "
                    "prior-year cases in a year's cleared column, so this is net.")
     c2.metric(f"Worst year · {stats['worst_pct']:.0f}% cleared", f"{stats['worst_year']}")
@@ -387,10 +383,9 @@ if page == "Series":
     reasons = suspicious_years(s.set_index("year"))
     flagged, why = reasons[0]
     st.altair_chart(series_chart(view, flagged))
-    st.caption(f"Hollow point: {PARTIAL_YEAR} is a partial year, still being reported. "
-               f"Dashed line: {flagged}.")
-    st.markdown(f"**Suspicious year — {flagged}:** {why}")
-    with st.expander("The other suspicious years (week 9 audit)"):
+    st.caption(f"Open circle: {PARTIAL_YEAR} isn't finished yet. Dashed line: {flagged}.")
+    st.markdown(f"**Odd year: {flagged}.** {why}")
+    with st.expander("Other odd years"):
         for year, reason in reasons[1:]:
             st.markdown(f"- **{year}:** {reason}")
 
@@ -404,8 +399,7 @@ if page == "Series":
 
 if page == "Map":
     chapter(page, "Where it happened.",
-            "Every Dallas homicide in the Washington Post file, 2007–2017, colored by "
-            "whether it stayed open. Slide the years to watch it build.")
+            "Dallas murders, 2007–2017, colored by solved or unsolved.")
     points = load_points()
     if points is not None:
         first, last = int(points.year.min()), int(points.year.max())
@@ -418,9 +412,7 @@ if page == "Map":
         m3.metric("Closed", f"{len(shown) - n_open:,}")
         st.iframe(map_for_years(points, y0, y1), height=600)
         st.caption(f"Dallas homicides, {year_label(y0, y1)}. {OPEN_COLOR.title()} = open / "
-                   f"no arrest. The data runs from {first} to April {last}, so {last} is a "
-                   "partial year and later years can't be shown. Source: Washington Post "
-                   "(its own disposition, not the FBI definition).")
+                   f"no arrest. {last} only runs to April. Source: Washington Post.")
     elif MAP_FILE.exists():
         # deck 14 uses components.html; Streamlit 1.68 deprecates it for st.iframe
         st.iframe(MAP_FILE, height=600)
@@ -431,7 +423,7 @@ if page == "Map":
         st.warning(f"{MAP_FILE.relative_to(ROOT)} is missing on this machine. "
                    "Run `python -m src.get_data` then `python -m src.casemap`.")
 
-    html('<h3 style="margin-top:36px">Busiest beats, Dallas OpenData</h3>')
+    html('<h3 style="margin-top:36px">Police beats with the most murders</h3>')
     beats = load_top_beats()
     if beats is None:
         st.info("data/case.db not found (it's gitignored). Run "
@@ -445,28 +437,19 @@ if page == "Map":
 # ============================================================
 
 if page == "What-If":
-    chapter(page, "Every point of clearance is real cases.",
-            "Turn the dial on Dallas's clearance rate, then test it against the city "
-            "around the cases: home prices and unemployment.")
-    html('<h3>What if Dallas had held a different clearance rate?</h3>')
-    rate = st.slider("Counterfactual clearance %", 30, 90, 62)
+    chapter(page, "Every percent is real cases.",
+            "Move the sliders to see what a different solve rate would have meant.")
+    html('<h3>What if Dallas solved a different share of murders?</h3>')
+    rate = st.slider("Solve rate %", 30, 90, 62)
     cs = complete_years(s)
     extra = extra_cleared(cs, rate)
-    st.metric(f"More cases cleared at {rate}%, {year_span(cs)}", f"{int(extra.sum()):,}")
-    st.caption(
-        f"A model, not a promise. It treats the clearance rate as a dial set to {rate}% "
-        "and holds everything else fixed: the same murders, in the same years. It "
-        "describes what the outcomes would have been if Dallas's rate had matched, "
-        "not that anyone tried harder or less hard. Only years below the dial add "
-        f"cases; years above it subtract nothing. {PARTIAL_YEAR} is left out as a "
-        "partial year. \"Cleared\" is the FBI definition, which includes exceptional "
-        "means and prior-year cases.")
+    st.metric(f"More cases solved at {rate}%, {year_span(cs)}", f"{int(extra.sum()):,}")
+    st.caption("An estimate, not a promise: same murders, only the solve rate changes. "
+               f"{PARTIAL_YEAR} left out because it isn't finished.")
 
-    html('<h3 style="margin-top:40px">What if the city around the cases had been '
-         'different?</h3>')
-    st.write("Two outside yearly numbers from FRED (Federal Reserve Bank of St. Louis), "
-             "set against Dallas clearance: home prices in the Dallas metro, and Dallas "
-             "County unemployment.")
+    html('<h3 style="margin-top:40px">What about home prices and jobs?</h3>')
+    st.write("Each dot is one year: Dallas's solve rate next to home prices or "
+             "unemployment that year.")
     extra = load_extra()
     if extra is None:
         st.info("reports/fred_dallas.csv not found. Run `python -m src.get_extra` "
@@ -474,7 +457,7 @@ if page == "What-If":
     else:
         factors = {"Home price index (Dallas-Plano-Irving, 1995 Q1 = 100)": "home_price_index",
                    "Dallas County unemployment rate (%)": "county_unemployment"}
-        label = st.selectbox("Outside factor", list(factors))
+        label = st.selectbox("Compare with", list(factors))
         col = factors[label]
         fit = association(s, extra, col)
         rows = fit["rows"]
@@ -490,23 +473,19 @@ if page == "What-If":
 
         a, b, c = st.columns(3)
         a.metric(f"Years compared, {year_span(rows)}", f"{fit['n']}")
-        b.metric("Correlation (r)", f"{fit['r']:+.2f}")
-        c.metric("Line slope, clearance pts per unit", f"{fit['slope']:+.2f}")
+        b.metric("How closely they move (−1 to +1)", f"{fit['r']:+.2f}")
+        c.metric("Change in solve rate per step", f"{fit['slope']:+.2f}")
 
         lo, hi = float(rows[col].min()), float(rows[col].max())
         value = st.slider(f"What if {label.split(' (')[0].lower()} had been…", lo, hi,
                           float(rows[col].median()))
         pct = fitted_clearance(fit, value)
-        st.metric("Clearance the line associates with that value",
+        st.metric("Solve rate the trend line gives",
                   f"{pct:.0f}%",
                   f"≈ {int(extra_cleared(rows, pct).sum()):,} more cleared over "
                   f"{year_span(rows)}", delta_color="off")
-        st.caption(
-            "An association across yearly city-wide numbers, not a cause. Few years, "
-            "both series trend over time, and a third factor (staffing, reporting rules) "
-            "could drive both. The slider stays inside the values Dallas actually saw. "
-            f"Source: FRED series ATNHPIUS19124Q and TXDALL3URN, annual means, complete "
-            f"years only; clearance is the FBI definition, {PARTIAL_YEAR} left out.")
+        st.caption("A link, not a cause. Both numbers change slowly over decades, so this "
+                       "is weak proof. Source: FRED.")
 
 
 # ============================================================
@@ -515,8 +494,8 @@ if page == "What-If":
 
 if page == "Model":
     chapter(page, "Time and place don't predict a cold case.",
-            "None of our three models beat simply guessing \"solved.\" The fields that "
-            "matter nationally, weapon and relationship, aren't in the public data.")
+            "Our models did no better than guessing. The details that matter most "
+            "aren't in the public data.")
     imp = load_importances()
     notes = read_text_if_exists(MODEL_NOTES_FILE)
     if imp is None:
@@ -540,8 +519,8 @@ if page == "Recommendations":
         html(f'<div class="card" style="margin-bottom:18px"><div class="n">{i:02d}</div>'
              f'<h4>{rec["title"]}</h4>'
              f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;'
-             f'margin-top:12px"><div><div class="mono" style="color:#7d6650">What the '
-             f'data shows</div><p style="margin-top:6px">{rec["found"]}</p></div>'
+             f'margin-top:12px"><div><div class="mono" style="color:#7d6650">What we found'
+             f'</div><p style="margin-top:6px">{rec["found"]}</p></div>'
              f'<div><div class="mono" style="color:#9a6400">What we suggest</div>'
              f'<p style="margin-top:6px">{rec["do"]}</p></div></div>'
              f'<div class="mono" style="color:#7d6650;margin-top:16px">Evidence → '
@@ -550,11 +529,10 @@ if page == "Recommendations":
 
 if page == "Use & Next Steps":
     chapter(page, "The handoff.",
-            "What the next investigator should do with this work, and how the dashboard "
-            "can be used tomorrow.")
-    html('<h3>How this dashboard can be used</h3>')
+            "How to use this, and what to study next.")
+    html('<h3>How to use it</h3>')
     cards([(f"{i:02d}", title, text) for i, (title, text) in enumerate(findings.USES, 1)])
-    html('<h3 style="margin-top:20px">Room for further research</h3>')
+    html('<h3 style="margin-top:20px">What to study next</h3>')
     st.markdown("\n".join(f"- {item}" for item in findings.FURTHER_RESEARCH))
 
 
@@ -563,8 +541,7 @@ if page == "Use & Next Steps":
 # ============================================================
 
 if page == "Methodology":
-    chapter(page, "Methodology.", "Definitions, sources and the week-12 poverty test, "
-            "so every number can be reproduced.")
+    chapter(page, "Methodology.", "How we did it, so anyone can check.")
     st.markdown(read_text_if_exists(SOURCES_FILE) or "reports/SOURCES.md is missing.")
     ols = read_text_if_exists(ROOT / OLS_OUT)
     if ols:
@@ -604,8 +581,7 @@ GAP_COLUMNS = {
 
 if page == "Data Cleaning":
     chapter(page, "Two sources, two counts.",
-            "Where the public data disagrees, what we fixed, and which libraries we used. "
-            "We document the gaps rather than explain them away.")
+            "Where the data doesn't match, what we fixed, and the tools we used.")
     st.write(cleaning.INTRO)
 
     st.subheader("Gap 1: the city's public feed vs. the FBI counts")
