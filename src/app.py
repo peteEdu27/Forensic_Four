@@ -49,12 +49,12 @@ st.set_page_config(page_title=APP_NAME, layout="wide")
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
-:root { --bg:#f7f4ee; --surface:#ffffff; --line:#e3ddd0; --ink:#17191e;
-        --muted:#6b7280; --amber:#e3a008; --amber-ink:#9a6400; --teal:#2b7a8c; --soft:#3f444d; }
+:root { --bg:#efe5d6; --surface:#fbf7f0; --line:#d9c8ae; --ink:#1f1a16;
+        --muted:#7d6650; --amber:#e3a008; --amber-ink:#9a6400; --teal:#2b7a8c; --soft:#4e3d2e; --coffee:#8b6b4a; }
 html, body, .stApp, .stMarkdown, p, li, label, input, button, textarea {
   font-family: "Inter", system-ui, sans-serif !important; }
 .stApp { background:
-  radial-gradient(1200px 500px at 85% -10%, rgba(227,160,8,.10), transparent 60%),
+  radial-gradient(1200px 500px at 85% -10%, rgba(139,107,74,.14), transparent 60%),
   radial-gradient(900px 500px at -10% 10%, rgba(43,122,140,.06), transparent 60%), var(--bg); }
 header[data-testid="stHeader"] { background: transparent; height: 0; }
 .block-container { max-width: 1160px; padding-top: 1.2rem !important; padding-bottom: 4rem; }
@@ -76,10 +76,10 @@ h2 { font-size: 34px !important; } h3 { font-size: 24px !important; }
 
 /* nav */
 .st-key-page { position: sticky; top: 0; z-index: 999; margin-bottom: 8px;
-  background: rgba(247,244,238,.88); backdrop-filter: blur(14px);
+  background: rgba(232,219,199,.92); backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 0 0 100vmax rgba(247,244,238,.88); clip-path: inset(0 -100vmax); }
+  box-shadow: 0 0 0 100vmax rgba(232,219,199,.92); clip-path: inset(0 -100vmax); }
 .st-key-page [role="radiogroup"] { justify-content: center; gap: 2px; flex-wrap: wrap; }
 .st-key-page [data-testid="stRadioOption"] { padding: 13px 8px 11px; margin: 0; cursor: pointer;
                      border-bottom: 2px solid transparent; transition: all .15s; }
@@ -116,7 +116,7 @@ h2 { font-size: 34px !important; } h3 { font-size: 24px !important; }
 
 /* cards, metrics */
 [data-testid="stMetric"] { background: var(--surface); box-shadow: 0 1px 2px rgba(23,25,30,.05); border: 1px solid var(--line);
-  border-top: 3px solid var(--amber); border-radius: 10px; padding: 18px 20px; }
+  border-top: 3px solid var(--coffee); border-radius: 10px; padding: 18px 20px; }
 [data-testid="stMetricLabel"] p { font-family: "JetBrains Mono", monospace !important;
   text-transform: uppercase; letter-spacing: .1em; font-size: 11px !important;
   color: var(--muted) !important; }
@@ -272,7 +272,7 @@ def gap_chart(gap: pd.DataFrame) -> alt.LayerChart:
            alt.Tooltip("fbi_reported:Q", title="Reported to FBI"),
            alt.Tooltip("city_feed:Q", title="In city feed"),
            alt.Tooltip("missing_from_feed:Q", title="Missing from feed")]
-    fbi = alt.Chart(gap).mark_bar(color="#e3ddd0", size=34, cornerRadiusTopLeft=3,
+    fbi = alt.Chart(gap).mark_bar(color="#cdb495", size=34, cornerRadiusTopLeft=3,
                                   cornerRadiusTopRight=3).encode(
         x=x, y=alt.Y("fbi_reported:Q", title="Murders"), tooltip=tip)
     feed = alt.Chart(gap).mark_bar(color="#e3a008", size=16, cornerRadiusTopLeft=2,
@@ -540,11 +540,11 @@ if page == "Recommendations":
         html(f'<div class="card" style="margin-bottom:18px"><div class="n">{i:02d}</div>'
              f'<h4>{rec["title"]}</h4>'
              f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;'
-             f'margin-top:12px"><div><div class="mono" style="color:#6b7280">What the '
+             f'margin-top:12px"><div><div class="mono" style="color:#7d6650">What the '
              f'data shows</div><p style="margin-top:6px">{rec["found"]}</p></div>'
              f'<div><div class="mono" style="color:#9a6400">What we suggest</div>'
              f'<p style="margin-top:6px">{rec["do"]}</p></div></div>'
-             f'<div class="mono" style="color:#6b7280;margin-top:16px">Evidence → '
+             f'<div class="mono" style="color:#7d6650;margin-top:16px">Evidence → '
              f'{rec["see"]}</div></div>')
 
 
