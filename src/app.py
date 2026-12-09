@@ -618,8 +618,30 @@ if page == "Data Cleaning":
 # Briefing controls + footer, on every page
 # ============================================================
 
+# Streamlit keeps the scroll position on a rerun, so clicking an arrow down here
+# would open the next page at its bottom. After an arrow click, an invisible
+# iframe (same-origin, scripts allowed) scrolls the app back to the top.
+SCROLL_TO_TOP = """<script>
+// nonce {nonce}: new content each click, so the frame reloads and runs again
+const doc = window.parent.document;
+function toTop() {{
+  for (const el of [doc.querySelector('[data-testid="stMain"]'),
+                    doc.querySelector('[data-testid="stAppViewContainer"]'),
+                    doc.scrollingElement]) {{
+    if (el) el.scrollTop = 0;
+  }}
+  window.parent.scrollTo(0, 0);
+}}
+toTop();
+setTimeout(toTop, 100);   // again, in case the page was still laying out
+setTimeout(toTop, 400);
+</script>"""
+
+
 def go_to(target: str) -> None:
     st.session_state["page"] = target
+    st.session_state["scroll_nonce"] = st.session_state.get("scroll_nonce", 0) + 1
+    st.session_state["scroll_to_top"] = True
 
 
 i = PAGES.index(page)
@@ -634,3 +656,5 @@ if i < len(PAGES) - 1:
 html('<div class="footer"><i>Every claim stated as an association. Every number '
      'reproducible from the repo. No victim names, aggregate analysis only.</i>'
      '<span class="mono">Forensic Four · Peter · Utsab · David · Noel</span></div>')
+if st.session_state.pop("scroll_to_top", False):
+    st.iframe(SCROLL_TO_TOP.format(nonce=st.session_state["scroll_nonce"]), height=1)
