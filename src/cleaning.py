@@ -13,27 +13,25 @@ import pandas as pd
 POST_SOLVED = "Closed by arrest"     # the Post's own "solved", used by the Model tab
 POST_PARTIAL_YEAR = 2017             # the Post's file ends in April 2017
 
-INTRO = ("Our sources don't agree, and we don't hide that. This page shows where they "
-         "differ, the problems we found in the raw files, and what we did about each "
-         "one. We document the gaps. We don't rescale, fill in or explain them away.")
+INTRO = ("Our sources don't agree. This page shows where they differ, what problems "
+         "we found in the raw files, and what we did about each one. We don't rescale "
+         "or fill in the gaps — we just show them.")
 
 
 # ============================================================
 # Gap 1: the city's public feed vs. the FBI counts
 # ============================================================
 
-CITY_INTRO = ("Dallas OpenData's public incident feed lists far fewer murders than Dallas "
-              "police reported to the FBI for the same years. Our download isn't broken, "
-              "and we don't scale the city numbers up to match.")
+CITY_INTRO = ("Dallas's public incident feed lists far fewer murders than Dallas police "
+              "reported to the FBI for the same years. The download isn't broken — the "
+              "counts just don't match.")
 
 # Possible explanations. We list them; we don't pick one.
 CITY_EXPLANATIONS = [
-    "Rows are filtered for privacy before the city publishes them.",
-    "Some murders are first coded as another offense (for example aggravated assault "
-    "or a death investigation) and reclassified after the public export.",
-    "One incident row can cover more than one victim.",
-    "The portal says its data is \"published for research\". The police department's "
-    "own Crime Analytics Dashboard is the official count.",
+    "Some cases may be removed before the city publishes the data.",
+    "A death can start as a suspicious death or assault, then get reclassified as "
+    "homicide later — after the public data was already exported.",
+    "One row in the data can cover multiple victims, so case counts understate murder counts.",
 ]
 
 CITY_MISSING = ("The city download (data/case.db) isn't on this computer, so this table "
@@ -101,84 +99,38 @@ def solved_definitions(points: pd.DataFrame) -> pd.DataFrame:
 
 FIXES = [
     {
-        "problem": "Missing values",
-        "fix": "Cases with no latitude or longitude are dropped and the number dropped is "
-               "printed, because one missing coordinate makes the whole map render blank "
-               "(the current file drops 0). Victim age \"Unknown\" is turned into a proper "
-               "missing value with pd.to_numeric(errors=\"coerce\").",
-        "where": "src/casemap.py, src/predict.py",
-    },
-    {
-        "problem": "A column that is all missing",
-        "fix": "Victim age, sex and race are \"Unknown\" for every Dallas case. Dropping the "
-               "rows with no age would leave zero cases, so we drop those three columns "
-               "instead and say so.",
-        "where": "src/predict.py",
-    },
-    {
-        "problem": "Placeholder numbers",
-        "fix": "The Census marks hidden values with large negative numbers such as "
-               "-666666666. We turn any negative value into a missing value before "
-               "computing rates.",
-        "where": "src/get_census.py",
-    },
-    {
-        "problem": "Years that don't exist",
-        "fix": "The Census has no 2020 release, so that year is skipped and reported, not "
-               "filled in. The employment table starts in 2011, and asking for it together "
-               "with poverty made the Census reject 2005–2010 without saying so, so we ask "
-               "for the two tables separately.",
-        "where": "src/get_census.py",
-    },
-    {
-        "problem": "Duplicates",
-        "fix": "We don't delete any rows as duplicates. Instead we stop them from appearing: "
-               "the city download pages through results in a fixed order, so no page "
-               "repeats rows. Victims killed on the same day at the same place stay together "
-               "when the model splits its data, so a double homicide can't give away its "
-               "own answer.",
-        "where": "src/fetch_city.py, src/predict.py",
-    },
-    {
-        "problem": "Rows that weren't Dallas police",
-        "fix": "Filtering the FBI file on the name \"Dallas\" also picks up Dallas, GA, NC "
-               "and OR (93 rows). We filter on Dallas PD's agency ID, TXDPD00. The Post file "
-               "is filtered on city = \"Dallas\", not state = Texas.",
+        "problem": "The FBI file included other cities named Dallas",
+        "fix": "Filtering by city name pulled in Dallas, Georgia; Dallas, North Carolina; "
+               "and Dallas, Oregon — 93 extra rows. We filtered by agency ID (TXDPD00) "
+               "instead.",
         "where": "src/series.py, src/get_data.py",
     },
     {
-        "problem": "Mismatched categories",
-        "fix": "Each source defines \"solved\" its own way, so every chart and table says "
-               "which one it uses. In the city feed, murders are matched by offense label "
-               "(contains \"MURDER\", or equals \"HOMICIDE\").",
+        "problem": "Every source defines 'solved' differently",
+        "fix": "The FBI counts cases closed in any year, including old ones, plus "
+               "exceptional means. The Post counts arrests only. The city feed uses offense "
+               "labels. Every chart on this site labels which definition it uses.",
         "where": "reports/SOURCES.md, src/fetch_city.py",
     },
     {
-        "problem": "Date formats",
-        "fix": "The Post stores dates as whole numbers like 20070103; we read them with "
-               "pd.to_datetime(format=\"%Y%m%d\"). The city sends its year as text, which "
-               "we convert to a number. A few city years are junk (1011, 1429), so the "
-               "yearly counts keep only 2014–2026.",
-        "where": "src/predict.py, src/fetch_city.py, src/queries.py",
+        "problem": "Victim age, sex, and race are blank for every Dallas case",
+        "fix": "All three fields show 'Unknown' across the board in the Post data. We "
+               "can't drop those rows — that would delete every case — so we dropped the "
+               "columns and noted it. This is part of why the model couldn't beat the baseline.",
+        "where": "src/predict.py",
     },
     {
-        "problem": "Wrong number types",
-        "fix": "The FBI's cleared column loads as decimals (86.0). These are counts of "
-               "cases, so we turn them back into whole numbers.",
-        "where": "src/series.py",
-    },
-    {
-        "problem": "File encoding",
-        "fix": "The Post's file is Latin-1, not UTF-8. Without encoding=\"latin-1\", pandas "
-               "stops with an error.",
-        "where": "src/get_data.py",
-    },
-    {
-        "problem": "Partial years",
-        "fix": "The newest FBI year (2025) and the Post's last year (2017) are still "
-               "incomplete. They are drawn differently on charts and left out of trends and "
-               "the What-If total.",
+        "problem": "The two most recent years are incomplete",
+        "fix": "The 2025 FBI data and the Post's 2017 data were still being updated when "
+               "we downloaded them. They're marked differently on charts and left out of "
+               "totals.",
         "where": "src/series.py, src/dashboard.py",
+    },
+    {
+        "problem": "The city data had impossible dates",
+        "fix": "Some cases had years like 1011 and 1429. We restricted the city data to "
+               "2014–2026 only.",
+        "where": "src/fetch_city.py, src/queries.py",
     },
 ]
 

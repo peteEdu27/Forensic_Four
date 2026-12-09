@@ -96,25 +96,21 @@ def suspicious_years(s):
     """Return [(year, reason), ...] for the years that smell wrong."""
     c, r, k = s["clearance"], s["reported"], s["cleared"]
     return [
-        (2017, f"clearance jumps to {pct(c[2017])} from {pct(c[2016])} "
-               f"(+{(c[2017] - c[2016]) * 100:.0f} pts) while reported stays flat "
-               f"({r[2016]} -> {r[2017]}); cleared leaps {k[2016]} -> {k[2017]}. "
-               "Likely prior-year cases cleared in bulk and counted in 2017's numerator."),
-        (2018, f"clearance falls to {pct(c[2018])}, "
-               + ("the lowest" if c.idxmin() == 2018 else "one of the lowest")
-               + f" of all {len(c)} years, then rebounds to {pct(c[2019])} in 2019. Mirror image of 2017: "
-               "check whether clearances were pulled forward or a records system changed."),
-        (2007, f"clearance drops {pct(c[2006])} -> {pct(c[2007])} "
-               f"({(c[2007] - c[2006]) * 100:.0f} pts) on similar volume, and starts "
-               f"the 2007-2011 slide in reported murders ({r[2007]} -> {r[2011]}). "
-               "First WaPo year, so it is the first year we can cross-check."),
-        (1974, f"one-year dip to {pct(c[1974])} between {pct(c[1973])} and "
-               f"{pct(c[1975])}; cleared drops {k[1973]} -> {k[1974]} then back "
-               f"to {k[1975]}. A full reversal in a year looks like reporting, not policing."),
-        (PARTIAL_YEAR, f"partial year, still being reported: {r[PARTIAL_YEAR]} "
-               f"murders vs {r[PARTIAL_YEAR - 1]} in {PARTIAL_YEAR - 1} "
-               f"({r[PARTIAL_YEAR] / r[PARTIAL_YEAR - 1] - 1:+.0%}). Provisional; "
-               "keep it out of any trend line until the year closes."),
+        (2017, f"Clearance spikes to {pct(c[2017])} from {pct(c[2016])}. "
+               "Dallas PD pension crisis — mass retirements, department lost ~600 officers. "
+               "Likely detectives bulk-closing old cases before leaving. "
+               "Also: 5 officers killed in a sniper attack July 2016."),
+        (2018, f"Clearance crashes to {pct(c[2018])}, "
+               + ("the lowest on record" if c.idxmin() == 2018 else "near the lowest on record")
+               + f", then recovers to {pct(c[2019])}. "
+               "Same pension crisis: homicide unit down to 14 detectives, caseloads surged."),
+        (2007, f"Clearance drops {pct(c[2006])} → {pct(c[2007])}. "
+               "Dallas changed how it reported crimes in 2007, deviating from federal "
+               "guidelines — part of this may be a reporting change, not a real one."),
+        (1974, f"One-year dip to {pct(c[1974])} then back to {pct(c[1975])}. "
+               "No clear local explanation. Looks like a reporting artifact."),
+        (PARTIAL_YEAR, f"Partial year — {r[PARTIAL_YEAR]} murders so far vs "
+               f"{r[PARTIAL_YEAR - 1]} in all of {PARTIAL_YEAR - 1}. Leave out of trends."),
     ]
 
 
