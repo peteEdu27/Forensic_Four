@@ -765,16 +765,17 @@ sl = new_slide(
     ),
 )
 rw = (W - 2 * M - 0.6) / 3
+rh, gap = 1.74, 0.1   # six recommendations: a 3 x 2 grid
 for i, rec in enumerate(findings.RECOMMENDATIONS):
-    x = M + i * (rw + 0.3)
-    card(sl, x, 2.3, rw, 3.35, top=AMBER)
-    text(sl, x + 0.25, 2.45, 1, 0.55, f"{i + 1:02d}", size=28, font=DISPLAY, bold=True, color=AMBER_INK)
-    text(sl, x + 0.25, 3.05, rw - 0.5, 1.2, rec["title"], size=17, font=DISPLAY, bold=True, color=INK)
-    text(sl, x + 0.25, 4.42, rw - 0.5, 0.3, "WHAT WE SUGGEST", size=10, font=MONO, color=AMBER_INK)
-    text(sl, x + 0.25, 4.7, rw - 0.5, 0.6, rec["do"], size=13, color=SOFT)
-    text(sl, x + 0.25, 5.3, rw - 0.5, 0.3, f"EVIDENCE → {rec['see'].upper()}", size=9.5, font=MONO, color=MUTED)
-text(sl, M, 5.88, W - 2 * M, 0.3, "ROOM FOR FURTHER RESEARCH", size=11, font=MONO, color=AMBER_INK)
-text(sl, M, 6.2, W - 2 * M, 0.7, [[("•  " + x, {})] for x in findings.FURTHER_RESEARCH], size=13, color=SOFT)
+    x = M + (i % 3) * (rw + 0.3)
+    y = 2.22 + (i // 3) * (rh + gap)
+    card(sl, x, y, rw, rh, top=AMBER)
+    text(sl, x + 0.2, y + 0.12, 0.55, 0.45, f"{i + 1:02d}", size=18, font=DISPLAY, bold=True, color=AMBER_INK)
+    text(sl, x + 0.72, y + 0.12, rw - 0.9, 0.6, rec["title"], size=13, font=DISPLAY, bold=True, color=INK)
+    text(sl, x + 0.2, y + 0.86, rw - 0.4, 0.62, rec["do"], size=10.5, color=SOFT)
+    text(sl, x + 0.2, y + 1.46, rw - 0.4, 0.24, f"EVIDENCE → {rec['see'].upper()}", size=8, font=MONO, color=MUTED)
+text(sl, M, 5.98, W - 2 * M, 0.3, "ROOM FOR FURTHER RESEARCH", size=11, font=MONO, color=AMBER_INK)
+text(sl, M, 6.26, W - 2 * M, 0.6, [[("•  " + x, {})] for x in findings.FURTHER_RESEARCH], size=13, color=SOFT)
 
 # ======================================================================
 # 9  Sources
