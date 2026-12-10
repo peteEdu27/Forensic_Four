@@ -6,8 +6,7 @@ PITCH = ("Based on the data, here is what we think could lower the homicide rate
 RECOMMENDATIONS = [
     {
         "title": "Monitor detective workload",
-        "found": "Clearance hit its record low in 2018, when the homicide unit was down to 14 detectives. "
-                 "Staffing likely matters more than any economic factor we tested.",
+        "found": "Clearance hit its record low in 2018, when the homicide unit was down to 14 detectives.",
         "do": "Track open cases per detective as they happen, and add help before caseloads reach the "
               "point where cases go cold.",
         "see": "Series tab",
