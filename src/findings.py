@@ -36,16 +36,18 @@ LOWER_RATE_CAVEAT = ("The path runs through solving more murders: research shows
 LOWER_RATE = [
     {
         "title": "Publish every murder in the city's public feed",
-        "found": "About half of the murders Dallas reports to the FBI never appear in the city's public "
-                 "crime feed. Anyone outside the department is working from half the picture.",
+        "found": "From 2014 to 2024 Dallas reported 2,025 murders to the FBI, but the city's Police "
+                 "Incidents feed holds only 1,028 of them. 997 murders (49%) are missing, including "
+                 "145 in 2020 alone. Anyone outside the department is working from half the picture.",
         "do": "Publish every homicide the FBI counts, or a yearly table that reconciles the two counts.",
         "see": "Overview tab, Data Cleaning tab",
     },
     {
         "title": "Record weapon type and victim–offender relationship for every case",
-        "found": "With only year, month and location, none of our three models beat simply guessing "
-                 "\"solved\". Weapon and relationship are the strongest cold-case predictors nationally, "
-                 "and they aren't available for every case.",
+        "found": "Of the 1,028 murders in the city feed, 335 (33%) have no usable weapon: 253 say "
+                 "\"Firearm (Type Not Stated)\", 50 \"Other\", 30 \"Unknown\" and 2 are blank. The feed's "
+                 "85 columns have no victim–offender relationship field at all, and its family-violence "
+                 "flag is 0 on all 1,028. Without these, none of our three models beat guessing \"solved\".",
         "do": "Record both for every homicide, so likely cold cases can be flagged in the first days.",
         "see": "Model tab",
     },
