@@ -5,30 +5,6 @@ PITCH = ("Based on the data, here is what we think could lower the homicide rate
 
 RECOMMENDATIONS = [
     {
-        "title": "Publish every murder in the city's public feed",
-        "found": "From 2014 to 2024 Dallas reported 2,025 murders to the FBI, but the city's Police "
-                 "Incidents feed holds only 1,028 of them. 997 murders (49%) are missing, including "
-                 "145 in 2020 alone. Anyone outside the department is working from half the picture.",
-        "do": "Publish every homicide the FBI counts, or a yearly table that reconciles the two counts.",
-        "see": "Overview tab, Data Cleaning tab",
-    },
-    {
-        "title": "Record weapon type and victim–offender relationship for every case",
-        "found": "Of the 1,028 murders in the city feed, 335 (33%) have no usable weapon: 253 say "
-                 "\"Firearm (Type Not Stated)\", 50 \"Other\", 30 \"Unknown\" and 2 are blank. The feed's "
-                 "85 columns have no victim–offender relationship field at all, and its family-violence "
-                 "flag is 0 on all 1,028. Without these, none of our three models beat guessing \"solved\".",
-        "do": "Record both for every homicide, so likely cold cases can be flagged in the first days.",
-        "see": "Model tab",
-    },
-    {
-        "title": "Record when and how each case was closed",
-        "found": "The FBI rate mixes old cases into new years and counts 'exceptional means' as solved. "
-                 "2017's spike looks like a bulk closing of old cases, so it's hard to tell what's working.",
-        "do": "Record the closure date and type for every case, and track the time from murder to clearance.",
-        "see": "Series tab, Data Cleaning tab",
-    },
-    {
         "title": "Monitor detective workload",
         "found": "Clearance hit its record low in 2018, when the homicide unit was down to 14 detectives. "
                  "Staffing likely matters more than any economic factor we tested.",
@@ -40,7 +16,7 @@ RECOMMENDATIONS = [
         "title": "Aim detectives at the cases most likely to go cold",
         "found": "Our What-If shows that holding clearance at 62% every year would have solved about 260 "
                  "more murders.",
-        "do": "Use the fields above to flag at-risk cases early, work those first, and report progress "
+        "do": "Flag the cases at risk of going cold early, work those first, and report progress "
               "against a yearly clearance target.",
         "see": "What-If tab",
     },
