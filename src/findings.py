@@ -26,36 +26,10 @@ RECOMMENDATIONS = [
 ]
 
 # A separate section on the Recommendations tab: how Dallas could lower the homicide rate.
-PITCH = "Five things Dallas could change. All of them are about what gets recorded — not what gets predicted."
-
-CAVEAT = "We track whether cases got solved, not what caused them. These are data recommendations, not policing recommendations."
-
-LOWER_RATE = [
-    {
-        "title": "Add weapon type and victim–offender relationship to the public data",
-        "found": "Our models couldn't beat a coin flip. Those two fields — weapon and relationship — are the strongest cold-case predictors nationally. Neither is in the public data.",
-        "do": "Put both in the public incident feed.",
-        "see": "Model tab",
-    },
-    {
-        "title": "Show when and how each case was closed",
-        "found": "The FBI clearance rate counts old cases and 'exceptional means' — not just this year's arrests. It's fuzzier than it looks.",
-        "do": "Add closure date and closure type to the public feed, tied to the incident year.",
-        "see": "Data Cleaning tab, Series tab",
-    },
-    {
-        "title": "Publish detective headcount and caseload",
-        "found": "Staffing probably drives clearance more than any economic factor — but there's no public data on it.",
-        "do": "Publish annual detective headcount and cases per detective.",
-        "see": "Methodology tab",
-    },
-]
-
-# A separate section on the Recommendations tab: how the city could lower the homicide rate.
-LOWER_RATE_LOWER_RATE_PITCH = ("Based on the data, here is what we think could lower the homicide rate if Dallas "
+LOWER_RATE_PITCH = ("Based on the data, here is what we think could lower the homicide rate if Dallas "
          "tracked it or did it differently.")
 
-LOWER_RATE_LOWER_RATE_CAVEAT = ("The path runs through solving more murders: research shows the certainty of being caught "
+LOWER_RATE_CAVEAT = ("The path runs through solving more murders: research shows the certainty of being caught "
           "deters crime more than harsh punishment (National Institute of Justice). Our own data shows "
           "associations, not causes.")
 
