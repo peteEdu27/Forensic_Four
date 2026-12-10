@@ -1,27 +1,59 @@
 """Text for the Recommendations and Use & Next Steps tabs."""
 
-PITCH = "Five things Dallas could change. All of them are about what gets recorded — not what gets predicted."
+PITCH = ("Based on the data, here is what we think could lower the homicide rate if Dallas "
+         "tracked it or did it differently.")
 
-CAVEAT = "We track whether cases got solved, not what caused them. These are data recommendations, not policing recommendations."
+CAVEAT = ("The path runs through solving more murders: research shows the certainty of being caught "
+          "deters crime more than harsh punishment (National Institute of Justice). Our own data shows "
+          "associations, not causes.")
 
 RECOMMENDATIONS = [
     {
-        "title": "Add weapon type and victim–offender relationship to the public data",
-        "found": "Our models couldn't beat a coin flip. Those two fields — weapon and relationship — are the strongest cold-case predictors nationally. Neither is in the public data.",
-        "do": "Put both in the public incident feed.",
+        "title": "Publish every murder in the city's public feed",
+        "found": "About half of the murders Dallas reports to the FBI never appear in the city's public "
+                 "crime feed. Anyone outside the department is working from half the picture.",
+        "do": "Publish every homicide the FBI counts, or a yearly table that reconciles the two counts.",
+        "see": "Overview tab, Data Cleaning tab",
+    },
+    {
+        "title": "Record weapon type and victim–offender relationship for every case",
+        "found": "With only year, month and location, none of our three models beat simply guessing "
+                 "\"solved\". Weapon and relationship are the strongest cold-case predictors nationally, "
+                 "and they aren't available for every case.",
+        "do": "Record both for every homicide, so likely cold cases can be flagged in the first days.",
         "see": "Model tab",
     },
     {
-        "title": "Show when and how each case was closed",
-        "found": "The FBI clearance rate counts old cases and 'exceptional means' — not just this year's arrests. It's fuzzier than it looks.",
-        "do": "Add closure date and closure type to the public feed, tied to the incident year.",
-        "see": "Data Cleaning tab, Series tab",
+        "title": "Record when and how each case was closed",
+        "found": "The FBI rate mixes old cases into new years and counts 'exceptional means' as solved. "
+                 "2017's spike looks like a bulk closing of old cases, so it's hard to tell what's working.",
+        "do": "Record the closure date and type for every case, and track the time from murder to clearance.",
+        "see": "Series tab, Data Cleaning tab",
     },
     {
-        "title": "Publish detective headcount and caseload",
-        "found": "Staffing probably drives clearance more than any economic factor — but there's no public data on it.",
-        "do": "Publish annual detective headcount and cases per detective.",
-        "see": "Methodology tab",
+        "title": "Monitor detective workload",
+        "found": "Clearance hit its record low in 2018, when the homicide unit was down to 14 detectives. "
+                 "Staffing likely matters more than any economic factor we tested.",
+        "do": "Track open cases per detective as they happen, and add help before caseloads reach the "
+              "point where cases go cold.",
+        "see": "Series tab",
+    },
+    {
+        "title": "Aim detectives at the cases most likely to go cold",
+        "found": "Our What-If shows that holding clearance at 62% every year would have solved about 260 "
+                 "more murders.",
+        "do": "Use the fields above to flag at-risk cases early, work those first, and report progress "
+              "against a yearly clearance target.",
+        "see": "What-If tab",
+    },
+    {
+        "title": "Bring in independent analysts when the evidence runs short",
+        "found": "Cases that stall for insufficient evidence are the ones that go cold. Our own review "
+                 "caught problems an outside reader can spot: other cities named Dallas, impossible dates, "
+                 "mismatched definitions of solved.",
+        "do": "When a case stalls for insufficient evidence, have independent analysts review and clean "
+              "its data and report their findings back to Dallas PD.",
+        "see": "Data Cleaning tab",
     },
 ]
 
