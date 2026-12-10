@@ -205,7 +205,7 @@ def new_slide(num, part, headline, takeaway, source, notes, headline_size=32):
     f.fore_color.rgb = BG
     text(sl, M, 0.32, 6, 0.3, [[("The Dallas Clearance Project", {"font": DISPLAY, "bold": True, "size": 14}),
                                 (" ●", {"color": AMBER, "size": 14})]])
-    if _count == 1:   # the live site's address goes on the first slide only
+    if _count == 1 or num == "A2":   # the live site's address: first and last slides
         hdr = text(sl, W - M - 7, 0.33, 7, 0.32, [[("FORENSIC FOUR  ·  ITSS/OPRE 3312  ·  LIVE SITE  ", {}),
                                                   (LIVE_SHOW, {"color": TEAL, "bold": True, "size": 12})]],
                    size=10, font=MONO, color=MUTED, align=PP_ALIGN.RIGHT)
@@ -861,10 +861,13 @@ for i, (t_, d_, col) in enumerate(defs3):
                                              [(d_, {"size": 13, "color": SOFT})]], anchor=MSO_ANCHOR.MIDDLE)
 box(sl, M, 5.95, 7.2, 0.9, SURFACE, line=LINE)
 box(sl, M, 5.95, 0.06, 0.9, AMBER)
-text(sl, M + 0.3, 5.95, 6.75, 0.9,
-     [[("Reproducible. ", {"bold": True, "color": INK}),
-       ("Every file in reports/ is built by a script in src/. Code: github.com/peteEdu27/Forensic_Four", {})]],
-     size=13, color=SOFT, anchor=MSO_ANCHOR.MIDDLE)
+repro = text(sl, M + 0.3, 5.95, 6.75, 0.9,
+             [[("Reproducible. ", {"bold": True, "color": INK}),
+               ("Every file in reports/ is built by a script in src/. Code: github.com/peteEdu27/Forensic_Four", {})],
+              [("Live site: ", {"bold": True, "color": INK}),
+               (LIVE_URL, {"color": TEAL, "bold": True, "font": MONO})]],
+             size=12, color=SOFT, anchor=MSO_ANCHOR.MIDDLE)
+repro.text_frame.paragraphs[-1].runs[-1].hyperlink.address = LIVE_URL
 tx = M + 7.5
 tw = W - M - tx
 card(sl, tx, 2.3, tw, 4.55, top=AMBER)
