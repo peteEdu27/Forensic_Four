@@ -513,8 +513,7 @@ if page == "Model":
 
 
 if page == "Recommendations":
-    chapter(page, "What Dallas could do differently.", findings.PITCH)
-    html(f'<div class="quote" style="font-size:19px">{findings.CAVEAT}</div>')
+    chapter(page, "How Dallas could lower the homicide rate.", findings.PITCH)
     for i, rec in enumerate(findings.RECOMMENDATIONS, 1):
         html(f'<div class="card" style="margin-bottom:18px"><div class="n">{i:02d}</div>'
              f'<h4>{rec["title"]}</h4>'
@@ -527,23 +526,6 @@ if page == "Recommendations":
              f'{rec["see"]}</div></div>')
     html('<h3 style="margin-top:32px">Room for further research</h3>')
     st.markdown("\n".join(f"- {item}" for item in findings.FURTHER_RESEARCH))
-
-    # A separate section: how Dallas could lower the homicide rate.
-    html('<div class="tape" style="margin:44px 0 22px"></div>'
-         '<div class="mono" style="color:#9a6400">The selling point</div>'
-         '<h2 style="margin-top:6px">How Dallas could lower the homicide rate.</h2>'
-         f'<p style="font-size:18px">{findings.LOWER_RATE_PITCH}</p>')
-    html(f'<div class="quote" style="font-size:17px">{findings.LOWER_RATE_CAVEAT}</div>')
-    for i, rec in enumerate(findings.LOWER_RATE, 1):
-        html(f'<div class="card" style="margin-bottom:18px"><div class="n">{i:02d}</div>'
-             f'<h4>{rec["title"]}</h4>'
-             f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;'
-             f'margin-top:12px"><div><div class="mono" style="color:#7d6650">What the '
-             f'data shows</div><p style="margin-top:6px">{rec["found"]}</p></div>'
-             f'<div><div class="mono" style="color:#9a6400">What we suggest</div>'
-             f'<p style="margin-top:6px">{rec["do"]}</p></div></div>'
-             f'<div class="mono" style="color:#7d6650;margin-top:16px">Evidence → '
-             f'{rec["see"]}</div></div>')
 
 
 # ============================================================
